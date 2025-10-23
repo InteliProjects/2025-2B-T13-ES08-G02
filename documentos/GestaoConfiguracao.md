@@ -15,7 +15,11 @@ Este documento detalha as convenções, padrões e boas práticas de desenvolvim
 - [6. Gestão de Arquivos Sensíveis](#6-gestao-de-arquivos-sensiveis)
 - [7. Política de Rollback](#7-política-de-rollback)
 - [8. Registro de Variáveis de Ambiente](#8-registro-de-variaveis-de-ambiente)
-- [Referências](#referências)
+- [9. Gestão de Processos e Rituais do Grupo](#9-gestão-de-processos-e-rituais-do-grupo)
+  - [9.1 Cerimônias da Sprint](#91-cerimônias-da-sprint)
+  - [9.2 Reuniões Diárias (Dailies)](#92-reuniões-diárias-dailies)
+  - [9.3 Ferramentas e Fluxo de Tarefas](#93-ferramentas-e-fluxo-de-tarefas)
+- [10. Referências](#10-referências)
 
 # 2. Política de Branches
 
@@ -131,7 +135,7 @@ O revisor deve garantir que:
 - Não foram introduzidos dados sensíveis (senhas, chaves, etc.).
 - Após a aprovação e o merge, a branch de origem deve ser excluída.
 
-## 5. Infraestrutura como Código
+# 5. Infraestrutura como Código
 Para garantir a padronização dos ambientes de desenvolvimento e facilitar o deploy, o uso de Docker é obrigatório.
 
 - Cada aplicação ou serviço deve ter seu próprio `Dockerfile` para a construção da imagem.
@@ -139,10 +143,10 @@ Para garantir a padronização dos ambientes de desenvolvimento e facilitar o de
 - Um arquivo `docker-compose.yml` deve estar na raiz do repositório para orquestrar todos os serviços necessários para rodar a aplicação localmente.
 - O Docker Compose deve permitir que qualquer membro do grupo suba toda a stack do sistema localmente com um único comando (`docker-compose up`).
 
-## 6. Gestão de Arquivos Sensíveis
+# 6. Gestão de Arquivos Sensíveis
 É obrigatório o uso de um arquivo `.gitignore` bem configurado na raiz do repositório. **Nunca** commite dados sensíveis (senhas, chaves de API, segredos, tokens) diretamente no repositório. Arquivos de configuração individuais ou de ambiente (como `.env`, `*.local`, `appsettings.Development.json`) devem ser sempre incluídos no `.gitignore`. Toda gestão de segredos em ambiente de produção ou staging deve ser feita através de variáveis de ambiente.
 
-## 7. Política de Rollback
+# 7. Política de Rollback
 Em caso de um deploy defeituoso na `main` (especialmente em dia de apresentação), o processo de reversão deve ser rápido.
 
 **Passos Mínimos:**
@@ -152,7 +156,7 @@ Em caso de um deploy defeituoso na `main` (especialmente em dia de apresentaçã
 4.  **Comunicação:** Comunicar o grupo, docentes e parceiros sobre a reversão.
 5.  **Correção:** O bug deve ser corrigido na `develop` (ou em uma `hotfix`) e passar pelo processo normal de PR antes de tentar um novo merge para a `main`.
 
-## 8. Registro de Variáveis de Ambiente
+# 8. Registro de Variáveis de Ambiente
 Obrigatório manter um arquivo `.env.example` documentando todas as variáveis de ambiente exigidas pela aplicação.
 O arquivo deve listar todas as keys (sem valores reais/sensíveis) e breve explicação de cada variável.
 Todos os membros devem usar esse exemplo para criar seus próprios arquivos `.env` locais.
@@ -164,7 +168,50 @@ Exemplo:
     DB_PASS= # Senha do banco (NUNCA commitada)
     SECRET_KEY= # Chave secreta do sistema
 
-# Referências
+# 9. Gestão de Processos e Rituais do Grupo
+Para garantir o alinhamento, a comunicação e a agilidade, o grupo adota as seguintes rotinas e cerimônias, baseadas no ciclo de Sprints de duas semanas.
+
+## 9.1 Cerimônias da Sprint
+Nosso trabalho é organizado em Sprints de duas semanas, marcadas por cerimônias fixas para planejamento, validação e melhoria contínua.
+
+* **Sprint Planning (Planejamento da Sprint)**
+    * **Quando:** Início de cada Sprint.
+    * **Objetivo:** Definir as metas da Sprint e selecionar as tarefas do backlog que serão desenvolvidas pelo grupo.
+
+* **Sprint Review (Revisão da Sprint)**
+    * **Quando:** Ao final de cada Sprint.
+    * **Objetivo:** Apresentar as funcionalidades e o trabalho concluído aos docentes e ao parceiro do projeto, validando as entregas.
+
+* **Sprint Retrospective (Retrospectiva da Sprint)**
+    * **Quando:** Logo após a Sprint Review.
+    * **Objetivo:** Um espaço para o grupo discutir abertamente os pontos positivos e os pontos a melhorar da Sprint que se encerrou, com foco em otimizar o processo de trabalho.
+
+## 9.2 Reuniões Diárias (Dailies)
+As reuniões diárias são nosso principal mecanismo de sincronização.
+
+* **Objetivo:** Alinhar o progresso das atividades, identificar rapidamente quaisquer impedimentos e garantir que todos saibam no que os colegas estão trabalhando.
+* **Formato e Duração:**
+    * **Frequência:** Todos os dias úteis.
+    * **Duração:** Máximo de 15 minutos.
+    * **Local:** Realizada preferencialmente de forma presencial, utilizando o quadro de tarefas como apoio visual.
+* **Estrutura:** Cada membro responde de forma concisa:
+    1.  O que eu fiz ontem?
+    2.  O que eu farei hoje?
+    3.  Tenho algum impedimento?
+
+## 9.3 Ferramentas e Fluxo de Tarefas
+Para manter a clareza e a rastreabilidade, utilizamos as seguintes ferramentas:
+
+* **Canais de Comunicação:** O Slack e/ou WhatsApp são usados para comunicação ágil e discussões do dia a dia.
+* **Gestão de Tarefas:** O Trello é a fonte central para o gerenciamento de todas as tarefas.
+* **Fluxo de Tarefas (Colunas):** Toda tarefa deve percorrer um fluxo de trabalho claro no quadro:
+    1.  **Backlog:** Repositório de todas as tarefas e ideias a serem feitas.
+    2.  **Sprint Backlog (A Fazer):** Tarefas selecionadas na Planning para a Sprint atual.
+    3.  **Em Andamento (Doing):** Tarefas que estão sendo ativamente trabalhadas.
+    4.  **Em Revisão (Review):** Tarefas concluídas que aguardam a revisão de outro membro (base para o PR).
+    5.  **Concluído (Done):** Tarefas finalizadas, revisadas e aprovadas.
+
+# 10. Referências
 - Conventional Commits: https://www.conventionalcommits.org/en/v1.0.0/
 - GitFlow: https://nvie.com/posts/a-successful-git-branching-model/
 - Gitihub/iuricode (Padrões de Commit): https://github.com/iuricode/padroes-de-commits
