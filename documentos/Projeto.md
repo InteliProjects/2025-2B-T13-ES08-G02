@@ -61,7 +61,7 @@ _(Descreva o sistema atual sob a ótica arquitetural e de negócio, destacando s
 
 ## 2.2 Riscos e Oportunidades
 
-Este capítulo descreve os principais riscos e oportunidades do projeto para o Metrô-SP. O ponto de partida é o fluxo atual de ferramentas (Forms, Excel, SharePoint/Lists, Teams, Power Automate, Power BI, Miro e Copilot) e a visão futura com uma pipeline de integração entre SharePoint e GitHub para versionamento com branches, commits e GitFlow, usando a IA do GitHub e do ecossistema Microsoft apenas como serviço.
+Nesta seção descrevemos principais riscos e oportunidades do projeto para o Metrô-SP. O ponto de partida é o fluxo atual de ferramentas (Forms, Excel, SharePoint/Lists, Teams, Power Automate, Power BI, Miro e Copilot) e a visão futura com uma pipeline de integração entre SharePoint e GitHub para versionamento com branches, commits e GitFlow, usando a IA do GitHub e do ecossistema Microsoft apenas como serviço.
 
 A gestão considera práticas reconhecidas de gestão de riscos e avaliação contínua: identificar, analisar, priorizar, tratar e monitorar. Para níveis de serviço, usamos a linguagem SLI, SLO e SLA com acompanhamento de orçamento de erro.
 
@@ -70,7 +70,7 @@ A gestão considera práticas reconhecidas de gestão de riscos e avaliação co
 
 ### Matriz de risco (qualitativa 3×5)
 
-A matriz foi reduzida para uma grade 3×5 de forma que cada quadrado receba um risco distinto. Probabilidade e Impacto variam de 1 (baixo) a 5 (alto). O nível de risco é a combinação desses dois e a coloração indica severidade crescente.
+A matriz abaixo mostra a avaliação qualitativa dos riscos que identificamos durante o planejamento discussões durante os DEVs. A Probabilidade varia de 1 (baixa) a 3 (alta) e o Impacto varia de 1 (baixo) a 5 (alto). O nível de risco é a combinação desses dois e a coloração indica severidade crescente.
 
 ![Matriz de Risco](img/risk_matrix_reduced.png)
 
