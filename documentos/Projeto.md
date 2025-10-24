@@ -138,7 +138,7 @@ Com base nas vulnerabilidades listadas e no objetivo de negócio (evoluir para u
 
 - **Interoperabilidade**: É o pilar da automação. Um dos principais drivers é reduzir a carga manual. A nova IA deve "ler e resumir" os múltiplos formatos de cronograma para automatizar o preenchimento de status. Sem interoperabilidade, o sistema continua dependendo de inserção manual, e o ganho de eficiência não é realizado.
 
-- **Segurançao** É o pilar da fundação. A nova arquitetura centralizará dados estratégicos e permitirá o acesso via IA. Isso aumenta o risco se a gestão de acesso não for robusta. Automatizar o provisionamento (um requisito do PMO) é essencial para mitigar o risco de compliance e garantir que a automação não exponha dados confidenciais.
+- **Segurança** É o pilar da fundação. A nova arquitetura centralizará dados estratégicos e permitirá o acesso via IA. Isso aumenta o risco se a gestão de acesso não for robusta. Automatizar o provisionamento (um requisito do PMO) é essencial para mitigar o risco de compliance e garantir que a automação não exponha dados confidenciais.
 
 ---
 
