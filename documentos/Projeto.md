@@ -98,7 +98,7 @@ Segurança e privacidade: os itens R1, R2, R7 e R9 pedem controles como auditori
 
 Governança de código e rastreabilidade: os itens R6 e R8 exigem proteção de branches, revisões obrigatórias, verificações de status, commits assinados e aumento do período de retenção de artefatos e logs do GitHub. Registros de auditoria da organização devem ser coletados periodicamente.
 
-Limites e disponibilidade de plataformas: os itens R3, R4, R5 e R12 pedem uso de notificações de mudança do Graph com repetição e retrooff, paginação e indexação para contornar limites de consulta, atenção ao limite de 5.000 itens em listas e acompanhamento da saúde dos serviços Microsoft 365 para gerir incidentes.
+Limites e disponibilidade de plataformas: os itens R3, R4, R5 e R12 pedem uso de notificações de mudança do Graph com repetição e backoff, paginação e indexação para contornar limites de consulta, atenção ao limite de 5.000 itens em listas e acompanhamento da saúde dos serviços Microsoft 365 para gerir incidentes.
 
 ### B. Oportunidades de melhoria dos SLAs
 
