@@ -136,19 +136,75 @@ O objetivo é evidenciar as melhorias esperadas no sistema novo, considerando **
 ---
 
 ## 4.1 Requisitos Não Funcionais do Sistema Novo
-_(Mapeie os requisitos não funcionais priorizados para orientar o desenvolvimento do novo sistema.)_
 
-- **Requisitos vulneráveis no sistema atual:** _(Liste e descreva sucintamente os RNFs com fragilidades observadas.)_  
-- **Seleção dos RNFs críticos (2 a 4):** _(Justifique a escolha dos RNFs que terão foco no projeto, relacionando-os às estratégias do negócio e aos riscos identificados.)_
+O mapeamento dos RNFs foi realizado a partir da análise do sistema atual (AS-IS), onde a gestão do portfólio estratégico depende de uma arquitetura descentralizada. O planejamento estratégico (Mapas de Benefícios) é feito em ferramentas visuais (ex: Miro), enquanto a execução e o monitoramento (cronogramas, TAPs, relatórios) ocorrem em listas do SharePoint, planilhas (Excel) e arquivos de projeto (MS Project). A conexão entre essas esferas é majoritariamente manual, gerando diversas vulnerabilidades.
+### Requisitos vulneráveis no sistema atual:
+
+Com base na análise dos relatórios e transcrições o sistema atual apresenta diversas vulnerabilidades de requisitos não funcionais, decorrentes de sua arquitetura descentralizada (Miro + SharePoint + Power BI) e baseada em processos manuais:
+
+1. **Rastreabilidade**: A hierarquia de valor (Programa → Projeto → Benefícios) é definida em um ambiente visual, mas o resultado é um artefato estático (ex: "foto" ou PDF). Essa informação estratégica não é transferida para a base de dados operacional (SharePoint), quebrando a cadeia de valor. Torna-se impossível rastrear automaticamente se o avanço de um projeto está, de fato, contribuindo para o benefício estratégico que o justificou.
+
+2. **Segurança (Gestão de Acesso)**: O processo de permissão é fragmentado e manual. A equipe do PMO precisa criar grupos de acesso "na mão" no SharePoint e, separadamente, cadastrar usuários "na mão" no Power BI (para aplicar a Segurança em Nível de Linha - RLS). Isso representa um gargalo operacional e um risco de compliance, pois erros humanos podem conceder acesso a dados confidenciais.
+
+3. **Interoperabilidade**: O sistema não possui capacidade de ler ou interpretar arquivos não padronizados. Como a gestão de cronogramas é livre (Excel, Project, etc.), o sistema não consegue extrair dados de avanço (previsto vs. realizado) das fontes originais, dependendo que os líderes de projeto insiram manualmente esses números em listas do SharePoint.
+
+4. **Integridade e Consistência dos Dados**: Como consequência da falta de interoperabilidade, os dados de status de projeto são inseridos manualmente. Isso cria um risco de inconsistência, onde o relatório de status (no SharePoint) pode não refletir a realidade do arquivo de cronograma, levando a decisões baseadas em dados defasados ou incorretos.
+
+5. **Usabilidade e Eficiência**: A arquitetura atual impõe uma alta carga de trabalho manual e repetitivo aos usuários (PMO e Líderes de Projeto), como a redigitação de dados do Mapa de Benefícios para o Termo de Abertura do Projeto (TAP) e o preenchimento manual de relatórios de status mensais.
+
+6. **Disponibilidade da Informação**: A informação estratégica (ex: "Qual a probabilidade deste benefício ser atingido?") não está disponível em tempo real, dependendo de análises e consolidações manuais trabalhosas.
+
+
+### Seleção dos RNFs críticos (2 a 4): 
+
+Com base nas vulnerabilidades listadas e no objetivo de negócio (evoluir para uma gestão de portfólio assistida por IA), três RNFs foram selecionados como críticos, pois funcionam como pilares interdependentes para a nova arquitetura:
+
+- **Rastreabilidade**: É o pilar estratégico. O business driver central do novo sistema é habilitar análises preditivas e estratégicas (ex: simular portfólios, calcular probabilidade de benefícios). Sem uma base de dados única que conecte o benefício (do Miro) ao avanço do projeto (do SharePoint/Cronograma), não é possível estruturar uma IA que seja treinada e consiga realizar essas análises.
+
+- **Interoperabilidade**: É o pilar da automação. Um dos principais drivers é reduzir a carga manual. A nova IA deve "ler e resumir" os múltiplos formatos de cronograma para automatizar o preenchimento de status. Sem interoperabilidade, o sistema continua dependendo de inserção manual, e o ganho de eficiência não é realizado.
+
+- **Segurança** É o pilar da fundação. A nova arquitetura centralizará dados estratégicos e permitirá o acesso via IA. Isso aumenta o risco se a gestão de acesso não for robusta. Automatizar o provisionamento (um requisito do PMO) é essencial para mitigar o risco de compliance e garantir que a automação não exponha dados confidenciais.
 
 ---
 
 ## 4.2 Justificativas e Melhorias Esperadas
-_(Apresente a argumentação técnica e de negócio para os RNFs selecionados, evidenciando os ganhos projetados para o novo sistema.)_
 
-- **Controle de riscos e mitigação:** _(Explique como o novo sistema corrige os problemas identificados no atual.)_  
-- **Melhorias em usabilidade e experiência:** _(Descreva ganhos esperados de eficiência e confiabilidade.)_  
-- **Indicadores e evidências de melhoria:** _(Liste métricas que poderão comprovar os resultados esperados.)_
+A nova arquitetura (TO-BE) é projetada para endereçar diretamente as vulnerabilidades dos três RNFs críticos selecionados.
+
+Controle de riscos e mitigação:
+
+**Rastreabilidade**: A nova arquitetura implementará uma base de dados estruturada e unificada (ex: Dataverse). O Mapa de Benefícios deixará de ser um artefato estático e passará a ser uma interface de input para esta base.
+
+- Risco Mitigado: Corrige a quebra na cadeia de valor. O sistema (e a IA) passa a ter visibilidade completa, mitigando o risco de projetos desalinhados com a estratégia ou que não entregam os benefícios esperados. O TAP poderá ser gerado automaticamente a partir dos dados já inseridos.
+
+- Melhorias em usabilidade e experiência: A experiência do usuário muda de "arqueologia de dados" (comparar PDFs estáticos com listas de SharePoint) para "análise on-demand". O usuário poderá perguntar à IA, em linguagem natural, sobre o status de um benefício.
+
+**Segurança (Gestão de Acesso)**: A nova arquitetura tratará a segurança como parte do ciclo de vida do projeto, implementando o provisionamento automático de acesso.
+
+- Risco Mitigado: Corrige o risco de compliance e o erro humano. Ao criar um projeto, o sistema automaticamente criará os grupos no SharePoint/AD e aplicará as regras RLS no Power BI, baseado em regras de negócio centralizadas. Isso elimina o gargalo e garante que as permissões sejam aplicadas corretamente.
+
+- Melhorias em usabilidade e experiência: O PMO é liberado do gargalo operacional de setup de projetos. A criação de um novo projeto (e suas permissões) passa de um processo manual de horas para uma ação automatizada de minutos.
+
+**Interoperabilidade:** A solução incluirá um fluxo de ingestão de dados assistido por IA, capaz de ler, interpretar e padronizar os diferentes formatos de cronograma (Project, Excel) anexados ao projeto.
+
+- Risco Mitigado: Corrige a dependência de inserção manual e o risco de dados inconsistentes. O sistema passa a ler a "fonte da verdade" (o arquivo de cronograma), garantindo a acurácia dos dados de avanço e habilitando a automação dos relatórios.
+
+- Melhorias em usabilidade e experiência: O líder de projeto deixa de ser um "digitador de status" e passa a ser um "validador". A IA irá ler o cronograma e sugerir o rascunho do relatório de status mensal, exigindo apenas a revisão e o ajuste fino do gestor.
+
+
+### Indicadores e evidências de melhoria:
+
+
+
+| RNF Crítico | Indicador de Melhoria | Sistema Atual (AS-IS) | Sistema Novo (TO-BE) |
+| :--- | :--- | :--- | :--- |
+| **Rastreabilidade** | Tempo para correlacionar o avanço de um projeto ao seu benefício estratégico. | **Horas/Dias.** <br> (Análise manual, comparando arquivos PDF com listas). | **Segundos.** <br> (Consulta em tempo real via agente de IA). |
+| **Segurança** | Tempo para provisionar o acesso completo de um novo projeto (SharePoint + Power BI). | **Horas.** <br> (Processo manual, fragmentado e sujeito a erros). | **Minutos.** <br> (Processo automatizado e centralizado). |
+| **Interoperabilidade** | Tempo gasto por líderes de projeto na elaboração do relatório de status mensal. | **Horas/Mês.** <br> (Coleta manual de dados do cronograma e digitação no SharePoint). | **Minutos/Mês.** <br> (Revisão e validação do rascunho gerado pela IA). |
+
+
+
+
 
 ---
 
