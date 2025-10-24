@@ -140,7 +140,7 @@ Para níveis de serviço, adotamos a terminologia **SLI/SLO/SLA** e **error budg
 
 ## Conclusão
 
-A análise, ancorada em **ISO 31000** e **NIST SP 800-30**, mostra que os riscos mais críticos para o cenário **SharePoint ⇄ GitHub** envolvem **confidencialidade** (oversharing/segredos), **governança** (proteção de branches e trilhas de auditoria), e **limitações de plataforma** (throttling/LVT). As oportunidades mapeadas permitem **elevar os SLAs** com métricas objetivas (SLIs de disponibilidade, latência ponta-a-ponta e *freshness*), **evidências auditáveis** (Purview + Audit Log do GitHub + Actions) e **respostas operacionais** (error budgets e reprocessos automatizados). Ao adotar esses controles e medições — sem “construir IA do zero”, apenas **configurando com segurança** os Copilots e serviços nativos — reduzimos o risco residual e criamos base mensurável para melhoria contínua do portfólio do Metrô. ([ISO][1])
+A análise, ancorada em **ISO 31000** e **NIST SP 800-30**, mostra que os riscos mais críticos para o cenário **SharePoint ⇄ GitHub** envolvem **confidencialidade** (oversharing/segredos), **governança** (proteção de branches e trilhas de auditoria), e **limitações de plataforma** (throttling/LVT). As oportunidades mapeadas permitem **elevar os SLAs** com métricas objetivas (SLIs de disponibilidade, latência ponta-a-ponta e *freshness*), **evidências auditáveis** (Purview + Audit Log do GitHub + Actions) e **respostas operacionais** (error budgets e reprocessos automatizados). Ao adotar esses controles e medições — sem “construir IA do zero”, apenas **configurando com segurança** os Copilots e serviços nativos — reduzimos o risco residual e criamos base mensurável para melhoria contínua do portfólio do Metrô.
 
 ---
 
