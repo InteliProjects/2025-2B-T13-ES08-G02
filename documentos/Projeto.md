@@ -78,21 +78,23 @@ Para níveis de serviço, adotamos a terminologia **SLI/SLO/SLA** e **error budg
 *Escala:* **Probabilidade (P)** e **Impacto (I)** de 1 (baixo) a 5 (alto). **Nível = P×I**.
 *Âmbitos:* **A. Riscos ligados ao sistema** (técnico, negócio, compliance/lei) e **B. Oportunidades de melhoria de SLA** (segurança, disponibilidade, desempenho, tolerância a falhas).
 
-| ID  | Cat. | Risco (descrição)                                        | Causa raiz                                           | SLI/SLO afetado                       |  P |  I |  Nível | Tratamento/Controles (resumo)                                                                                                                    |
-| --- | ---- | -------------------------------------------------------- | ---------------------------------------------------- | ------------------------------------- | -: | -: | -----: | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| R1  | A    | **Exposição de dados no SharePoint/Teams** (oversharing) | Permissões frouxas; links públicos                   | Segurança (confidencialidade)         |  3 |  5 | **15** | **Purview Audit** + revisão de permissões; rótulos de sensibilidade; políticas de acesso.                                 |
-| R2  | A    | **Vazamento via Copilots**                               | Configurações inadequadas/uso indevido               | Compliance/Privacidade                |  2 |  4 |      8 | Usar **Microsoft 365 Copilot** com *service boundary* e EDP; respeitar rótulos; desabilitar web search quando necessário. |
-| R3  | A    | **Sincronização inconsistente SharePoint ⇄ GitHub**      | Perda de eventos; falha de webhook                   | Integridade/Precisão                  |  3 |  4 | **12** | **Microsoft Graph Change Notifications** + *retries/backoff*; job de reconciliação.                                       |
-| R4  | A    | **Throttling/Limites de plataforma**                     | Picos de requests; consultas pesadas                 | Desempenho/Latência                   |  3 |  3 |      9 | Tratar **throttling** do Graph e SharePoint; paginação/indexação.                                                          |
-| R5  | A    | **Listas muito grandes (LVT 5.000)**                     | Crescimento sem planejamento                         | Desempenho/Operabilidade              |  3 |  3 |      9 | Indexar/filtrar/particionar; visões específicas; jobs assíncronos.                                                         |
-| R6  | A    | **Commit direto na `main`/bypass de revisão**            | Falta de proteção de branch                          | Governança/Rastreabilidade            |  3 |  4 | **12** | **Branch protection/rulesets**: revisões, status checks, commits assinados.                                                    |
-| R7  | A    | **Segredos expostos no repositório**                     | Erro humano, script temporário                       | Segurança                             |  3 |  5 | **15** | **Secret scanning com Push Protection** + políticas de credenciais.                                                            |
-| R8  | A    | **Logs/artefatos indisponíveis p/ auditoria**            | Retenção padrão curta                                | Rastreabilidade/Compliance            |  3 |  3 |      9 | Ampliar **retenção de Actions** (até 400 dias em privados) e exportar logs.                                                   |
-| R9  | A    | **Inobservância da LGPD**                                | Coleta/base legal/registro de tratamento inadequados | Compliance (legal)                    |  2 |  5 | **10** | Mapear dados pessoais; princípios da **Lei 13.709/2018**; minimização.                                                           |
-| R10 | B    | **Atrasos na replicação (SLO de latência estourado)**    | Fila grande/retentativas                             | Disponibilidade/Latência (TTSync P95) |  3 |  3 |      9 | Telemetria de ponta-a-ponta; backoff; *autoscaling* de runners. (SRE/error budgets).                                           |
-| R11 | B    | **Relatórios do Power BI desatualizados**                | Refresh falhou/atrasou                               | *Freshness* do dataset                |  3 |  3 |      9 | Monitorar **refresh** e histórico; alertas/API de refresh.                                                       |
-| R12 | B    | **Indisponibilidade Microsoft 365**                      | Incidentes externos                                  | Disponibilidade da solução            |  2 |  5 | **10** | Acompanhar **Service Health** e registrar janelas de impacto.                                                            |
+![Matriz de risco reduzida](img/risk_matrix_reduced.png)
 
+1. **Segredos expostos (R7)** — vazamento de segredos (tokens, senhas) em repositórios/pipelines.
+2. **Exposição de dados (R1)** — acesso indevido a dados sensíveis no SharePoint ou GitHub.
+3. **Commit sem revisão (R6)** — alterações diretas em branches principais sem revisão por pares.
+4. **Sincronização inconsistente (R3)** — falhas ou atrasos na sincronização SharePoint ↔ GitHub.
+5. **Desempenho lento (R14)** — degradação do desempenho da pipeline.
+6. **Vazamento via Copilots (R2)** — risco de vazamento de informações por uso indevido de Copilots/IA.
+7. **Throttling/Limites (R4)** — impacto de limitações e throttling nas APIs do SharePoint/Graph.
+8. **Lista grande (R5)** — listas no SharePoint excedendo limites de visualização.
+9. **Logs indisponíveis (R8)** — indisponibilidade de logs de auditoria ou execução.
+10. **Outros riscos (R15)** — categoria para riscos residuais ou não classificados.
+11. **LGPD (R9)** — não conformidade com a Lei Geral de Proteção de Dados.
+12. **Atrasos na replicação (R10)** — atrasos na replicação da pipeline.
+13. **Relatórios desatualizados (R11)** — relatórios e dashboards sem atualização.
+14. **Indisponibilidade M365 (R12)** — indisponibilidade de serviços Microsoft 365.
+15. **Falha de backup (R13)** — falhas em processos de backup, comprometendo a recuperação de dados.
 
 ---
 
@@ -139,8 +141,6 @@ Para níveis de serviço, adotamos a terminologia **SLI/SLO/SLA** e **error budg
 ## Conclusão
 
 A análise, ancorada em **ISO 31000** e **NIST SP 800-30**, mostra que os riscos mais críticos para o cenário **SharePoint ⇄ GitHub** envolvem **confidencialidade** (oversharing/segredos), **governança** (proteção de branches e trilhas de auditoria), e **limitações de plataforma** (throttling/LVT). As oportunidades mapeadas permitem **elevar os SLAs** com métricas objetivas (SLIs de disponibilidade, latência ponta-a-ponta e *freshness*), **evidências auditáveis** (Purview + Audit Log do GitHub + Actions) e **respostas operacionais** (error budgets e reprocessos automatizados). Ao adotar esses controles e medições — sem “construir IA do zero”, apenas **configurando com segurança** os Copilots e serviços nativos — reduzimos o risco residual e criamos base mensurável para melhoria contínua do portfólio do Metrô. ([ISO][1])
-
-> **Fontes chave citadas:** ISO 31000; NIST SP 800-30; SRE (SLI/SLO/error budget); Microsoft Graph Change Notifications; SharePoint LVT 5.000 & throttling; Microsoft 365 Service Health; Purview Audit; GitHub branch protection, secret scanning *push protection* e retenção de Actions; Power BI refresh/history; LGPD. ([ISO][1])
 
 ---
 
