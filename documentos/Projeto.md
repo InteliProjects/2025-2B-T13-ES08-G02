@@ -59,7 +59,7 @@ _(Apresente o objetivo geral e os objetivos específicos do projeto.)_
 <br/>
 <div align="center">
   <sub>Figura 2.1.1 - Fluxo Atual do Sistema </sub>
-  <img src="img/Secao3/FluxoAtual.png" width="100%" />
+  <img src="img/Secao2/FluxoAtual.png" width="100%" />
   <sup>Fonte: Material produzido pelos autores (2025)</sup>
 </div>
 <br/>
