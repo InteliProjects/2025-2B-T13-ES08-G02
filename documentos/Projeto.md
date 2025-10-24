@@ -60,87 +60,61 @@ _(Descreva o sistema atual sob a ótica arquitetural e de negócio, destacando s
 ---
 
 ## 2.2 Riscos e Oportunidades
-# 2) Mapeamento de Riscos e Oportunidades (com matriz de risco)
 
-## Introdução
+Este capítulo descreve os principais riscos e oportunidades do projeto para o Metrô-SP. O ponto de partida é o fluxo atual de ferramentas (Forms, Excel, SharePoint/Lists, Teams, Power Automate, Power BI, Miro e Copilot) e a visão futura com uma pipeline de integração entre SharePoint e GitHub para versionamento com branches, commits e GitFlow, usando a IA do GitHub e do ecossistema Microsoft apenas como serviço.
 
-Este capítulo identifica e prioriza **riscos** e **oportunidades** do projeto para o **Metrô-SP**, tomando como base o fluxo **AS-IS** do portfólio (Forms, Excel, SharePoint/Lists, Teams, Power Automate, Power BI, Miro e Copilot) e o **TO-BE** com uma **pipeline de integração SharePoint ⇄ GitHub** (versionamento por branches/commits/GitFlow e uso de IA do GitHub/Copilot apenas como serviço). 
-
-O mapeamento segue os princípios do **ISO 31000** (gestão de riscos) e o processo de avaliação do **NIST SP 800-30** (identificar, analisar, avaliar, tratar e monitorar riscos). ([ISO][1])
-Para níveis de serviço, adotamos a terminologia **SLI/SLO/SLA** e **error budget** conforme **SRE**. ([sre.google][2])
+A gestão considera práticas reconhecidas de gestão de riscos e avaliação contínua: identificar, analisar, priorizar, tratar e monitorar. Para níveis de serviço, usamos a linguagem SLI, SLO e SLA com acompanhamento de orçamento de erro.
 
 ---
 
-## Desenvolvimento
 
-### Matriz de risco (qualitativa 5×5)
+### Matriz de risco (qualitativa 3×5)
 
-*Escala:* **Probabilidade (P)** e **Impacto (I)** de 1 (baixo) a 5 (alto). **Nível = P×I**.
-*Âmbitos:* **A. Riscos ligados ao sistema** (técnico, negócio, compliance/lei) e **B. Oportunidades de melhoria de SLA** (segurança, disponibilidade, desempenho, tolerância a falhas).
+A matriz foi reduzida para uma grade 3×5 de forma que cada quadrado receba um risco distinto. Probabilidade e Impacto variam de 1 (baixo) a 5 (alto). O nível de risco é a combinação desses dois e a coloração indica severidade crescente.
 
-![Matriz de risco reduzida](img/risk_matrix_reduced.png)
+![Matriz de Risco](img/risk_matrix_reduced.png)
 
-1. **Segredos expostos (R7)** — vazamento de segredos (tokens, senhas) em repositórios/pipelines.
-2. **Exposição de dados (R1)** — acesso indevido a dados sensíveis no SharePoint ou GitHub.
-3. **Commit sem revisão (R6)** — alterações diretas em branches principais sem revisão por pares.
-4. **Sincronização inconsistente (R3)** — falhas ou atrasos na sincronização SharePoint ↔ GitHub.
-5. **Desempenho lento (R14)** — degradação do desempenho da pipeline.
-6. **Vazamento via Copilots (R2)** — risco de vazamento de informações por uso indevido de Copilots/IA.
-7. **Throttling/Limites (R4)** — impacto de limitações e throttling nas APIs do SharePoint/Graph.
-8. **Lista grande (R5)** — listas no SharePoint excedendo limites de visualização.
-9. **Logs indisponíveis (R8)** — indisponibilidade de logs de auditoria ou execução.
-10. **Outros riscos (R15)** — categoria para riscos residuais ou não classificados.
-11. **LGPD (R9)** — não conformidade com a Lei Geral de Proteção de Dados.
-12. **Atrasos na replicação (R10)** — atrasos na replicação da pipeline.
-13. **Relatórios desatualizados (R11)** — relatórios e dashboards sem atualização.
-14. **Indisponibilidade M365 (R12)** — indisponibilidade de serviços Microsoft 365.
-15. **Falha de backup (R13)** — falhas em processos de backup, comprometendo a recuperação de dados.
+Legenda dos itens da matriz:
 
----
+1. Segredos expostos (R7): risco de vazamento de tokens e senhas em repositórios ou pipelines.
+2. Exposição de dados (R1): acesso indevido a dados sensíveis no SharePoint ou no GitHub.
+3. Commit sem revisão (R6): alterações diretas em branches principais sem revisão por pares.
+4. Sincronização inconsistente (R3): falhas ou atrasos na integração SharePoint ↔ GitHub.
+5. Desempenho lento (R14): degradação de desempenho da pipeline.
+6. Vazamento via Copilots (R2): exposição de informações por uso inadequado de assistentes de IA.
+7. Limitação de taxa e cotas (R4): impacto das restrições e do controle de taxa nas APIs do Graph/SharePoint.
+8. Lista grande (R5): listas no SharePoint ultrapassando limites de visualização e consulta.
+9. Logs indisponíveis (R8): ausência de registros de execução ou auditoria quando necessários.
+10. Outros riscos (R15): espaço reservado para riscos residuais ou novos ainda não classificados.
+11. LGPD (R9): tratamento inadequado de dados pessoais e não conformidade legal.
+12. Atrasos na replicação (R10): tempo excessivo entre mudanças no SharePoint e registro no GitHub.
+13. Relatórios desatualizados (R11): dashboards e relatórios sem atualização no Power BI.
+14. Indisponibilidade Microsoft 365 (R12): incidentes externos que afetam os serviços.
+15. Falha de backup (R13): problemas que impedem restauração confiável dos dados.
 
 ### A. Riscos ligados ao sistema (técnico, de negócio e de compliance/lei)
 
-1. **Segurança & privacidade**
-   *R1/R2/R7/R9* — Mitigações combinam **Purview Audit** (auditoria e eDiscovery), rótulos de sensibilidade, princípio do **menor privilégio**, **Secret Scanning com Push Protection** no GitHub e configuração segura dos Copilots (dados dentro do **Microsoft 365 service boundary** e com **Enterprise Data Protection**; possibilidade de desabilitar *web search* por política).
-   **Base legal**: aderência à **LGPD (Lei 13.709/2018)** e correlatas.
+Segurança e privacidade: os itens R1, R2, R7 e R9 pedem controles como auditoria centralizada, rótulos de sensibilidade, menor privilégio no SharePoint e Teams, varredura de segredos no GitHub e configuração segura dos Copilots para manter dados dentro dos limites corporativos. A aderência à legislação de proteção de dados orienta políticas e registros de tratamento.
 
-2. **Governança de código e rastreabilidade**
-   *R6/R8* — **Branch protection/rulesets** exigindo revisões, *status checks* e commits assinados; retenção ampliada de **Actions artifacts/logs** e exportação periódica; uso do **Audit Log** da organização/enterprise (merge, push, proteção de branch).
+Governança de código e rastreabilidade: os itens R6 e R8 exigem proteção de branches, revisões obrigatórias, verificações de status, commits assinados e aumento do período de retenção de artefatos e logs do GitHub. Registros de auditoria da organização devem ser coletados periodicamente.
 
-3. **Limites e disponibilidade de plataformas**
-   *R3/R4/R5/R12* — **Change Notifications** do Graph com *retries/backoff*; tratamento de **throttling**; atenção ao **List View Threshold (5.000)** em listas; monitoramento do **Microsoft 365 Service Health** (incidentes e manutenção).
+Limites e disponibilidade de plataformas: os itens R3, R4, R5 e R12 pedem uso de notificações de mudança do Graph com repetição e retrooff, paginação e indexação para contornar limites de consulta, atenção ao limite de 5.000 itens em listas e acompanhamento da saúde dos serviços Microsoft 365 para gerir incidentes.
 
----
+### B. Oportunidades de melhoria dos SLAs
 
-### B. Oportunidades de melhoria dos SLAs (segurança, disponibilidade, desempenho, tolerância a falhas)
+Evidenciar sucesso e falha: a própria execução no GitHub Actions registra status, duração e logs, permitindo medir taxa de sucesso, falha e novas tentativas. Os logs de auditoria do GitHub e do Microsoft Purview mostram quem alterou o quê e quando.
 
-**Como evidenciar transações com sucesso/falha?**
+Evidenciar disponibilidade e incidentes: a definição de SLO de disponibilidade da pipeline, com orçamento de erro e ritmo de consumo, permite pausar mudanças quando a estabilidade está em risco. Incidentes devem ser registrados com referência ao histórico de saúde do Microsoft 365.
 
-* **GitHub Actions** como fonte de verdade operacional: cada sincronização gera um **workflow run** com status/duração/logs — mensurar taxa de sucesso, falha e *retries*; extrair via **REST API**.
+Evidenciar desempenho e atualização de relatórios: o histórico de atualização do Power BI ajuda a acompanhar o frescor dos dados e disparar alertas sempre que o limite configurado for ultrapassado. Quando necessário, o refresh pode ser acionado por automação.
 
-* **GitHub Audit Log**: evidências de governança (proteções de branch, merges, pushes).
-
-* **Purview Audit**: operações em sites/listas SharePoint/Teams (quem alterou o quê/quando). 
-
-**Como evidenciar disponibilidade e incidentes?**
-
-* Definir **SLO de disponibilidade** da pipeline (ex.: 99,5%/30 dias) e acompanhar **error budget**/**burn rate** para pausa de mudanças quando necessário.
-* Registrar indisponibilidades usando o **Microsoft 365 Service Health** e sua *issue history* (janela de 7–30 dias).
-
-**Como evidenciar desempenho e *freshness* dos relatórios?**
-
-* Monitorar **refresh** no **Power BI Service** (histórico de execução e tentativas automáticas) e alertar quando *freshness* > N horas; acionar refresh via **API** quando necessário.
-
-**Como aumentar tolerância a falhas?**
-
-* **Idempotência** (chaves naturais por item/versão), *dead-letter queue* e **reexecução** de *workflow runs* via API para falhas transitórias.
-* Estratégias anti-**throttling** (paginação/backoff/exponencial + consultas filtradas).
+Aumentar tolerância a falhas: empregar idempotência por chave natural (item e versão), fila de mensagens para falhas, reprocesso automático de execuções e estratégias anti–throttling com paginação e retrooff exponencial.
 
 ---
 
 ## Conclusão
 
-A análise, ancorada em **ISO 31000** e **NIST SP 800-30**, mostra que os riscos mais críticos para o cenário **SharePoint ⇄ GitHub** envolvem **confidencialidade** (oversharing/segredos), **governança** (proteção de branches e trilhas de auditoria), e **limitações de plataforma** (throttling/LVT). As oportunidades mapeadas permitem **elevar os SLAs** com métricas objetivas (SLIs de disponibilidade, latência ponta-a-ponta e *freshness*), **evidências auditáveis** (Purview + Audit Log do GitHub + Actions) e **respostas operacionais** (error budgets e reprocessos automatizados). Ao adotar esses controles e medições — sem “construir IA do zero”, apenas **configurando com segurança** os Copilots e serviços nativos — reduzimos o risco residual e criamos base mensurável para melhoria contínua do portfólio do Metrô.
+Com a matriz 3×5, cada quadrado recebe um risco concreto e rastreável, facilitando a priorização e a comunicação. Os riscos mais críticos concentram-se em confidencialidade, governança de mudanças e limites de plataforma. As oportunidades de melhoria se apoiam em métricas claras de serviço, trilhas de auditoria integradas e automações de reprocesso. A proposta SharePoint ↔ GitHub, com uso responsável de IA, cria uma base objetiva para reduzir risco residual e melhorar continuamente a confiabilidade do portfólio do Metrô.
 
 ---
 
