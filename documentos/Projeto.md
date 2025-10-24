@@ -61,7 +61,7 @@ _(Descreva o sistema atual sob a ótica arquitetural e de negócio, destacando s
 
 ## 2.2 Riscos e Oportunidades
 
-Nesta seção descrevemos principais riscos e oportunidades do projeto para o Metrô-SP. O ponto de partida é o fluxo atual de ferramentas (Forms, Excel, SharePoint/Lists, Teams, Power Automate, Power BI, Miro e Copilot) e a visão futura com uma pipeline de integração entre SharePoint e GitHub para versionamento com branches, commits e GitFlow, usando a IA do GitHub e do ecossistema Microsoft apenas como serviço.
+Nesta seção descrevemos os principais riscos e oportunidades do projeto para o Metrô-SP. O ponto de partida é o fluxo atual de ferramentas (Forms, Excel, SharePoint/Lists, Teams, Power Automate, Power BI, Miro e Copilot) e a visão futura com uma pipeline de integração entre SharePoint e GitHub para versionamento com branches, commits e GitFlow, usando a IA do GitHub e do ecossistema Microsoft apenas como serviço.
 
 A gestão considera práticas reconhecidas de gestão de riscos e avaliação contínua: identificar, analisar, priorizar, tratar e monitorar. Para níveis de serviço, usamos a linguagem SLI, SLO e SLA com acompanhamento de orçamento de erro.
 
