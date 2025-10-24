@@ -85,16 +85,61 @@ _(Apresente o objetivo geral e os objetivos específicos do projeto.)_
 ---
 
 ## 2.2 Riscos e Oportunidades
-_(Identifique riscos e oportunidades associados ao sistema atual, considerando aspectos técnicos, de negócio e legais.)_
 
-### Matriz de Riscos
-_(Insira aqui uma tabela com probabilidade × impacto dos riscos identificados.)_
+Nesta seção descrevemos os principais riscos e oportunidades do projeto para o Metrô-SP. O ponto de partida é o fluxo atual de ferramentas (Forms, Excel, SharePoint/Lists, Teams, Power Automate, Power BI, Miro e Copilot) e a visão futura com uma pipeline de integração entre SharePoint e GitHub para versionamento com branches, commits e GitFlow, usando a IA do GitHub e do ecossistema Microsoft apenas como serviço.
 
-### Riscos ligados ao sistema
-_(Liste vulnerabilidades técnicas, de negócio ou de conformidade legal observadas no sistema.)_
+A gestão considera práticas reconhecidas de gestão de riscos e avaliação contínua: identificar, analisar, priorizar, tratar e monitorar. Para níveis de serviço, usamos a linguagem SLI, SLO e SLA com acompanhamento de orçamento de erro (ou seja, o limite máximo de erros ou indisponibilidade permitido em um período, conforme práticas de SRE).
 
-### Oportunidades de melhoria dos SLAs
-_(Descreva possibilidades de aprimorar níveis de serviço, incluindo segurança, disponibilidade, desempenho e tolerância a falhas.)_
+---
+
+
+### Matriz de risco (qualitativa 3×5)
+
+A matriz abaixo mostra a avaliação qualitativa dos riscos que identificamos durante o planejamento e discussões durante os DEVs. A Probabilidade varia de 1 (baixa) a 3 (alta) e o Impacto varia de 1 (baixo) a 5 (alto). O nível de risco é a combinação desses dois e a coloração indica severidade crescente.
+
+![Matriz de Risco](img/risk_matrix_reduced.png)
+
+Legenda dos itens da matriz:
+
+1. Segredos expostos (R7): risco de vazamento de tokens e senhas em repositórios ou pipelines.
+2. Exposição de dados (R1): acesso indevido a dados sensíveis no SharePoint ou no GitHub.
+3. Commit sem revisão (R6): alterações diretas em branches principais sem revisão por pares.
+4. Sincronização inconsistente (R3): falhas ou atrasos na integração SharePoint ↔ GitHub.
+5. Desempenho lento (R14): degradação de desempenho da pipeline.
+6. Vazamento via Copilots (R2): exposição de informações por uso inadequado de assistentes de IA.
+7. Limitação de taxa e cotas (R4): impacto das restrições e do controle de taxa nas APIs do Graph/SharePoint.
+8. Lista grande (R5): listas no SharePoint ultrapassando limites de visualização e consulta.
+9. Logs indisponíveis (R8): ausência de registros de execução ou auditoria quando necessários.
+10. Outros riscos (R15): espaço reservado para riscos residuais ou novos ainda não classificados.
+11. LGPD (R9): tratamento inadequado de dados pessoais e não conformidade legal.
+12. Atrasos na replicação (R10): tempo excessivo entre mudanças no SharePoint e registro no GitHub.
+13. Relatórios desatualizados (R11): dashboards e relatórios sem atualização no Power BI.
+14. Indisponibilidade Microsoft 365 (R12): incidentes externos que afetam os serviços.
+15. Falha de backup (R13): problemas que impedem restauração confiável dos dados.
+
+### A. Riscos ligados ao sistema (técnico, de negócio e de compliance/lei)
+
+Segurança e privacidade: os itens R1, R2, R7 e R9 pedem controles como auditoria centralizada, rótulos de sensibilidade, menor privilégio no SharePoint e Teams, varredura de segredos no GitHub e configuração segura dos Copilots para manter dados dentro dos limites corporativos. A aderência à legislação de proteção de dados orienta políticas e registros de tratamento.
+
+Governança de código e rastreabilidade: os itens R6 e R8 exigem proteção de branches, revisões obrigatórias, verificações de status, commits assinados e aumento do período de retenção de artefatos e logs do GitHub. Registros de auditoria da organização devem ser coletados periodicamente.
+
+Limites e disponibilidade de plataformas: os itens R3, R4, R5 e R12 pedem uso de notificações de mudança do Graph com repetição e backoff, paginação e indexação para contornar limites de consulta, atenção ao limite de 5.000 itens em listas e acompanhamento da saúde dos serviços Microsoft 365 para gerir incidentes.
+
+### B. Oportunidades de melhoria dos SLAs
+
+Evidenciar sucesso e falha: a própria execução no GitHub Actions registra status, duração e logs, permitindo medir taxa de sucesso, falha e novas tentativas. Os logs de auditoria do GitHub e do Microsoft Purview mostram quem alterou o quê e quando.
+
+Evidenciar disponibilidade e incidentes: a definição de SLO de disponibilidade da pipeline, com orçamento de erro e ritmo de consumo, permite pausar mudanças quando a estabilidade está em risco. Incidentes devem ser registrados com referência ao histórico de saúde do Microsoft 365.
+
+Evidenciar desempenho e atualização de relatórios: o histórico de atualização do Power BI ajuda a acompanhar o frescor dos dados e disparar alertas sempre que o limite configurado for ultrapassado. Quando necessário, o refresh pode ser acionado por automação.
+
+Aumentar tolerância a falhas: empregar idempotência por chave natural (item e versão), fila de mensagens para falhas, reprocesso automático de execuções e estratégias anti–throttling com paginação e backoff exponencial.
+
+---
+
+## Conclusão
+
+Com a matriz 3×5, cada quadrado recebe um risco concreto e rastreável, facilitando a priorização e a comunicação. Os riscos mais críticos concentram-se em confidencialidade, governança de mudanças e limites de plataforma. As oportunidades de melhoria se apoiam em métricas claras de serviço, trilhas de auditoria integradas e automações de reprocesso. A proposta SharePoint ↔ GitHub, com uso responsável de IA, cria uma base objetiva para reduzir risco residual e melhorar continuamente a confiabilidade do portfólio do Metrô.
 
 ---
 
@@ -305,5 +350,3 @@ _(Analise os ganhos e perdas resultantes das decisões arquiteturais e o impacto
 _(As próximas seções serão adicionadas conforme os artefatos da Sprint 5 forem definidos.)_
 
 # Referências
-_conteúdo_
-
