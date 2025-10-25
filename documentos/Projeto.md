@@ -13,14 +13,13 @@
 
 ## Integrantes:
 
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
+- <a href="https://www.linkedin.com/in/arthur-bretas/">Arthur Bretas</a>
+- <a href="https://www.linkedin.com/in/danielaraujogonncalves/">Daniel Augusto</a>
+- <a href="https://www.linkedin.com/in/daviversan/">Davi Versan</a>
+- <a href="https://www.linkedin.com/in/anna-riciopo/">Anna Riciopo</a>
+- <a href="https://www.linkedin.com/in/andre-lobo-dev/">Andre Lobo</a>
+- <a href="https://www.linkedin.com/in/calebe-matias/">Calebe Matias</a>
+- <a href="https://www.linkedin.com/in/anacdejesus/">Ana Carolina</a>
 
 # Sumário
 Incluir Sumário
@@ -391,7 +390,6 @@ Com base nas vulnerabilidades listadas e no objetivo de negócio (evoluir para u
 
 - **Rastreabilidade**: É o pilar estratégico. O business driver central do novo sistema é habilitar análises preditivas e estratégicas (ex: simular portfólios, calcular probabilidade de benefícios). Sem uma base de dados única que conecte o benefício (do Miro) ao avanço do projeto (do SharePoint/Cronograma), não é possível estruturar uma IA que seja treinada e consiga realizar essas análises.
 
-- **Interoperabilidade**: É o pilar da automação. Um dos principais drivers é reduzir a carga manual. A nova IA deve "ler e resumir" os múltiplos formatos de cronograma para automatizar o preenchimento de status. Sem interoperabilidade, o sistema continua dependendo de inserção manual, e o ganho de eficiência não é realizado.
 
 - **Segurança** É o pilar da fundação. A nova arquitetura centralizará dados estratégicos e permitirá o acesso via IA. Isso aumenta o risco se a gestão de acesso não for robusta. Automatizar o provisionamento (um requisito do PMO) é essencial para mitigar o risco de compliance e garantir que a automação não exponha dados confidenciais.
 
@@ -415,11 +413,7 @@ Controle de riscos e mitigação:
 
 - Melhorias em usabilidade e experiência: O PMO é liberado do gargalo operacional de setup de projetos. A criação de um novo projeto (e suas permissões) passa de um processo manual de horas para uma ação automatizada de minutos.
 
-**Interoperabilidade:** A solução incluirá um fluxo de ingestão de dados assistido por IA, capaz de ler, interpretar e padronizar os diferentes formatos de cronograma (Project, Excel) anexados ao projeto.
 
-- Risco Mitigado: Corrige a dependência de inserção manual e o risco de dados inconsistentes. O sistema passa a ler a "fonte da verdade" (o arquivo de cronograma), garantindo a acurácia dos dados de avanço e habilitando a automação dos relatórios.
-
-- Melhorias em usabilidade e experiência: O líder de projeto deixa de ser um "digitador de status" e passa a ser um "validador". A IA irá ler o cronograma e sugerir o rascunho do relatório de status mensal, exigindo apenas a revisão e o ajuste fino do gestor.
 
 
 ### Indicadores e evidências de melhoria:
@@ -430,7 +424,7 @@ Controle de riscos e mitigação:
 | :--- | :--- | :--- | :--- |
 | **Rastreabilidade** | Tempo para correlacionar o avanço de um projeto ao seu benefício estratégico. | **Horas/Dias.** <br> (Análise manual, comparando arquivos PDF com listas). | **Segundos.** <br> (Consulta em tempo real via agente de IA). |
 | **Segurança** | Tempo para provisionar o acesso completo de um novo projeto (SharePoint + Power BI). | **Horas.** <br> (Processo manual, fragmentado e sujeito a erros). | **Minutos.** <br> (Processo automatizado e centralizado). |
-| **Interoperabilidade** | Tempo gasto por líderes de projeto na elaboração do relatório de status mensal. | **Horas/Mês.** <br> (Coleta manual de dados do cronograma e digitação no SharePoint). | **Minutos/Mês.** <br> (Revisão e validação do rascunho gerado pela IA). |
+
 
 
 
@@ -534,4 +528,4 @@ _(Analise os ganhos e perdas resultantes das decisões arquiteturais e o impacto
 # 14. [A construir]
 _(As próximas seções serão adicionadas conforme os artefatos da Sprint 5 forem definidos.)_
 
-# Referências
+# Referências 
