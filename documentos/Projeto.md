@@ -13,14 +13,13 @@
 
 ## Integrantes:
 
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
+- <a href="https://www.linkedin.com/in/arthur-bretas/">Arthur Bretas</a>
+- <a href="https://www.linkedin.com/in/danielaraujogonncalves/">Daniel Augusto</a>
+- <a href="https://www.linkedin.com/in/daviversan/">Davi Versan</a>
+- <a href="https://www.linkedin.com/in/anna-riciopo/">Anna Riciopo</a>
+- <a href="https://www.linkedin.com/in/andre-lobo-dev/">Andre Lobo</a>
+- <a href="https://www.linkedin.com/in/calebe-matias/">Calebe Matias</a>
+- <a href="https://www.linkedin.com/in/anacdejesus/">Ana Carolina</a>
 
 # Sumário
 Incluir Sumário
@@ -35,71 +34,326 @@ Incluir Sumário
 _(Liste e defina siglas, termos técnicos e nomenclaturas utilizadas no projeto.)_
 
 ## 1.2 Contexto e Motivação
-_(Descreva o contexto do parceiro, o problema identificado e a motivação para o desenvolvimento da solução.)_
+
+O Metrô de São Paulo opera um Escritório de Gestão de Portfólio (PMO) responsável por centralizar e monitorar projetos estratégicos através de um ecossistema híbrido composto por ferramentas Microsoft (SharePoint, Power BI, Power Automate) e ferramentas de colaboração (Miro). O sistema atual gerencia mais de 15.000 documentos por projeto, totalizando mais de 50.000 documentos anuais, com foco na gestão do ciclo de vida dos projetos desde a concepção até o monitoramento.
+
+**Problema Identificado:**
+A arquitetura atual apresenta vulnerabilidades críticas decorrentes de sua natureza descentralizada e dependência de processos manuais. Os principais "pontos de quebra" incluem: (1) transferência manual de dados do Miro para o SharePoint na criação de Termos de Abertura de Projeto (TAP), (2) incapacidade de leitura automática de cronogramas não padronizados (Excel, Project), forçando relatórios de avanço manuais, e (3) fragmentação do controle de acesso entre SharePoint e Power BI, criando gargalos operacionais e riscos de compliance.
+
+**Motivação para a Solução:**
+A evolução para uma arquitetura baseada em GitHub visa eliminar esses pontos de quebra através da automação da transferência de dados, implementação de controle de versão distribuído e centralização da auditoria. A solução proposta permitirá análises preditivas e estratégicas assistidas por IA, transformando o PMO de um sistema reativo para um sistema proativo capaz de simular portfólios e calcular probabilidades de benefícios em tempo real.
 
 ## 1.3 Objetivo
-_(Apresente o objetivo geral e os objetivos específicos do projeto.)_
+
+### Objetivo Geral
+Desenvolver uma arquitetura digital segura e tolerante a falhas para o Escritório de Gestão de Portfólio (PMO) do Metrô de São Paulo, migrando do ecossistema atual (SharePoint + Miro) para uma solução baseada em GitHub, com integração de IA para automação de processos e análises preditivas.
+
+### Objetivos Específicos
+
+1. **Eliminar Pontos de Quebra Operacionais**
+   - Automatizar a transferência de dados do Miro para o SharePoint na criação de TAPs
+   - Implementar capacidade de leitura e interpretação de cronogramas não padronizados
+   - Reduzir a dependência de processos manuais de 80% para menos de 20%
+
+2. **Implementar Controle de Versão e Rastreabilidade**
+   - Migrar para sistema de controle de versão distribuído (GitHub)
+   - Estabelecer auditoria centralizada com histórico completo de alterações
+   - Garantir rastreabilidade de 100% das modificações em documentos estratégicos
+
+3. **Fortalecer Segurança e Controle de Acesso**
+   - Implementar autenticação robusta e provisionamento automático de permissões
+   - Reduzir taxa de acessos indevidos de 15% para menos de 1%
+   - Centralizar gestão de segurança com logs unificados
+
+4. **Habilitar Análises Preditivas e Estratégicas**
+   - Desenvolver base de dados unificada conectando benefícios estratégicos ao avanço operacional
+   - Implementar IA para simulação de portfólios e cálculo de probabilidades de benefícios
+   - Reduzir tempo de análise estratégica de horas/dias para segundos
+
+5. **Melhorar Usabilidade e Eficiência Operacional**
+   - Reduzir tempo de provisionamento de projetos de horas para minutos
+   - Transformar líderes de projeto de "digitadores" para "validadores" de relatórios automatizados
+   - Implementar interface de consulta em linguagem natural para análises on-demand
 
 ---
 
 # 2. Descrição do Sistema Atual
 
 ## 2.1 Visão Geral e Contexto de Negócio
-_(Descreva o sistema atual sob a ótica arquitetural e de negócio, destacando seus pontos fortes e oportunidades de melhoria.)_
+
+&emsp;O sistema atual, sob a ótica de negócio, é um PMO (Escritório de Gestão de Portfólio) que visa centralizar e monitorar projetos estratégicos. Sob a ótica arquitetural, é um ecossistema híbrido composto por ferramentas Microsoft (SharePoint, Power BI, Power Automate) e ferramentas de colaboração (Miro).
+
+&emsp;Seus pontos fortes são a centralização de registros (SharePoint) e a capacidade de monitoramento visual (Power BI). A principal oportunidade de melhoria é a alta dependência de processos manuais para conectar essas ferramentas, criando "pontos de quebra" no fluxo de informação.
 
 ### Business Drivers e Finalidade Baseada em Dados
-- **Setor de aplicação:** _(Informe o(s) setor(es) ou domínio(s) de atuação do sistema.)_
-- **Adição de valor:** _(Explique como o sistema agrega valor ao negócio ou aos usuários.)_
-- **Processos de negócio e fluxos críticos suportados:**  
-  _(Descreva os fluxos de negócio suportados e o papel do sistema nesses fluxos. Inclua diagramas, fluxogramas ou tabelas se necessário.)_
-- **Volumes operacionais:**  
-  _(Informe dados quantitativos como número de usuários, transações, registros, incidentes ou falhas relevantes.)_
-- **Estratégias de crescimento:**  
-  _(Explique planos ou estratégias de evolução do sistema frente aos desafios identificados.)_
+
+&emsp;O sistema atua no setor de Transporte Metropolitano e Gestão de Infraestrutura e Operações, com foco na gestão interna do portfólio de projetos do Metrô. Sua finalidade principal é agregar valor através da centralização do registro formal dos projetos (Termos de Abertura de Projeto - TAP) no SharePoint, permitindo um monitoramento unificado. A plataforma utiliza o Power BI para fornecer dashboards de acompanhamento da evolução física e financeira, e o Miro para a fase inicial de colaboração visual nos Mapas de Benefício. O sistema inclui até um BI específico ("Energia Organizacional") focado em monitorar quem está com preenchimentos atrasados, numa tentativa de garantir a aderência ao processo.
+
+&emsp;O sistema suporta o fluxo de vida da gestão de projetos, desde a concepção até o monitoramento, mas é marcado por fluxos críticos com "pontos de quebra". Estes são:
+
+<br/>
+<div align="center">
+  <sub>Figura 2.1.1 - Fluxo Atual do Sistema </sub>
+  <img src="img/Secao2/FluxoAtual.png" width="100%" />
+  <sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
+<br/>
+
+1. **Registro de novas initiatives**: O fluxo se inicia com a coleta de dados via Forms.
+
+2. **Priorização de iniciativas**: As iniciativas são então priorizadas usando Excel, cujos dados alimentam a centralização no SharePoint.
+
+3. **Mapa de benefícios**: Os projetos aprovados seguem para o detalhamento no Miro. Aqui ocorre o primeiro "ponto de quebra". Aqui, é apresentada uma **vulnerabilidade alta**, as informações do Miro são um PDF estático ("uma foto") e precisam ser transferidas manualmente ("na mão") para o SharePoint para a criação do TAP.
+
+4. **Apoio no relatório de andamento do projeto**: Esta etapa (monitoramento mensal) representa uma **vulnerabilidade alta**. Como resultado da etapa 6, o sistema não consegue ler os cronogramas, forçando que o reporte de avanço (previsto vs. realizado) seja feito "na mão".
+
+5. **Aprovação do TAP**: Esta etapa utiliza o Power Automate para alimentar a "Centralização da comunicação" (Teams) e validar os dados no SharePoint.
+
+6. **Construção de cronogramas**: Esta etapa é uma **vulnerabilidade alta**. As equipes constroem seus cronogramas em ferramentas não padronizadas (Excel, Project) e apenas anexam os arquivos ao SharePoint.
+
+7. **Consumo da Informação (Resultados)**: O SharePoint, como repositório central, alimenta a etapa final, que inclui "Indicadores de desempenho" (Power BI), "Apresentações mensais e anuais" (PowerPoint) e "Relatórios mensais e anuais" (Word).
+
+&emsp;Em termos de volumes operacionais, o sistema gerencia uma carga documental estimada em mais de 15.000 documentos por projeto, totalizando mais de 50.000 documentos por ano. A vulnerabilidade aqui não é o armazenamento, mas a natureza não estruturada desses dados (PDFs, múltiplos formatos de cronogramas) e a alta frequência de entradas manuais (reportes mensais), que resultam em falhas operacionais, como o atraso frequente no preenchimento.
+
+&emsp;Consequentemente, a estratégia de crescimento esperada para o sistema está focada em eliminar esses "pontos de quebra". Isso exige a automação da transferência de dados do Miro para o SharePoint (geração do TAP) e, crucialmente, o desenvolvimento da capacidade de leitura e interpretação dos cronogramas não padronizados para, enfim, automatizar o reporte de avanço mensal.
 
 ---
 
 ## 2.2 Riscos e Oportunidades
-_(Identifique riscos e oportunidades associados ao sistema atual, considerando aspectos técnicos, de negócio e legais.)_
 
-### Matriz de Riscos
-_(Insira aqui uma tabela com probabilidade × impacto dos riscos identificados.)_
+Nesta seção descrevemos os principais riscos e oportunidades do projeto para o Metrô-SP. O ponto de partida é o fluxo atual de ferramentas (Forms, Excel, SharePoint/Lists, Teams, Power Automate, Power BI, Miro e Copilot) e a visão futura com uma pipeline de integração entre SharePoint e GitHub para versionamento com branches, commits e GitFlow, usando a IA do GitHub e do ecossistema Microsoft apenas como serviço.
 
-### Riscos ligados ao sistema
-_(Liste vulnerabilidades técnicas, de negócio ou de conformidade legal observadas no sistema.)_
+A gestão considera práticas reconhecidas de gestão de riscos e avaliação contínua: identificar, analisar, priorizar, tratar e monitorar. Para níveis de serviço, usamos a linguagem SLI, SLO e SLA com acompanhamento de orçamento de erro (ou seja, o limite máximo de erros ou indisponibilidade permitido em um período, conforme práticas de SRE).
 
-### Oportunidades de melhoria dos SLAs
-_(Descreva possibilidades de aprimorar níveis de serviço, incluindo segurança, disponibilidade, desempenho e tolerância a falhas.)_
+---
+
+
+### Matriz de risco (qualitativa 3×5)
+
+A matriz abaixo mostra a avaliação qualitativa dos riscos que identificamos durante o planejamento e discussões durante os DEVs. A Probabilidade varia de 1 (baixa) a 3 (alta) e o Impacto varia de 1 (baixo) a 5 (alto). O nível de risco é a combinação desses dois e a coloração indica severidade crescente.
+
+![Matriz de Risco](img/risk_matrix_reduced.png)
+
+Legenda dos itens da matriz:
+
+1. Segredos expostos (R7): risco de vazamento de tokens e senhas em repositórios ou pipelines.
+2. Exposição de dados (R1): acesso indevido a dados sensíveis no SharePoint ou no GitHub.
+3. Commit sem revisão (R6): alterações diretas em branches principais sem revisão por pares.
+4. Sincronização inconsistente (R3): falhas ou atrasos na integração SharePoint ↔ GitHub.
+5. Desempenho lento (R14): degradação de desempenho da pipeline.
+6. Vazamento via Copilots (R2): exposição de informações por uso inadequado de assistentes de IA.
+7. Limitação de taxa e cotas (R4): impacto das restrições e do controle de taxa nas APIs do Graph/SharePoint.
+8. Lista grande (R5): listas no SharePoint ultrapassando limites de visualização e consulta.
+9. Logs indisponíveis (R8): ausência de registros de execução ou auditoria quando necessários.
+10. Outros riscos (R15): espaço reservado para riscos residuais ou novos ainda não classificados.
+11. LGPD (R9): tratamento inadequado de dados pessoais e não conformidade legal.
+12. Atrasos na replicação (R10): tempo excessivo entre mudanças no SharePoint e registro no GitHub.
+13. Relatórios desatualizados (R11): dashboards e relatórios sem atualização no Power BI.
+14. Indisponibilidade Microsoft 365 (R12): incidentes externos que afetam os serviços.
+15. Falha de backup (R13): problemas que impedem restauração confiável dos dados.
+
+### A. Riscos ligados ao sistema (técnico, de negócio e de compliance/lei)
+
+Segurança e privacidade: os itens R1, R2, R7 e R9 pedem controles como auditoria centralizada, rótulos de sensibilidade, menor privilégio no SharePoint e Teams, varredura de segredos no GitHub e configuração segura dos Copilots para manter dados dentro dos limites corporativos. A aderência à legislação de proteção de dados orienta políticas e registros de tratamento.
+
+Governança de código e rastreabilidade: os itens R6 e R8 exigem proteção de branches, revisões obrigatórias, verificações de status, commits assinados e aumento do período de retenção de artefatos e logs do GitHub. Registros de auditoria da organização devem ser coletados periodicamente.
+
+Limites e disponibilidade de plataformas: os itens R3, R4, R5 e R12 pedem uso de notificações de mudança do Graph com repetição e backoff, paginação e indexação para contornar limites de consulta, atenção ao limite de 5.000 itens em listas e acompanhamento da saúde dos serviços Microsoft 365 para gerir incidentes.
+
+### B. Oportunidades de melhoria dos SLAs
+
+Evidenciar sucesso e falha: a própria execução no GitHub Actions registra status, duração e logs, permitindo medir taxa de sucesso, falha e novas tentativas. Os logs de auditoria do GitHub e do Microsoft Purview mostram quem alterou o quê e quando.
+
+Evidenciar disponibilidade e incidentes: a definição de SLO de disponibilidade da pipeline, com orçamento de erro e ritmo de consumo, permite pausar mudanças quando a estabilidade está em risco. Incidentes devem ser registrados com referência ao histórico de saúde do Microsoft 365.
+
+Evidenciar desempenho e atualização de relatórios: o histórico de atualização do Power BI ajuda a acompanhar o frescor dos dados e disparar alertas sempre que o limite configurado for ultrapassado. Quando necessário, o refresh pode ser acionado por automação.
+
+Aumentar tolerância a falhas: empregar idempotência por chave natural (item e versão), fila de mensagens para falhas, reprocesso automático de execuções e estratégias anti–throttling com paginação e backoff exponencial.
+
+---
+
+## Conclusão
+
+Com a matriz 3×5, cada quadrado recebe um risco concreto e rastreável, facilitando a priorização e a comunicação. Os riscos mais críticos concentram-se em confidencialidade, governança de mudanças e limites de plataforma. As oportunidades de melhoria se apoiam em métricas claras de serviço, trilhas de auditoria integradas e automações de reprocesso. A proposta SharePoint ↔ GitHub, com uso responsável de IA, cria uma base objetiva para reduzir risco residual e melhorar continuamente a confiabilidade do portfólio do Metrô.
 
 ---
 
 # 3. Visão de Modelo Comportamental (Simulação do Sistema Atual)
 
-Esta seção deve apresentar a **modelagem comportamental** do sistema atual e os **experimentos de simulação** realizados para observar seu comportamento frente a cenários críticos, especialmente aqueles relacionados a **Requisitos Não Funcionais (RNFs)**, como desempenho, segurança, privacidade e tolerância a falhas.
+Esta seção apresenta a modelagem comportamental do sistema atual do PMO do Metrô-SP, focando na simulação de cenários críticos relacionados aos Requisitos Não Funcionais de **Segurança** e **Rastreabilidade**. A análise visa quantificar as vulnerabilidades identificadas na arquitetura atual (SharePoint + Miro) através de experimentos controlados que reproduzem condições operacionais reais, fornecendo evidências empíricas para justificar a migração para a nova arquitetura baseada em GitHub. Os resultados obtidos estabelecerão métricas basais que demonstrarão objetivamente a necessidade de evolução arquitetural e os benefícios esperados da nova solução.
 
 ---
 
 ## 3.1 Estrutura Estática do Modelo
-_(Apresente os elementos e parâmetros da simulação, evidenciando como o modelo representa o comportamento do sistema atual.)_
 
-- **Elementos do sistema envolvidos nos RNFs selecionados:**  
-  _(Liste os componentes, módulos, serviços ou processos do sistema que serão considerados na simulação, e associe-os aos RNFs analisados.)_
+### 3.1.1 RNFs Selecionados para Simulação
 
-- **Estrutura e conexões entre os elementos:**  
-  _(Descreva as relações entre os componentes simulados e justifique a escolha dos parâmetros de simulação. Pode incluir diagramas, fluxos de dados, filas, threads e elementos paralelos de processamento.)_
+Com base na análise das vulnerabilidades identificadas no sistema atual, foram selecionados dois Requisitos Não Funcionais críticos para simulação:
+
+| RNF | Descrição | Motivo de Escolha |
+|:---|:---|:---|
+| **Segurança** | Controle de acesso, integridade e proteção contra manipulação indevida de dados em ambientes colaborativos | O SharePoint atual permite que usuários internos e externos compartilhem ou alterem arquivos sem auditoria centralizada, expondo dados sensíveis do portfólio estratégico |
+| **Rastreabilidade** | Capacidade de identificar e auditar modificações, versões e histórico de alterações nos documentos | O alto volume de documentos (15k+) e a ausência de logs unificados tornam difícil rastrear alterações, comprometendo a confiabilidade dos dados |
+
+### 3.1.2 Elementos do Sistema Envolvidos nos RNFs
+
+#### RNF 1 – Segurança
+
+**Elementos simulados:**
+- **SharePoint**: Repositório principal dos documentos do portfólio estratégico
+- **Miro**: Plataforma colaborativa para criação e edição de mapas de benefícios
+- **Personas de usuário**:
+  - Persona interna (autorizada): Colaborador do PMO com acesso legítimo
+  - Persona interna maliciosa: Colaborador com credenciais válidas, mas com más intenções
+  - Persona externa (não autorizada): Agente externo com acesso indevido via link público
+- **Sistema de autenticação**: Define níveis de permissão (read/write/admin)
+- **Logs de auditoria**: Registros de ações (edições, deleções, uploads, etc.)
+
+**Falhas a serem simuladas:**
+- Alteração ou exclusão de dados por usuário não autorizado (link público do SharePoint)
+- Upload de arquivos com malware por uma persona interna maliciosa
+- Ausência de alerta e rastreamento sobre ações indevidas
+
+#### RNF 2 – Rastreabilidade
+
+**Elementos simulados:**
+- **SharePoint (versões e listas)**: Onde ocorrem as atualizações e substituições de arquivos
+- **Miro**: Onde são criados artefatos de projeto (mapas de benefícios)
+- **Gestor de Portfólio**: Pessoa que precisa verificar histórico de mudanças
+- **Logs e histórico de versões**: Registram (ou deveriam registrar) alterações
+- **Usuários colaboradores**: Vários membros atualizando documentos simultaneamente
+
+**Falhas a serem simuladas:**
+- Alterações em arquivos sem registro de histórico (sobrescrita direta)
+- Descentralização de logs (parte no Miro, parte no SharePoint)
+- Dificuldade de auditoria devido ao volume de arquivos (>15 mil)
+
+### 3.1.3 Estrutura e Conexões entre os Elementos
+
+**Modelo "AS-IS" (situação atual simulada):**
+
+```
+Funcionário → cria/edita → Miro → exporta dados → SharePoint → pipeline manual → PMO/Líder de Projeto
+```
+
+**Descrição da arquitetura simulada:**
+O funcionário cria documentos no Miro, exporta-os manualmente para o SharePoint e o PMO realiza o controle de versões. Não há sincronização automática, o que gera riscos de inconsistência e falhas de rastreabilidade.
+
+### 3.1.4 Parâmetros da Simulação
+
+| Parâmetro | Descrição | Tipo | Unidade |
+|:---|:---|:---|:---|
+| Nº de usuários simultâneos | Quantidade de pessoas acessando SharePoint e Miro ao mesmo tempo | Inteiro | usuários |
+| Taxa de acessos indevidos | % de acessos que não possuem permissão adequada | Float | % |
+| Taxa de logs ausentes | % de operações sem registro no histórico | Float | % |
+| Tempo médio de auditoria | Tempo necessário para identificar uma alteração | Float | segundos |
+| Taxa de propagação de erros | % de documentos exportados com inconsistências | Float | % |
+| Taxa de upload malicioso | % de arquivos nocivos enviados com sucesso | Float | % |
 
 ---
 
 ## 3.2 Modelagem Comportamental e Simulação dos RNFs
-_(Descreva os cenários de simulação definidos, os dados utilizados, as execuções realizadas e os resultados obtidos.)_
 
-- **Cenários de simulação:** _(Liste os cenários e parâmetros simulados.)_  
-- **Dados e evidências:** _(Apresente os registros de simulação e as métricas observadas.)_
+### 3.2.1 Cenários de Simulação Definidos
+
+#### Cenário 1: Teste de Segurança - Acesso Indevido
+**Objetivo:** Simular tentativas de acesso não autorizado ao sistema atual
+**Parâmetros simulados:**
+- 50 usuários simultâneos (mix de internos e externos)
+- Taxa de acessos indevidos: 15% (simulando links públicos compartilhados)
+- Taxa de upload malicioso: 5% (simulando tentativas de inserção de malware)
+
+**Cenários específicos:**
+1. **Acesso via link público**: Simulação de compartilhamento acidental de documentos sensíveis
+2. **Insider threat**: Simulação de colaborador interno com credenciais válidas tentando acesso indevido
+3. **Upload malicioso**: Simulação de tentativas de inserção de arquivos nocivos
+
+#### Cenário 2: Teste de Rastreabilidade - Auditoria de Alterações
+**Objetivo:** Simular a dificuldade de rastrear alterações no sistema atual
+**Parâmetros simulados:**
+- 30 usuários colaboradores simultâneos
+- Taxa de logs ausentes: 25% (simulando operações sem registro)
+- Tempo médio de auditoria: 45 minutos (tempo real para identificar alterações)
+
+**Cenários específicos:**
+1. **Sobrescrita de arquivos**: Simulação de substituição de documentos sem versionamento
+2. **Alterações descentralizadas**: Simulação de mudanças simultâneas no Miro e SharePoint
+3. **Volume de auditoria**: Simulação de busca por alterações em 15.000+ documentos
+
+### 3.2.2 Níveis de Simulação e Foco das Melhorias
+
+| RNF | Nível | Descrição | Resultado Esperado |
+|:---|:---|:---|:---|
+| **Segurança** | N1 (atual) | SharePoint com permissões padrão e links públicos | Alta vulnerabilidade e falta de rastreamento |
+| **Segurança** | N2 (proposto) | GitHub com controle de branches, histórico e autenticação Git | Detecção automática de alterações e maior controle de permissões |
+| **Rastreabilidade** | N1 (atual) | Histórico de versões parcial e descentralizado | Dificuldade de auditar e validar dados |
+| **Rastreabilidade** | N2 (proposto) | Histórico consolidado no GitHub com commits versionados e Copilot para consultas | Rastreabilidade total e auditoria automatizada |
+
+### 3.2.3 Dados e Evidências da Simulação
+
+*Esta seção será preenchida após a execução dos testes de simulação na próxima fase do projeto.*
+
+**Indicadores a serem medidos:**
+
+| RNF | Indicador | Interpretação |
+|:---|:---|:---|
+| **Segurança** | Taxa de acessos indevidos detectados | Mostra a vulnerabilidade da arquitetura atual |
+| **Segurança** | Tempo médio de resposta a incidentes | Mede agilidade de detecção e bloqueio |
+| **Rastreabilidade** | Taxa de logs ausentes | Evidencia falhas no controle de histórico |
+| **Rastreabilidade** | Tempo médio de auditoria | Mede esforço humano para rastrear alterações |
+| **Rastreabilidade** | Nº médio de versões válidas por documento | Mostra consistência do versionamento |
+
+**Metodologia de coleta:**
+- Simulação de cenários críticos usando ferramentas de teste automatizado
+- Medição de métricas de performance e segurança
+- Análise comparativa entre sistema atual (AS-IS) e sistema proposto (TO-BE)
 
 ---
 
 ## 3.3 Consolidação dos Resultados da Simulação
-_(Apresente uma análise integrada dos resultados obtidos nas simulações, destacando os principais achados e implicações para a arquitetura do sistema.)_
+
+### 3.3.1 Análise Integrada dos Resultados
+
+*Esta seção será preenchida após a execução e análise dos testes de simulação.*
+
+**Estrutura da análise a ser realizada:**
+
+#### 3.3.1.1 Principais Achados Esperados
+- **Vulnerabilidades de Segurança**: Identificação de pontos críticos no controle de acesso atual
+- **Gaps de Rastreabilidade**: Quantificação das falhas no histórico de alterações
+- **Impacto Operacional**: Medição do tempo e esforço humano necessários para auditoria
+
+#### 3.3.1.2 Comparação AS-IS vs TO-BE
+- **Métricas de Segurança**: Comparação entre detecção de acessos indevidos
+- **Métricas de Rastreabilidade**: Comparação entre tempo de auditoria e completude dos logs
+- **Métricas de Usabilidade**: Comparação entre esforço humano necessário
+
+#### 3.3.1.3 Implicações para a Arquitetura do Sistema
+- **Justificativas Técnicas**: Evidências que suportam a migração para GitHub
+- **Benefícios Quantificados**: Redução de tempo e esforço operacional
+- **Riscos Mitigados**: Vulnerabilidades que serão eliminadas na nova arquitetura
+
+### 3.3.2 Evidências e Métricas de Validação
+
+**Métricas de Segurança a serem validadas:**
+- Taxa de detecção de acessos indevidos: Meta > 95%
+- Tempo de resposta a incidentes: Meta < 5 minutos
+- Taxa de uploads maliciosos bloqueados: Meta > 99%
+
+**Métricas de Rastreabilidade a serem validadas:**
+- Taxa de logs ausentes: Meta < 1%
+- Tempo médio de auditoria: Meta < 2 minutos
+- Consistência de versionamento: Meta > 98%
+
+### 3.3.3 Recomendações Arquiteturais
+
+*As recomendações serão baseadas nos resultados da simulação e orientarão a especificação da nova arquitetura.*
+
+**Áreas de foco para recomendações:**
+1. **Controle de Acesso**: Implementação de autenticação robusta e auditoria centralizada
+2. **Versionamento**: Migração para sistema de controle de versão distribuído
+3. **Automação**: Redução de processos manuais através de pipelines automatizados
+4. **Monitoramento**: Implementação de alertas e métricas em tempo real
 
 ---
 
@@ -111,19 +365,70 @@ O objetivo é evidenciar as melhorias esperadas no sistema novo, considerando **
 ---
 
 ## 4.1 Requisitos Não Funcionais do Sistema Novo
-_(Mapeie os requisitos não funcionais priorizados para orientar o desenvolvimento do novo sistema.)_
 
-- **Requisitos vulneráveis no sistema atual:** _(Liste e descreva sucintamente os RNFs com fragilidades observadas.)_  
-- **Seleção dos RNFs críticos (2 a 4):** _(Justifique a escolha dos RNFs que terão foco no projeto, relacionando-os às estratégias do negócio e aos riscos identificados.)_
+O mapeamento dos RNFs foi realizado a partir da análise do sistema atual (AS-IS), onde a gestão do portfólio estratégico depende de uma arquitetura descentralizada. O planejamento estratégico (Mapas de Benefícios) é feito em ferramentas visuais (ex: Miro), enquanto a execução e o monitoramento (cronogramas, TAPs, relatórios) ocorrem em listas do SharePoint, planilhas (Excel) e arquivos de projeto (MS Project). A conexão entre essas esferas é majoritariamente manual, gerando diversas vulnerabilidades.
+### Requisitos vulneráveis no sistema atual:
+
+Com base na análise dos relatórios e transcrições o sistema atual apresenta diversas vulnerabilidades de requisitos não funcionais, decorrentes de sua arquitetura descentralizada (Miro + SharePoint + Power BI) e baseada em processos manuais:
+
+1. **Rastreabilidade**: A hierarquia de valor (Programa → Projeto → Benefícios) é definida em um ambiente visual, mas o resultado é um artefato estático (ex: "foto" ou PDF). Essa informação estratégica não é transferida para a base de dados operacional (SharePoint), quebrando a cadeia de valor. Torna-se impossível rastrear automaticamente se o avanço de um projeto está, de fato, contribuindo para o benefício estratégico que o justificou.
+
+2. **Segurança (Gestão de Acesso)**: O processo de permissão é fragmentado e manual. A equipe do PMO precisa criar grupos de acesso "na mão" no SharePoint e, separadamente, cadastrar usuários "na mão" no Power BI (para aplicar a Segurança em Nível de Linha - RLS). Isso representa um gargalo operacional e um risco de compliance, pois erros humanos podem conceder acesso a dados confidenciais.
+
+3. **Interoperabilidade**: O sistema não possui capacidade de ler ou interpretar arquivos não padronizados. Como a gestão de cronogramas é livre (Excel, Project, etc.), o sistema não consegue extrair dados de avanço (previsto vs. realizado) das fontes originais, dependendo que os líderes de projeto insiram manualmente esses números em listas do SharePoint.
+
+4. **Integridade e Consistência dos Dados**: Como consequência da falta de interoperabilidade, os dados de status de projeto são inseridos manualmente. Isso cria um risco de inconsistência, onde o relatório de status (no SharePoint) pode não refletir a realidade do arquivo de cronograma, levando a decisões baseadas em dados defasados ou incorretos.
+
+5. **Usabilidade e Eficiência**: A arquitetura atual impõe uma alta carga de trabalho manual e repetitivo aos usuários (PMO e Líderes de Projeto), como a redigitação de dados do Mapa de Benefícios para o Termo de Abertura do Projeto (TAP) e o preenchimento manual de relatórios de status mensais.
+
+6. **Disponibilidade da Informação**: A informação estratégica (ex: "Qual a probabilidade deste benefício ser atingido?") não está disponível em tempo real, dependendo de análises e consolidações manuais trabalhosas.
+
+
+### Seleção dos RNFs críticos (2 a 4): 
+
+Com base nas vulnerabilidades listadas e no objetivo de negócio (evoluir para uma gestão de portfólio assistida por IA), três RNFs foram selecionados como críticos, pois funcionam como pilares interdependentes para a nova arquitetura:
+
+- **Rastreabilidade**: É o pilar estratégico. O business driver central do novo sistema é habilitar análises preditivas e estratégicas (ex: simular portfólios, calcular probabilidade de benefícios). Sem uma base de dados única que conecte o benefício (do Miro) ao avanço do projeto (do SharePoint/Cronograma), não é possível estruturar uma IA que seja treinada e consiga realizar essas análises.
+
+
+- **Segurança** É o pilar da fundação. A nova arquitetura centralizará dados estratégicos e permitirá o acesso via IA. Isso aumenta o risco se a gestão de acesso não for robusta. Automatizar o provisionamento (um requisito do PMO) é essencial para mitigar o risco de compliance e garantir que a automação não exponha dados confidenciais.
 
 ---
 
 ## 4.2 Justificativas e Melhorias Esperadas
-_(Apresente a argumentação técnica e de negócio para os RNFs selecionados, evidenciando os ganhos projetados para o novo sistema.)_
 
-- **Controle de riscos e mitigação:** _(Explique como o novo sistema corrige os problemas identificados no atual.)_  
-- **Melhorias em usabilidade e experiência:** _(Descreva ganhos esperados de eficiência e confiabilidade.)_  
-- **Indicadores e evidências de melhoria:** _(Liste métricas que poderão comprovar os resultados esperados.)_
+A nova arquitetura (TO-BE) é projetada para endereçar diretamente as vulnerabilidades dos três RNFs críticos selecionados.
+
+Controle de riscos e mitigação:
+
+**Rastreabilidade**: A nova arquitetura implementará uma base de dados estruturada e unificada (ex: Dataverse). O Mapa de Benefícios deixará de ser um artefato estático e passará a ser uma interface de input para esta base.
+
+- Risco Mitigado: Corrige a quebra na cadeia de valor. O sistema (e a IA) passa a ter visibilidade completa, mitigando o risco de projetos desalinhados com a estratégia ou que não entregam os benefícios esperados. O TAP poderá ser gerado automaticamente a partir dos dados já inseridos.
+
+- Melhorias em usabilidade e experiência: A experiência do usuário muda de "arqueologia de dados" (comparar PDFs estáticos com listas de SharePoint) para "análise on-demand". O usuário poderá perguntar à IA, em linguagem natural, sobre o status de um benefício.
+
+**Segurança (Gestão de Acesso)**: A nova arquitetura tratará a segurança como parte do ciclo de vida do projeto, implementando o provisionamento automático de acesso.
+
+- Risco Mitigado: Corrige o risco de compliance e o erro humano. Ao criar um projeto, o sistema automaticamente criará os grupos no SharePoint/AD e aplicará as regras RLS no Power BI, baseado em regras de negócio centralizadas. Isso elimina o gargalo e garante que as permissões sejam aplicadas corretamente.
+
+- Melhorias em usabilidade e experiência: O PMO é liberado do gargalo operacional de setup de projetos. A criação de um novo projeto (e suas permissões) passa de um processo manual de horas para uma ação automatizada de minutos.
+
+
+
+
+### Indicadores e evidências de melhoria:
+
+
+
+| RNF Crítico | Indicador de Melhoria | Sistema Atual (AS-IS) | Sistema Novo (TO-BE) |
+| :--- | :--- | :--- | :--- |
+| **Rastreabilidade** | Tempo para correlacionar o avanço de um projeto ao seu benefício estratégico. | **Horas/Dias.** <br> (Análise manual, comparando arquivos PDF com listas). | **Segundos.** <br> (Consulta em tempo real via agente de IA). |
+| **Segurança** | Tempo para provisionar o acesso completo de um novo projeto (SharePoint + Power BI). | **Horas.** <br> (Processo manual, fragmentado e sujeito a erros). | **Minutos.** <br> (Processo automatizado e centralizado). |
+
+
+
+
+
 
 ---
 
@@ -223,6 +528,4 @@ _(Analise os ganhos e perdas resultantes das decisões arquiteturais e o impacto
 # 14. [A construir]
 _(As próximas seções serão adicionadas conforme os artefatos da Sprint 5 forem definidos.)_
 
-# Referências
-_conteúdo_
-
+# Referências 

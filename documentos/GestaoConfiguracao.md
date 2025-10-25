@@ -1,34 +1,12 @@
-<Table>
-  <tr>
-    <td><a href= "https://www.metro.sp.gov.br/"><img src="img/logo-metrosp.png" alt="Centro Paula Souza" border="0"></td>
-    <td>
-      <a href= "https://www.inteli.edu.br/"><img src="img/logo-Inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0"></a>
-    </td>
-  </tr>
-</table>
+# 1. Introdução
 
-# Nome do Projeto: <nome do projeto>
-
-## Nome do Grupo: <nome do grupo>
-
-## Integrantes:
-
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-
+Este documento detalha as convenções, padrões e boas práticas de desenvolvimento de software adotadas pelo grupo. O seu objetivo é estabelecer diretrizes claras para a utilização de boas práticas, visando a organização, a qualidade do código e a manutenibilidade do nosso código-fonte. Todos os membros do grupo devem seguir as instruções definidas, facilitando a colaboração e a integração contínua.
 
 # Sumário
 
 - [1. Introdução](#1-introdução)
-  - [1.1 Objetivo do Documento](#11-objetivo-do-documento)
 - [2. Política de Branches](#2-política-de-branches)
-  - [2.1 Visão Geral do Gitflow](#21-visão-geral-do-gitflow)
+  - [2.1 Visão Geral do Fluxo](#21-visão-geral-do-fluxo)
   - [2.2 Estrutura de Branches](#22-estrutura-de-branches)
   - [2.3 Diretrizes de Uso das Branches](#23-diretrizes-de-uso-das-branches)
 - [3. Políticas de Commit](#3-políticas-de-commit)
@@ -36,136 +14,212 @@
 - [5. Infraestrutura como Código](#5-infraestrutura-como-código)
 - [6. Gestão de Arquivos Sensíveis](#6-gestao-de-arquivos-sensiveis)
 - [7. Política de Rollback](#7-política-de-rollback)
-- [8. Registro de Variáveis de Ambiente][#8-registro-de-variaveis-de-ambiente]
-- [Referências](#referências)
-
-# 1. Introdução
-_conteúdo_
-
-## 1.1 Objetivo do Documento
-Este documento estabelece diretrizes claras para a utilização de boas práticas no desenvolvimento de software, visando a organização e a qualidade do código. Todos os membros da equipe devem seguir as instruções definidas.
+- [8. Registro de Variáveis de Ambiente](#8-registro-de-variaveis-de-ambiente)
+- [9. Gestão de Processos e Rituais do Grupo](#9-gestão-de-processos-e-rituais-do-grupo)
+  - [9.1 Cerimônias da Sprint](#91-cerimônias-da-sprint)
+  - [9.2 Reuniões Diárias (Dailies)](#92-reuniões-diárias-dailies)
+  - [9.3 Ferramentas e Fluxo de Tarefas](#93-ferramentas-e-fluxo-de-tarefas)
+- [10. Referências](#10-referências)
 
 # 2. Política de Branches
-_conteúdo_
 
-## 2.1 Visão Geral do Gitflow
-Nota: Fornecer uma breve explicação sobre o Gitflow e sua importância para o gerenciamento eficiente do código fonte.
+## 2.1 Visão Geral do Fluxo
+Adotamos um fluxo de trabalho baseado no Gitflow, adaptado ao nosso ciclo de Sprints de duas semanas. Este modelo nos permite manter uma branch (`main`) estritamente controlada e estável para as entregas e avaliações, enquanto o desenvolvimento diário e a integração de novas funcionalidades ocorrem de forma isolada e organizada na branch `develop`.
 
 ## 2.2 Estrutura de Branches
-Padrão de Nomenclatura das Branches:
+Utilizamos duas branches permanentes (`main` e `develop`) e branches temporárias que seguem um padrão de nomenclatura.
 
-> **main**: Contém o código pronto para produção.
-> **dev**: Integração contínua das novas funcionalidades em desenvolvimento.
-> **feature/[nome-da-feature]**: Para desenvolvimento de novas funcionalidades. Exemplo: feature/integracao-api
-> **bugfix/[nome-do-bug]**: Para correção de bugs. Exemplo: bugfix/corrige-login
-> **release/[versao]**: Preparação para lançamento de uma nova versão. Exemplo: release/v1.0.0
-> **hotfix/[nome-do-hotfix]**: Correção urgente diretamente na produção. Exemplo: hotfix/corrige-bug-em-producao
+**Estrutura Visual:**
+
+    ├── main                     # Código e documentação consolidados referentes à última sprint finalizada
+    │   │
+    │   └── hotfix/nome-do-hotfix  # Correção urgente aplicada diretamente na branch `main`
+    │
+    ├── develop                    # Integração contínua das novas funcionalidades e documentação em desenvolvimento
+    │   │
+    │   ├── feature/nome-da-feature  # Nova funcionalidade sendo desenvolvida
+    │   │
+    │   ├── feature/outra-feature  # Outra funcionalidade em desenvolvimento
+    │   │
+    │   ├── docs/nome-da-secao     # Documentação de uma seção específica do projeto
+    │   │
+    │   ├── docs/outra-secao       # Documentação de outra seção específica do projeto
+    │   │
+    │   ├── bugfix/nome-do-bug     # Correção não urgente de um bug
+    │   │
+    │   └── release/versao-x.y.z   # Preparação da versão mais atualizada e estável para lançamento da versão x.y.z
+
+**Branches Permanentes:**
+
+- **`main`**: Branch principal do projeto. Contém o código de produção estável, pronto para a avaliação docente e do parceiro. Esta branch só recebe atualizações ao final da Sprint.
+- **`develop`**: Branch principal de desenvolvimento. Ela centraliza todo o trabalho em andamento da Sprint e é a origem para todas as novas tarefas.
+
+**Branches Temporárias (Padrão de Nomenclatura):**
+
+- **`feature/[nome-da-feature]`**: Para desenvolvimento de novas funcionalidades.
+- **`bugfix/[nome-do-bug]`**: Para correção de bugs identificados na `develop`.
+- **`docs/[nome-da-documentacao]`**: Para criação ou atualização de documentação.
+- **`hotfix/[nome-do-hotfix]`**: Para correções críticas na `main` (criada a partir da `main`).
+- **`release/[versao]`**: (Opcional) Usada para preparar o lançamento de uma nova versão.
 
 ## 2.3 Diretrizes de Uso das Branches
-- Cada nova funcionalidade deve ser desenvolvida em uma branch de feature criada a partir da branch develop.
-  - Nomeação das branches de features deve seguir o padrão feature/[nome-da-feature].
-- Todas as novas funcionalidades devem ser desenvolvidas em branches de features e integradas na branch develop através de pull requests.
-- Commits diretos na branch main são proibidos! 
-  - Configurem o Github para proteger de commits direto para a main.
-- Branches de hotfix devem ser criadas a partir da branch main para corrigir problemas críticos em produção.
-  - Nomeação das branches de hotfix deve seguir o padrão hotfix/[nome-do-hotfix].
+
+**Criação de Branches de Feature:**
+- Cada nova funcionalidade deve ser desenvolvida em uma branch de feature criada a partir da branch `develop`.
+- A nomeação das branches de features deve seguir o padrão: `feature/[nome-da-feature]` (e análogos para `bugfix`, `docs`, etc.).
+
+**Integração de Features:**
+- Todas as novas funcionalidades devem ser integradas na branch `develop` através de pull requests.
+
+**Proteção da Branch Main:**
+- Commits diretos na branch `main` são proibidos. A branch está protegida via regras no GitHub, exigindo Pull Requests com ao menos **duas** revisões aprovadas antes do merge. Push direto foi desabilitado.
+
+**Branches de Hotfix:**
+- Branches de hotfix devem ser criadas a partir da branch `main` para corrigir problemas críticos em produção.
+- A nomeação das branches de hotfix deve seguir o padrão: `hotfix/[nome-do-hotfix]`.
 
 # 3. Políticas de Commit
-Integrar "Conventional Commits" nas políticas de commit ajuda a manter um histórico de commits claro e estruturado, facilitando a automação de processos como geração de changelogs e versionamento semântico.
+Adotamos o padrão **Conventional Commits** para manter um histórico de commits legível, rastreável e que facilite a automação de processos.
 
-As mensagens de commit devem seguir o padrão de Conventional Commits para garantir clareza e consistência.
+As mensagens de commit devem seguir o formato:
+`tipo(escopo-opcional): mensagem clara e descritiva`
 
-Formato: [Tipo][Escopo opcional]: Mensagem clara e descritiva.
+**Principais Tipos:**
 
-Os tipos devem ser:
+- **`feat`**: Uma nova funcionalidade (equivale a um MINOR em versionamento semântico).
+  *(Ex: `feat(api): adicionar endpoint de login`)*
+- **`fix`**: Uma correção de bug (equivale a um PATCH).
+  *(Ex: `fix(ui): corrigir layout quebrado no mobile`)*
+- **`docs`**: Alterações na documentação (README, guias, etc.).
+  *(Ex: `docs: atualizar instruções de setup local`)*
+- **`style`**: Mudanças que não afetam a lógica do código (linting, formatação, ponto e vírgula).
+  *(Ex: `style: aplicar regras do linter no módulo de usuário`)*
+- **`refactor`**: Uma mudança de código que não corrige um bug nem adiciona uma funcionalidade.
+  *(Ex: `refactor: simplificar lógica do serviço de cálculo`)*
+- **`test`**: Adição ou correção de testes (quando aplicável).
+  *(Ex: `test: adicionar testes unitários para o controller de login`)*
+- **`chore`**: Atualizações de tarefas de build, ferramentas, dependências, etc.
+  *(Ex: `chore: atualizar versão do Docker e dependências npm`)*
 
-> **feat**: Uma nova funcionalidade para o usuário.
-> **fix**: Correção de bug.
-> **docs**: Mudanças na documentação.
-> **style**: Mudanças que não afetam o significado do código (espaços em branco, formatação, etc.).
-> **refactor**: Uma mudança de código que não corrige um bug nem adiciona uma funcionalidade.
-> **test**: Adição ou correção de testes.
-> **chore**: Atualizações de tarefas de build ou ferramentas auxiliares e bibliotecas, como a geração de documentação.
+**Restrições:**
+É proibido o uso de emojis nas mensagens de commit. Da mesma forma, evite commits com mensagens vagas como "melhorias", "atualizações", "correção" ou "WIP".
 
-Exemplo de commit: feat(auth): add login feature with JWT
-
-Proibido:
-- O uso de emojis nas mensagens de commit, e commits com mensagens vagas como "melhorias" ou "atualizações".
-
-IMPORTANTE!
-- Realizar commits frequentes (diários) para facilitar o rastreamento de mudanças e a colaboração.
+**Importante:**
+Realize commits frequentes (diários) e pequenos. Um commit deve representar uma unidade lógica de trabalho, facilitando o rastreamento e a revisão.
 
 # 4. Política de Push e Pull Requests
 
 **Políticas de Push**:
-- Não é permitido fazer push diretamente para a main ou dev.
-- Todas as contribuições devem ser feitas via branches e submetidas por meio de pull requests.
+- Não é permitido fazer push direto para a `main` ou `develop`.
+- Todas as contribuições devem ser feitas em suas próprias branches (`feature`, `bugfix`, etc.) e submetidas por meio de Pull Requests (PRs).
 
-**Regras de Push**:
-- Todo código deve passar por revisão de código por pares antes de ser mergeado.
-- A revisão só deve ser aprovada se os testes automatizados forem bem-sucedidos e os critérios de qualidade (cobertura de testes, análise de código) forem atendidos.
+**Regras de Pull Request (PR)**:
+- Todo PR deve ter um título claro e uma descrição que explique *o que* foi feito e *por que*.
+- Se o PR resolve uma *task* ou *issue*, ela deve ser linkada na descrição.
 
-**Revisão por Pares - Critério de Aprovação**:
-- O pull request deve ser revisado por, no mínimo, uma pessoa.
-- A revisão de código deve considerar: 
-  - Está funcional e resolve o problema proposto.
-  - Passou em todos os testes automatizados.
-  - Cobertura mínima de testes (60% ou mais). 
-  - Verificação de boas práticas de código.
-  - Não introduz duplicidade de código.
-- Após a aprovação, a branch deve ser mergeada na dev e o pull request pode ser fechado. 
-- O Scrum Master da Sprint é responsável por subir os artefatos para a MAIN ao final da Sprint.
+**Revisão por Pares (Code Review) e Critérios de Aprovação**:
 
+1.  **PRs para `develop`**:
+    - Devem ser revisados e aprovados por, mínimo, **1 (uma)** outra pessoa do grupo.
 
-## 5. Infraestrutura como Código
-- Uso obrigatório de Docker para padronizar ambientes de desenvolvimento e produção.
-- Incluir na raiz do repositório:
-  - Dockerfile(s) para build de aplicações e serviços.
-  - .dockerignore para excluir arquivos desnecessários do contexto de build.
-  - docker-compose.yml para orquestrar múltiplos serviços/containers localmente.
-- Cada serviço/contêiner deve ter seu próprio Dockerfile customizável, se necessário.
-- O Docker Compose deve funcionar para rodar toda a stack do sistema localmente com um único comando (docker-compose up).
+2.  **PRs para `main`**:
+    - Reservados para o fechamento da Sprint (merge de `develop` -> `main`).
+    - Devem ser revisados e aprovados por, no mínimo, **2 (duas)** pessoas do grupo.
+    - O Scrum Master da Sprint (ou líder técnico designado) é o responsável final por realizar o merge na `main` após as aprovações.
 
-## 6. Gestão de Arquivos Sensíveis
-- É obrigatório o uso de .gitignore bem configurado para bloquear:
-  - Arquivos contendo senhas, segredos ou informações sensíveis.
-  - Arquivos de configuração individuais (por exemplo, .env, configs locais, etc).
-- Explicação/documentação das diferenças entre arquivos de configuração locais, de desenvolvimento e de produção (ex.: .env.local, .env.dev, .env.prod).
-- Nunca commitar dados sensíveis ou credenciais diretamente no repositório.
+**Critérios para Aprovação de um PR:**
+O revisor deve garantir que:
+- O código está funcional, foi testado e resolve o problema proposto.
+- O código segue as boas práticas e padrões de estilo definidos.
+- Não há duplicação desnecessária de código.
+- Não foram introduzidos dados sensíveis (senhas, chaves, etc.).
+- Após a aprovação e o merge, a branch de origem deve ser excluída.
 
-## 7. Política de Rollback
-- Documentar o processo básico para rollback de uma release defeituosa.
-- Passos mínimos recomendados:
-  - Identificar rapidamente a versão estável anterior (tag/release/commit).
-  - Criar uma branch/selecione a tag da versão a ser restaurada.
-  - Realizar o deploy dessa versão, conforme procedimento do time.
-  - Comunicar o time e stakeholders sobre a reversão.
-- Deixar esses procedimentos registrados no repositório (ex: docs/rollback.md).
+# 5. Infraestrutura como Código
+Para garantir a padronização dos ambientes de desenvolvimento e facilitar o deploy, o uso de Docker é obrigatório.
 
-## 8. Registro de Variáveis de Ambiente
-- Obrigatório manter um arquivo .env.example documentando todas as variáveis de ambiente exigidas pela aplicação.
-- O arquivo deve listar todas as keys (sem valores reais/sensíveis) e breve explicação de cada variável.
-- Todos os membros devem usar esse exemplo para criar seus próprios arquivos .env locais.
-- Exemplo:
-  - DB_HOST= # Endereço do banco de dados
-  - DB_USER= # Usuário do banco
-  - DB_PASS= # Senha do banco (NUNCA commitada)
-  - SECRET_KEY= # Chave secreta do sistema
+- Cada aplicação ou serviço deve ter seu próprio `Dockerfile` para a construção da imagem.
+- Um arquivo `.dockerignore` deve ser usado para excluir arquivos desnecessários do contexto de build (ex: `.git`, `node_modules`, `.env`).
+- Um arquivo `docker-compose.yml` deve estar na raiz do repositório para orquestrar todos os serviços necessários para rodar a aplicação localmente.
+- O Docker Compose deve permitir que qualquer membro do grupo suba toda a stack do sistema localmente com um único comando (`docker-compose up`).
 
-# Referências
+# 6. Gestão de Arquivos Sensíveis
+É obrigatório o uso de um arquivo `.gitignore` bem configurado na raiz do repositório. **Nunca** commite dados sensíveis (senhas, chaves de API, segredos, tokens) diretamente no repositório. Arquivos de configuração individuais ou de ambiente (como `.env`, `*.local`, `appsettings.Development.json`) devem ser sempre incluídos no `.gitignore`. Toda gestão de segredos em ambiente de produção ou staging deve ser feita através de variáveis de ambiente.
+
+# 7. Política de Rollback
+Em caso de um deploy defeituoso na `main` (especialmente em dia de apresentação), o processo de reversão deve ser rápido.
+
+**Passos Mínimos:**
+1.  **Identificação:** Identificar rapidamente o commit estável anterior (seja pela tag da release ou pelo histórico da `main`).
+2.  **Reversão:** A forma mais segura é usar `git revert` no commit de merge que introduziu o problema na `main`. Isso cria um novo commit que desfaz as mudanças, mantendo o histórico.
+3.  **Deploy:** Realizar o deploy da `main` (agora corrigida) imediatamente.
+4.  **Comunicação:** Comunicar o grupo, docentes e parceiros sobre a reversão.
+5.  **Correção:** O bug deve ser corrigido na `develop` (ou em uma `hotfix`) e passar pelo processo normal de PR antes de tentar um novo merge para a `main`.
+
+# 8. Registro de Variáveis de Ambiente
+Obrigatório manter um arquivo `.env.example` documentando todas as variáveis de ambiente exigidas pela aplicação.
+O arquivo deve listar todas as keys (sem valores reais/sensíveis) e breve explicação de cada variável.
+Todos os membros devem usar esse exemplo para criar seus próprios arquivos `.env` locais.
+
+Exemplo:
+
+    DB_HOST= # Endereço do banco de dados
+    DB_USER= # Usuário do banco
+    DB_PASS= # Senha do banco (NUNCA commitada)
+    SECRET_KEY= # Chave secreta do sistema
+
+# 9. Gestão de Processos e Rituais do Grupo
+Para garantir o alinhamento, a comunicação e a agilidade, o grupo adota as seguintes rotinas e cerimônias, baseadas no ciclo de Sprints de duas semanas.
+
+## 9.1 Cerimônias da Sprint
+Nosso trabalho é organizado em Sprints de duas semanas, marcadas por cerimônias fixas para planejamento, validação e melhoria contínua.
+
+* **Sprint Planning (Planejamento da Sprint)**
+    * **Quando:** Início de cada Sprint.
+    * **Objetivo:** Definir as metas da Sprint e selecionar as tarefas do backlog que serão desenvolvidas pelo grupo.
+
+* **Sprint Review (Revisão da Sprint)**
+    * **Quando:** Ao final de cada Sprint.
+    * **Objetivo:** Apresentar as funcionalidades e o trabalho concluído aos docentes e ao parceiro do projeto, validando as entregas.
+
+* **Sprint Retrospective (Retrospectiva da Sprint)**
+    * **Quando:** Logo após a Sprint Review.
+    * **Objetivo:** Um espaço para o grupo discutir abertamente os pontos positivos e os pontos a melhorar da Sprint que se encerrou, com foco em otimizar o processo de trabalho.
+
+## 9.2 Reuniões Diárias (Dailies)
+As reuniões diárias são nosso principal mecanismo de sincronização.
+
+* **Objetivo:** Alinhar o progresso das atividades, identificar rapidamente quaisquer impedimentos e garantir que todos saibam no que os colegas estão trabalhando.
+* **Formato e Duração:**
+    * **Frequência:** Todos os dias úteis.
+    * **Duração:** Máximo de 15 minutos.
+    * **Local:** Realizada preferencialmente de forma presencial, utilizando o quadro de tarefas como apoio visual.
+* **Estrutura:** Cada membro responde de forma concisa:
+    1.  O que eu fiz ontem?
+    2.  O que eu farei hoje?
+    3.  Tenho algum impedimento?
+
+## 9.3 Ferramentas e Fluxo de Tarefas
+Para manter a clareza e a rastreabilidade, utilizamos as seguintes ferramentas:
+
+* **Canais de Comunicação:** O Slack e/ou WhatsApp são usados para comunicação ágil e discussões do dia a dia.
+* **Gestão de Tarefas:** O Trello é a fonte central para o gerenciamento de todas as tarefas.
+* **Fluxo de Tarefas (Colunas):** Toda tarefa deve percorrer um fluxo de trabalho claro no quadro:
+    1.  **Backlog:** Repositório de todas as tarefas e ideias a serem feitas.
+    2.  **Sprint Backlog (A Fazer):** Tarefas selecionadas na Planning para a Sprint atual.
+    3.  **Em Andamento (Doing):** Tarefas que estão sendo ativamente trabalhadas.
+    4.  **Em Revisão (Review):** Tarefas concluídas que aguardam a revisão de outro membro (base para o PR).
+    5.  **Concluído (Done):** Tarefas finalizadas, revisadas e aprovadas.
+
+# 10. Referências
 - Conventional Commits: https://www.conventionalcommits.org/en/v1.0.0/
 - GitFlow: https://nvie.com/posts/a-successful-git-branching-model/
-- Gitihub/iuricode: https://github.com/iuricode/padroes-de-commits
+- Gitihub/iuricode (Padrões de Commit): https://github.com/iuricode/padroes-de-commits
 - Docker (documentação oficial): https://docs.docker.com/
 - Best Practices for Writing Dockerfiles: https://docs.docker.com/develop/develop-images/dockerfile_best-practices/
 - Docker Compose (documentação oficial): https://docs.docker.com/compose/
 - .dockerignore Reference: https://docs.docker.com/engine/reference/builder/#dockerignore-file
 - .gitignore (documentação oficial): https://git-scm.com/docs/gitignore
-- gitignore.io (gerador de .gitignore para diferentes stacks): https://www.toptal.com/developers/gitignore/
-- Handling secrets in Git repos (GitHub Guide): https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-and-storing-encrypted-secrets
-- Creating a pull request template for your repository: https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository
-- Exemplo de Checklists para PRs: https://github.com/othneildrew/Best-README-Template#pull-request-template
-- Best Practices for Rollbacks (Atlassian): https://www.atlassian.com/continuous-delivery/principles/rollback-strategies
-- How to Use Git Revert and Git Reset: https://www.git-tower.com/learn/git/faq/git-reset-vs-revert/
 - 12 Factor App: Config: https://12factor.net/config
 - Dotenv (Exemplo e uso de arquivos .env): https://github.com/motdotla/dotenv#usage
+- Best Practices for Rollbacks (Atlassian): https://www.atlassian.com/continuous-delivery/principles/rollback-strategies
