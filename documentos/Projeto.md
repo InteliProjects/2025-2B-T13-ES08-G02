@@ -35,10 +35,46 @@ Incluir Sumário
 _(Liste e defina siglas, termos técnicos e nomenclaturas utilizadas no projeto.)_
 
 ## 1.2 Contexto e Motivação
-_(Descreva o contexto do parceiro, o problema identificado e a motivação para o desenvolvimento da solução.)_
+
+O Metrô de São Paulo opera um Escritório de Gestão de Portfólio (PMO) responsável por centralizar e monitorar projetos estratégicos através de um ecossistema híbrido composto por ferramentas Microsoft (SharePoint, Power BI, Power Automate) e ferramentas de colaboração (Miro). O sistema atual gerencia mais de 15.000 documentos por projeto, totalizando mais de 50.000 documentos anuais, com foco na gestão do ciclo de vida dos projetos desde a concepção até o monitoramento.
+
+**Problema Identificado:**
+A arquitetura atual apresenta vulnerabilidades críticas decorrentes de sua natureza descentralizada e dependência de processos manuais. Os principais "pontos de quebra" incluem: (1) transferência manual de dados do Miro para o SharePoint na criação de Termos de Abertura de Projeto (TAP), (2) incapacidade de leitura automática de cronogramas não padronizados (Excel, Project), forçando relatórios de avanço manuais, e (3) fragmentação do controle de acesso entre SharePoint e Power BI, criando gargalos operacionais e riscos de compliance.
+
+**Motivação para a Solução:**
+A evolução para uma arquitetura baseada em GitHub visa eliminar esses pontos de quebra através da automação da transferência de dados, implementação de controle de versão distribuído e centralização da auditoria. A solução proposta permitirá análises preditivas e estratégicas assistidas por IA, transformando o PMO de um sistema reativo para um sistema proativo capaz de simular portfólios e calcular probabilidades de benefícios em tempo real.
 
 ## 1.3 Objetivo
-_(Apresente o objetivo geral e os objetivos específicos do projeto.)_
+
+### Objetivo Geral
+Desenvolver uma arquitetura digital segura e tolerante a falhas para o Escritório de Gestão de Portfólio (PMO) do Metrô de São Paulo, migrando do ecossistema atual (SharePoint + Miro) para uma solução baseada em GitHub, com integração de IA para automação de processos e análises preditivas.
+
+### Objetivos Específicos
+
+1. **Eliminar Pontos de Quebra Operacionais**
+   - Automatizar a transferência de dados do Miro para o SharePoint na criação de TAPs
+   - Implementar capacidade de leitura e interpretação de cronogramas não padronizados
+   - Reduzir a dependência de processos manuais de 80% para menos de 20%
+
+2. **Implementar Controle de Versão e Rastreabilidade**
+   - Migrar para sistema de controle de versão distribuído (GitHub)
+   - Estabelecer auditoria centralizada com histórico completo de alterações
+   - Garantir rastreabilidade de 100% das modificações em documentos estratégicos
+
+3. **Fortalecer Segurança e Controle de Acesso**
+   - Implementar autenticação robusta e provisionamento automático de permissões
+   - Reduzir taxa de acessos indevidos de 15% para menos de 1%
+   - Centralizar gestão de segurança com logs unificados
+
+4. **Habilitar Análises Preditivas e Estratégicas**
+   - Desenvolver base de dados unificada conectando benefícios estratégicos ao avanço operacional
+   - Implementar IA para simulação de portfólios e cálculo de probabilidades de benefícios
+   - Reduzir tempo de análise estratégica de horas/dias para segundos
+
+5. **Melhorar Usabilidade e Eficiência Operacional**
+   - Reduzir tempo de provisionamento de projetos de horas para minutos
+   - Transformar líderes de projeto de "digitadores" para "validadores" de relatórios automatizados
+   - Implementar interface de consulta em linguagem natural para análises on-demand
 
 ---
 
@@ -145,31 +181,180 @@ Com a matriz 3×5, cada quadrado recebe um risco concreto e rastreável, facilit
 
 # 3. Visão de Modelo Comportamental (Simulação do Sistema Atual)
 
-Esta seção deve apresentar a **modelagem comportamental** do sistema atual e os **experimentos de simulação** realizados para observar seu comportamento frente a cenários críticos, especialmente aqueles relacionados a **Requisitos Não Funcionais (RNFs)**, como desempenho, segurança, privacidade e tolerância a falhas.
+Esta seção apresenta a modelagem comportamental do sistema atual do PMO do Metrô-SP, focando na simulação de cenários críticos relacionados aos Requisitos Não Funcionais de **Segurança** e **Rastreabilidade**. A análise visa quantificar as vulnerabilidades identificadas na arquitetura atual (SharePoint + Miro) através de experimentos controlados que reproduzem condições operacionais reais, fornecendo evidências empíricas para justificar a migração para a nova arquitetura baseada em GitHub. Os resultados obtidos estabelecerão métricas basais que demonstrarão objetivamente a necessidade de evolução arquitetural e os benefícios esperados da nova solução.
 
 ---
 
 ## 3.1 Estrutura Estática do Modelo
-_(Apresente os elementos e parâmetros da simulação, evidenciando como o modelo representa o comportamento do sistema atual.)_
 
-- **Elementos do sistema envolvidos nos RNFs selecionados:**  
-  _(Liste os componentes, módulos, serviços ou processos do sistema que serão considerados na simulação, e associe-os aos RNFs analisados.)_
+### 3.1.1 RNFs Selecionados para Simulação
 
-- **Estrutura e conexões entre os elementos:**  
-  _(Descreva as relações entre os componentes simulados e justifique a escolha dos parâmetros de simulação. Pode incluir diagramas, fluxos de dados, filas, threads e elementos paralelos de processamento.)_
+Com base na análise das vulnerabilidades identificadas no sistema atual, foram selecionados dois Requisitos Não Funcionais críticos para simulação:
+
+| RNF | Descrição | Motivo de Escolha |
+|:---|:---|:---|
+| **Segurança** | Controle de acesso, integridade e proteção contra manipulação indevida de dados em ambientes colaborativos | O SharePoint atual permite que usuários internos e externos compartilhem ou alterem arquivos sem auditoria centralizada, expondo dados sensíveis do portfólio estratégico |
+| **Rastreabilidade** | Capacidade de identificar e auditar modificações, versões e histórico de alterações nos documentos | O alto volume de documentos (15k+) e a ausência de logs unificados tornam difícil rastrear alterações, comprometendo a confiabilidade dos dados |
+
+### 3.1.2 Elementos do Sistema Envolvidos nos RNFs
+
+#### RNF 1 – Segurança
+
+**Elementos simulados:**
+- **SharePoint**: Repositório principal dos documentos do portfólio estratégico
+- **Miro**: Plataforma colaborativa para criação e edição de mapas de benefícios
+- **Personas de usuário**:
+  - Persona interna (autorizada): Colaborador do PMO com acesso legítimo
+  - Persona interna maliciosa: Colaborador com credenciais válidas, mas com más intenções
+  - Persona externa (não autorizada): Agente externo com acesso indevido via link público
+- **Sistema de autenticação**: Define níveis de permissão (read/write/admin)
+- **Logs de auditoria**: Registros de ações (edições, deleções, uploads, etc.)
+
+**Falhas a serem simuladas:**
+- Alteração ou exclusão de dados por usuário não autorizado (link público do SharePoint)
+- Upload de arquivos com malware por uma persona interna maliciosa
+- Ausência de alerta e rastreamento sobre ações indevidas
+
+#### RNF 2 – Rastreabilidade
+
+**Elementos simulados:**
+- **SharePoint (versões e listas)**: Onde ocorrem as atualizações e substituições de arquivos
+- **Miro**: Onde são criados artefatos de projeto (mapas de benefícios)
+- **Gestor de Portfólio**: Pessoa que precisa verificar histórico de mudanças
+- **Logs e histórico de versões**: Registram (ou deveriam registrar) alterações
+- **Usuários colaboradores**: Vários membros atualizando documentos simultaneamente
+
+**Falhas a serem simuladas:**
+- Alterações em arquivos sem registro de histórico (sobrescrita direta)
+- Descentralização de logs (parte no Miro, parte no SharePoint)
+- Dificuldade de auditoria devido ao volume de arquivos (>15 mil)
+
+### 3.1.3 Estrutura e Conexões entre os Elementos
+
+**Modelo "AS-IS" (situação atual simulada):**
+
+```
+Funcionário → cria/edita → Miro → exporta dados → SharePoint → pipeline manual → PMO/Líder de Projeto
+```
+
+**Descrição da arquitetura simulada:**
+O funcionário cria documentos no Miro, exporta-os manualmente para o SharePoint e o PMO realiza o controle de versões. Não há sincronização automática, o que gera riscos de inconsistência e falhas de rastreabilidade.
+
+### 3.1.4 Parâmetros da Simulação
+
+| Parâmetro | Descrição | Tipo | Unidade |
+|:---|:---|:---|:---|
+| Nº de usuários simultâneos | Quantidade de pessoas acessando SharePoint e Miro ao mesmo tempo | Inteiro | usuários |
+| Taxa de acessos indevidos | % de acessos que não possuem permissão adequada | Float | % |
+| Taxa de logs ausentes | % de operações sem registro no histórico | Float | % |
+| Tempo médio de auditoria | Tempo necessário para identificar uma alteração | Float | segundos |
+| Taxa de propagação de erros | % de documentos exportados com inconsistências | Float | % |
+| Taxa de upload malicioso | % de arquivos nocivos enviados com sucesso | Float | % |
 
 ---
 
 ## 3.2 Modelagem Comportamental e Simulação dos RNFs
-_(Descreva os cenários de simulação definidos, os dados utilizados, as execuções realizadas e os resultados obtidos.)_
 
-- **Cenários de simulação:** _(Liste os cenários e parâmetros simulados.)_  
-- **Dados e evidências:** _(Apresente os registros de simulação e as métricas observadas.)_
+### 3.2.1 Cenários de Simulação Definidos
+
+#### Cenário 1: Teste de Segurança - Acesso Indevido
+**Objetivo:** Simular tentativas de acesso não autorizado ao sistema atual
+**Parâmetros simulados:**
+- 50 usuários simultâneos (mix de internos e externos)
+- Taxa de acessos indevidos: 15% (simulando links públicos compartilhados)
+- Taxa de upload malicioso: 5% (simulando tentativas de inserção de malware)
+
+**Cenários específicos:**
+1. **Acesso via link público**: Simulação de compartilhamento acidental de documentos sensíveis
+2. **Insider threat**: Simulação de colaborador interno com credenciais válidas tentando acesso indevido
+3. **Upload malicioso**: Simulação de tentativas de inserção de arquivos nocivos
+
+#### Cenário 2: Teste de Rastreabilidade - Auditoria de Alterações
+**Objetivo:** Simular a dificuldade de rastrear alterações no sistema atual
+**Parâmetros simulados:**
+- 30 usuários colaboradores simultâneos
+- Taxa de logs ausentes: 25% (simulando operações sem registro)
+- Tempo médio de auditoria: 45 minutos (tempo real para identificar alterações)
+
+**Cenários específicos:**
+1. **Sobrescrita de arquivos**: Simulação de substituição de documentos sem versionamento
+2. **Alterações descentralizadas**: Simulação de mudanças simultâneas no Miro e SharePoint
+3. **Volume de auditoria**: Simulação de busca por alterações em 15.000+ documentos
+
+### 3.2.2 Níveis de Simulação e Foco das Melhorias
+
+| RNF | Nível | Descrição | Resultado Esperado |
+|:---|:---|:---|:---|
+| **Segurança** | N1 (atual) | SharePoint com permissões padrão e links públicos | Alta vulnerabilidade e falta de rastreamento |
+| **Segurança** | N2 (proposto) | GitHub com controle de branches, histórico e autenticação Git | Detecção automática de alterações e maior controle de permissões |
+| **Rastreabilidade** | N1 (atual) | Histórico de versões parcial e descentralizado | Dificuldade de auditar e validar dados |
+| **Rastreabilidade** | N2 (proposto) | Histórico consolidado no GitHub com commits versionados e Copilot para consultas | Rastreabilidade total e auditoria automatizada |
+
+### 3.2.3 Dados e Evidências da Simulação
+
+*Esta seção será preenchida após a execução dos testes de simulação na próxima fase do projeto.*
+
+**Indicadores a serem medidos:**
+
+| RNF | Indicador | Interpretação |
+|:---|:---|:---|
+| **Segurança** | Taxa de acessos indevidos detectados | Mostra a vulnerabilidade da arquitetura atual |
+| **Segurança** | Tempo médio de resposta a incidentes | Mede agilidade de detecção e bloqueio |
+| **Rastreabilidade** | Taxa de logs ausentes | Evidencia falhas no controle de histórico |
+| **Rastreabilidade** | Tempo médio de auditoria | Mede esforço humano para rastrear alterações |
+| **Rastreabilidade** | Nº médio de versões válidas por documento | Mostra consistência do versionamento |
+
+**Metodologia de coleta:**
+- Simulação de cenários críticos usando ferramentas de teste automatizado
+- Medição de métricas de performance e segurança
+- Análise comparativa entre sistema atual (AS-IS) e sistema proposto (TO-BE)
 
 ---
 
 ## 3.3 Consolidação dos Resultados da Simulação
-_(Apresente uma análise integrada dos resultados obtidos nas simulações, destacando os principais achados e implicações para a arquitetura do sistema.)_
+
+### 3.3.1 Análise Integrada dos Resultados
+
+*Esta seção será preenchida após a execução e análise dos testes de simulação.*
+
+**Estrutura da análise a ser realizada:**
+
+#### 3.3.1.1 Principais Achados Esperados
+- **Vulnerabilidades de Segurança**: Identificação de pontos críticos no controle de acesso atual
+- **Gaps de Rastreabilidade**: Quantificação das falhas no histórico de alterações
+- **Impacto Operacional**: Medição do tempo e esforço humano necessários para auditoria
+
+#### 3.3.1.2 Comparação AS-IS vs TO-BE
+- **Métricas de Segurança**: Comparação entre detecção de acessos indevidos
+- **Métricas de Rastreabilidade**: Comparação entre tempo de auditoria e completude dos logs
+- **Métricas de Usabilidade**: Comparação entre esforço humano necessário
+
+#### 3.3.1.3 Implicações para a Arquitetura do Sistema
+- **Justificativas Técnicas**: Evidências que suportam a migração para GitHub
+- **Benefícios Quantificados**: Redução de tempo e esforço operacional
+- **Riscos Mitigados**: Vulnerabilidades que serão eliminadas na nova arquitetura
+
+### 3.3.2 Evidências e Métricas de Validação
+
+**Métricas de Segurança a serem validadas:**
+- Taxa de detecção de acessos indevidos: Meta > 95%
+- Tempo de resposta a incidentes: Meta < 5 minutos
+- Taxa de uploads maliciosos bloqueados: Meta > 99%
+
+**Métricas de Rastreabilidade a serem validadas:**
+- Taxa de logs ausentes: Meta < 1%
+- Tempo médio de auditoria: Meta < 2 minutos
+- Consistência de versionamento: Meta > 98%
+
+### 3.3.3 Recomendações Arquiteturais
+
+*As recomendações serão baseadas nos resultados da simulação e orientarão a especificação da nova arquitetura.*
+
+**Áreas de foco para recomendações:**
+1. **Controle de Acesso**: Implementação de autenticação robusta e auditoria centralizada
+2. **Versionamento**: Migração para sistema de controle de versão distribuído
+3. **Automação**: Redução de processos manuais através de pipelines automatizados
+4. **Monitoramento**: Implementação de alertas e métricas em tempo real
 
 ---
 
