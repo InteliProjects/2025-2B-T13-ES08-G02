@@ -1,6 +1,6 @@
 <Table>
   <tr>
-    <td><a href= "https://www.metro.sp.gov.br/"><img src="img/logo-metrosp.png" alt="Centro Paula Souza" border="0"></td>
+    <td><a href= "https://www.metro.sp.gov.br/"><img src="img/logo-metrosp.png" alt="Metro de São Paulo" border="0"></td>
     <td>
       <a href= "https://www.inteli.edu.br/"><img src="img/logo-Inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0"></a>
     </td>
@@ -13,14 +13,13 @@
 
 ## Integrantes:
 
-- <a href="https://www.linkedin.com/in/aluno1/">Aluno 1</a>
-- <a href="https://www.linkedin.com/in/aluno2/">Aluno 2</a>
-- <a href="https://www.linkedin.com/in/aluno3/">Aluno 3</a>
-- <a href="https://www.linkedin.com/in/aluno4">Aluno 4</a>
-- <a href="https://www.linkedin.com/in/aluno5">Aluno 5</a>
-- <a href="https://www.linkedin.com/in/aluno6">Aluno 6</a>
-- <a href="https://www.linkedin.com/in/aluno7">Aluno 7</a>
-- <a href="https://www.linkedin.com/in/aluno7">Aluno 8</a>
+- <a href="https://www.linkedin.com/in/aluno1/">Arthur Bretas</a>
+- <a href="https://www.linkedin.com/in/aluno2/">Daniel Augusto</a>
+- <a href="https://www.linkedin.com/in/aluno3/">Davi Versan</a>
+- <a href="https://www.linkedin.com/in/aluno4">Anna Riciopo</a>
+- <a href="https://www.linkedin.com/in/aluno5">Andre Lobo</a>
+- <a href="https://www.linkedin.com/in/aluno6">Calebe Matias</a>
+- <a href="https://www.linkedin.com/in/aluno7">Ana Carolina</a>
 
 
 ## Professores:
