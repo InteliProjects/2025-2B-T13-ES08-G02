@@ -500,14 +500,112 @@ A seguir, consolidamos os dois RNFs críticos selecionados, detalhando as transa
 ---
 
 ## 5.2 Táticas Arquiteturais e Componentes Adotados
-_(Descreva os componentes e táticas arquiteturais implementadas para monitorar, atender e recuperar os RNFs.)_
+### RNF Crítico 1: Rastreabilidade
+**A. Indicar como monitorar o RNF (Monitoramento)**
+
+**Sistemicamente:** Não existe componente sistêmico para monitorar este RNF. O sistema não possui um mecanismo para comparar ativamente os dados do Miro com os dados do SharePoint e, portanto, não pode monitorar o nível de (des)sincronia.
+
+**Manualmente:** O monitoramento é 100% humano, reativo e baseado em artefatos. Os componentes de software usados para subsidiar esse monitoramento manual são:
+
+* **Miro (Exportação):** O gestor extrai um arquivo PDF do Miro, que serve como a "foto" estática do planejamento.
+* **SharePoint (Listas):** O gestor acessa as listas do SharePoint que contêm o status atualizado manualmente pela equipe.
+* **Power BI (Dashboards):** Os gestores podem usar os relatórios de BI (que leem as listas do SharePoint) para visualizar o "executado".
+
+O procedimento de monitoramento ocorre em rituais de gestão (como balanços semestrais), onde os gestores comparam visualmente o PDF do Miro com os dados do Power BI/SharePoint para identificar desalinhamentos.
+
+**B. Indicar como resolver o RNF (Preventivo e Reativo)**
+
+**Preventivo:** Não existem componentes ou táticas preventivas no sistema atual. A arquitetura de ferramentas desacopladas (Miro e SharePoint) é a própria causa da vulnerabilidade.
+
+**Reativo:** O único mecanismo de "resolução" é reativo e manual. Os componentes envolvidos são:
+
+* **Miro (Plataforma):** Se um desalinhamento é identificado, o gestor pode entrar no Miro e atualizar manualmente o Mapa de Benefícios para refletir a nova realidade do projeto.
+* **SharePoint (Listas):** Alternativamente, o gestor pode solicitar à equipe do projeto que ajuste as metas ou o escopo no TAP (dentro da lista do SharePoint) para se adequar à "esperança" original do Miro.
+
+Não há um componente de software que force essa sincronia; a resolução depende inteiramente da intervenção humana.
+
+**C. Indicar como recuperar ou subsidiar o tratamento dos impactos (Recuperação)**
+
+**Quebra de Serviço:** A quebra de serviço, neste caso, é o próprio estado padrão do sistema: a dessincronização. O impacto é a tomada de decisão baseada em dados desalinhados.
+
+**Procedimento de Recuperação:** A "recuperação" é o mesmo procedimento reativo descrito no item B. Como o sistema não detecta a falha, ele não pode iniciar a recuperação.
+
+**Componentes Subsidiários:** Os componentes que subsidiam a recuperação manual são o Miro e o SharePoint. O gestor deve decidir qual das duas "fontes da verdade" está incorreta e atualizá-la manually para espelhar a outra.
 
 ---
+
+### RNF Crítico 2: Segurança (Integridade de Dados)
+**A. Indicar como monitorar o RNF (Monitoramento)**
+
+**Sistemicamente (Reativo):**
+
+* **SharePoint (Histórico de Versão):** O principal componente de monitoramento reativo é o Histórico de Versão da Lista do SharePoint. Se ativado, ele registra o que foi alterado, quando e por quem, após a transação inadequada já ter sido salva.
+* **Power BI (Relatórios de Auditoria):** O sistema utiliza um dashboard de BI específico, chamado "Energia Organizacional", para monitorar um aspecto da integridade: o preenchimento dos dados. Ele monitora reativamente "quem está atrasado no preenchimento dos dados", expondo falhas de omissão de dados.
+
+**Manualmente:** O monitoramento é feito por pares e gestores que consomem os dados nos relatórios do Power BI. Se um número ou status parece incorreto, isso dispara uma investigação manual.
+
+**B. Indicar como resolver o RNF (Preventivo e Reativo)**
+
+**Preventivo (Controle de Acesso, não Integridade):**
+
+* O sistema não possui táticas preventivas para a integridade (validação de dados ou workflows de aprovação).
+* Ele possui táticas preventivas para Acesso, que limitam quem pode gerar dados incorretos. Os componentes são:
+    * **SharePoint (Grupos de Permissão):** O sistema usa grupos de acesso para limitar quais usuários têm permissão de edição em quais itens.
+    * **Power Automate (Fluxos):** O sistema utiliza fluxos do Power Automate que leem campos do TAP (como a equipe do projeto) e alocam automaticamente os usuários aos grupos de permissão corretos do SharePoint, gerenciando o acesso.
+
+**Reativo (Auditoria):**
+
+* O único componente reativo é o Histórico de Versão do SharePoint. Ele não resolve o problema, mas fornece a trilha de auditoria necessária para a recuperação manual.
+
+**C. Indicar como recuperar ou subsidiar o tratamento dos impactos (Recuperação)**
+
+**Quebra de Serviço:** A quebra é um dado incorreto sendo salvo no banco de dados (lista do SharePoint) e propagado para os relatórios do Power BI.
+
+**Procedimento de Recuperação:** O procedimento é 100% manual e depende da identificação reativa da falha (seja pelo Histórico de Versão ou por um gestor).
+
+**Componentes Subsidiários:**
+
+* **SharePoint (Histórico de Versão):** Este é o componente-chave. Um usuário autorizado (com permissões gerenciadas pelo Power Automate / SharePoint ) deve acessar o histórico do item, identificar a versão correta e "Restaurar" o item para aquele estado, ou simplesmente editar o item manualmente para corrigir o dado.
+
 
 ## 5.3 Análise de Causas e Impactos
-_(Apresente uma análise integrada das causas das vulnerabilidades encontradas e seus impactos sobre o negócio e o desempenho do sistema.)_
+### Análise Integrada das Causas e Impactos das Vulnerabilidades
+
+&emsp;Esta análise consolida as causas-raiz das vulnerabilidades de **Rastreabilidade** e **Segurança (Integridade de Dados)**, detalhando seus impactos combinados no desempenho do sistema e no negócio do PMO do Metrô.
 
 ---
+
+#### **Causa-Raiz Integrada**
+
+&emsp;A causa fundamental de ambas as vulnerabilidades é uma **arquitetura de ferramentas desacopladas e baseada em intervenção humana**. O sistema "AS IS" não é um sistema coeso, mas uma coleção de ferramentas de produtividade (Miro, SharePoint, Power BI) que dependem de processos manuais para transferir e validar dados.
+
+* **Para a Rastreabilidade:** A arquitetura falha porque a "ponte" entre o planejamento estratégico (Miro) e a execução (SharePoint) não é um fluxo de dados, mas um **artefato estático (PDF)**. O sistema é, por design, "desacoplado" e não possui táticas preventivas para forçar a sincronia.
+* **Para a Segurança (Integridade):** A arquitetura falha porque confunde *Controle de Acesso* (quem pode editar) com *Controle de Integridade* (se a edição está correta). Ela usa o SharePoint como um banco de dados, mas omite uma camada de validação de negócios, como um **fluxo de aprovação formal (workflow)**, permitindo que dados não validados sejam salvos diretamente.
+
+&emsp;Em ambos os casos, o sistema substitui controles sistêmicos robustos por intervenções humanas manuais, reativas e propensas a falhas.
+
+---
+
+#### **Impactos no Desempenho do Sistema**
+
+1.  **Geração de Dados Paralelos e Não Confiáveis:** O impacto sistêmico mais direto é que o sistema opera em um estado constante de dessincronização e corrupção de dados. Ele ativamente produz e armazena dois conjuntos de dados paralelos que não se "conversam" (o PDF do Miro e as listas do SharePoint). Simultaneamente, ele permite que transações "inadequadas" (incorretas ou não autorizadas) sejam salvas como válidas. O sistema, portanto, falha em sua função principal de ser uma fonte única da verdade.
+
+2.  **Funcionalidade Reativa, Não Proativa:** O desempenho do sistema é fundamentalmente reativo. Ele não consegue *prevenir* falhas.
+    * Para a **Integridade**, os únicos controles (Histórico de Versão do SharePoint, BI "Energia Organizacional") apenas *apontam* a falha (dado alterado ou dado faltante) *depois* que ela ocorreu.
+    * Para a **Rastreabilidade**, o sistema é totalmente cego à falha; a detecção do desalinhamento não é feita por nenhum componente sistêmico, mas por gestores em **rituais manuais** (balanços semestrais).
+
+---
+
+#### **Impactos Críticos no Negócio**
+
+1.  **Erosão da Confiabilidade e Tomada de Decisão Comprometida:** Este é o impacto de negócio mais severo. A gestão do Metrô é forçada a tomar decisões estratégicas com base em relatórios (Power BI) que podem estar, ao mesmo tempo, **incorretos** (devido à falha de integridade) e **desalinhados da estratégia** (devido à falha de rastreabilidade). Isso compromete a confiabilidade de toda a operação do PMO e anula o valor de se ter um sistema de BI, além de impossibilitar a alimentação de uma futura IA.
+
+2.  **Alto Custo de Controle Manual (Ineficiência):** O sistema força o PMO a gastar recursos de alto valor (gestores, analistas) em tarefas de baixo valor (controles manuais e reativos). O custo da arquitetura atual é pago com o tempo da equipe, que precisa:
+    * Realizar comparações visuais manuais entre PDFs e dashboards.
+    * Monitorar ativamente quem está atrasado no preenchimento de dados (o propósito do BI "Energia Organizacional").
+    * Auditar históricos de versão para reverter alterações incorretas.
+    
+    Isso desvia o foco da equipe da análise estratégica para a "limpeza" de dados, gerando ineficiência e reduzindo o desempenho do próprio PMO.
 
 # 6. Especificação da Solução Técnica do Sistema Novo
 
@@ -577,5 +675,6 @@ _(Analise os ganhos e perdas resultantes das decisões arquiteturais e o impacto
 
 # 14. [A construir]
 _(As próximas seções serão adicionadas conforme os artefatos da Sprint 5 forem definidos.)_
+
 
 # Referências 
