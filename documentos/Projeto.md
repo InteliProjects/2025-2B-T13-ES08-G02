@@ -433,20 +433,69 @@ Controle de riscos e mitigação:
 
 ---
 
-## 4.3 Consolidação dos Requisitos e Diretrizes para a Nova Arquitetura
-_(Sintetize os requisitos funcionais e não funcionais que nortearão o projeto da nova arquitetura.)_
+## 4.3 Consolidação dos Requisitos e Diretrizes para a Nova Arquitetatura
+
+A análise das seções 4.1 e 4.2 consolida que a nova arquitetura será norteada por duas diretrizes principais, que corrigem as vulnerabilidades centrais de Rastreabilidade e Segurança (Integridade) do sistema atual.
+
+1.  **Diretriz 1: Implementação de um Pipeline de Dados Estruturado (Rastreabilidade)**
+    A nova arquitetura deve abandonar o modelo de artefatos estáticos (PDFs) e implementar um fluxo de dados contínuo. Isso exige:
+    * **Conectores de Ingestão:** Mecanismos (via API ou automação) para extrair e estruturar os dados do Mapa de Benefícios (Miro) e do Termo de Abertura (TAP) diretamente para as listas centrais (SharePoint).
+    * **Fundação de IA:** Criar um modelo de dados unificado que permita à IA cruzar as metas estratégicas (do Miro/TAP) com os dados de progresso operacional (inseridos no SharePoint). Esta é a base para que a IA possa "mapear o progresso" e "verificar se o mapa de benefício está sendo atingido".
+
+2.  **Diretriz 2: Adoção de Workflows de Validação (Segurança/Integridade)**
+    A nova arquitetura deve garantir a confiabilidade dos dados que alimentam a IA. Para isso, o sistema deve migrar de "edição direta" para "alteração controlada".
+    * **Gate de Aprovação:** Nenhuma alteração em campos críticos (ex: status do TAP, avanço financeiro, datas de entrega) será efetivada diretamente.
+    * **Fluxo de Validação:** Toda alteração deve disparar um fluxo de aprovação formal (seja via Power Automate ou, como será simulado, via um conceito de *Pull Request* no GitHub) que exige a validação de um responsável (Líder ou PMO) antes do *merge* (efetivação) da mudança na base de dados. Isso garante a integridade e cria uma trilha de auditoria completa.
+
+Estas duas diretrizes são os requisitos fundamentais para que a solução evolua de um repositório passivo para um sistema de gestão ativo e preditivo.
 
 ---
 
 # 5. Avaliação dos Mecanismos Utilizados no Sistema Atual (Diagnóstico ATAM)
 
-Esta seção detalha os **mecanismos e componentes arquiteturais** do sistema atual que justificam as **limitações e vulnerabilidades** observadas nos RNFs.  
+Esta seção detalha os **mecanismos e componentes arquiteturais** do sistema atual que justificam as **limitações e vulnerabilidades** observadas nos RNFs.
 O objetivo é compreender **as causas dos defeitos** e construir a base para propor **táticas e soluções evolutivas**.
 
 ---
 
 ## 5.1 Revisão do Mapa de RNFs e Vulnerabilidades
-_(Apresente a consolidação dos RNFs analisados no sistema atual, destacando vulnerabilidades e controles existentes.)_
+
+A seguir, consolidamos os dois RNFs críticos selecionados, detalhando as transações e os controles (ou ausência deles) no sistema atual, conforme a metodologia ATAM.
+
+---
+
+### RNF Crítico 1: Rastreabilidade
+
+**Vulnerabilidade:** Quebra de sincronia entre o "planejado" (Miro) e o "executado" (SharePoint), tornando impossível para o sistema (e para a IA) analisar o alinhamento do projeto aos seus benefícios estratégicos.
+
+* **A. Entrada:**
+    * Transações de planejamento (criação de Mapas de Benefício no Miro).
+    * Transações de execução (atualizações de status de projeto, avanço físico/financeiro inseridos "na mão" nas listas do SharePoint).
+    * Consultas gerenciais (tentativas de correlacionar o status com o benefício).
+
+* **B. Saída:**
+    * *Transações Corretas:* N/A (o sistema não possui um mecanismo para criar essa saída).
+    * *Transações Inadequadas:* A saída do sistema é a própria vulnerabilidade: dois conjuntos de dados paralelos, estáticos e dessincronizados (o PDF do Miro e as listas do SharePoint). Não há um registro sistêmico que aponte o desalinhamento.
+
+* **C. Controle do RNF:**
+    * **Manual.** Não existe controle sistêmico. O controle é 100% humano, reativo e realizado esporadicamente (ex: balanços semestrais), onde os gestores devem comparar manualmente o PDF estático do Miro com os dados atuais do SharePoint para verificar se a "esperança" de atingir o benefício ainda é válida.
+
+---
+
+### RNF Crítico 2: Segurança (Integridade de Dados)
+
+**Vulnerabilidade:** Alterações diretas em campos críticos (status, datas, valores) nas listas do SharePoint sem um fluxo de aprovação formal, comprometendo a confiabilidade e a auditabilidade dos dados que alimentarão a IA.
+
+* **A. Entrada:**
+    * Total de transações de edição de dados nas listas do SharePoint (ex: um usuário alterando o valor de um campo em um TAP ou em um relatório de status mensal).
+    * Isso inclui tanto alterações válidas e corretas quanto alterações inválidas (acidentais, incorretas ou não autorizadas).
+
+* **B. Saída:**
+    * *Transações Corretas (Validadas):* O sistema não as diferencia.
+    * *Transações Inadequadas (Não-Validadas):* Alterações acidentais, incorretas ou não autorizadas que são salvas e efetivadas diretamente no banco de dados (lista) no momento em que o usuário clica em "Salvar".
+
+* **C. Controle do RNF:**
+    * **Inexistente (para Integridade) / Parcial (para Acesso).** O sistema atual controla apenas o *Acesso* (quem pode editar), mas não a *Integridade* (se a edição requer aprovação). Se um usuário tem permissão de edição no SharePoint, ele pode salvar dados incorretos sem qualquer validação sistêmica (workflow). O único controle é o histórico de versão do item da lista (se ativado), que é uma ferramenta de auditoria *reativa*, e não um mecanismo de controle *proativo*.
 
 ---
 
