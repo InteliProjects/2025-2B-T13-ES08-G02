@@ -366,14 +366,15 @@ O objetivo é evidenciar as melhorias esperadas no sistema novo, considerando **
 
 ## 4.1 Requisitos Não Funcionais do Sistema Novo
 
-O mapeamento dos RNFs foi realizado a partir da análise do sistema atual (AS-IS), onde a gestão do portfólio estratégico depende de uma arquitetura descentralizada. O planejamento estratégico (Mapas de Benefícios) é feito em ferramentas visuais (ex: Miro), enquanto a execução e o monitoramento (cronogramas, TAPs, relatórios) ocorrem em listas do SharePoint, planilhas (Excel) e arquivos de projeto (MS Project). A conexão entre essas esferas é majoritariamente manual, gerando diversas vulnerabilidades.
+O mapeamento dos RNFs foi realizado a partir da análise do sistema atual (AS-IS), onde a gestão do portfólio estratégico depende de uma arquitetura descentralizada. O planejamento estratégico (Mapas de Benefícios) é feito em ferramentas visuais (ex: Miro), enquanto a execução e o monitoramento (cronogramas, TAPs, relatórios) ocorrem em listas do SharePoint, planilhas (Excel) e arquivos de projeto. A conexão entre essas esferas é majoritariamente manual, gerando diversas vulnerabilidades.
+
 ### Requisitos vulneráveis no sistema atual:
 
 Com base na análise dos relatórios e transcrições o sistema atual apresenta diversas vulnerabilidades de requisitos não funcionais, decorrentes de sua arquitetura descentralizada (Miro + SharePoint + Power BI) e baseada em processos manuais:
 
-1. **Rastreabilidade**: A hierarquia de valor (Programa → Projeto → Benefícios) é definida em um ambiente visual, mas o resultado é um artefato estático (ex: "foto" ou PDF). Essa informação estratégica não é transferida para a base de dados operacional (SharePoint), quebrando a cadeia de valor. Torna-se impossível rastrear automaticamente se o avanço de um projeto está, de fato, contribuindo para o benefício estratégico que o justificou.
+1. **Rastreabilidade**: A hierarquia de valor (Programa → Benefícios) é definida em um ambiente visual (Miro) , mas o resultado é um artefato estático (uma "foto" ou PDF) que não é sincronizado com o SharePoint. Alterações no Miro não são refletidas, e, mais importante, as atualizações de progresso inseridas no SharePoint não são validadas contra os benefícios e metas originais definidos no Miro. A análise de alinhamento é manual, reativa e baseada na "esperança".
 
-2. **Segurança (Gestão de Acesso)**: O processo de permissão é fragmentado e manual. A equipe do PMO precisa criar grupos de acesso "na mão" no SharePoint e, separadamente, cadastrar usuários "na mão" no Power BI (para aplicar a Segurança em Nível de Linha - RLS). Isso representa um gargalo operacional e um risco de compliance, pois erros humanos podem conceder acesso a dados confidenciais.
+2. **Integridade(Segurança de dados)**: Os dados inseridos nas listas do SharePoint (como o Termo de Abertura do Projeto - TAP , ou os relatórios de status mensais ) podem ser alterados diretamente pelos usuários com permissão de edição, sem um fluxo formal de aprovação. Isso cria um risco de integridade, onde dados críticos podem ser modificados (intencionalmente ou por acidente) sem validação de um líder ou do PMO.
 
 3. **Interoperabilidade**: O sistema não possui capacidade de ler ou interpretar arquivos não padronizados. Como a gestão de cronogramas é livre (Excel, Project, etc.), o sistema não consegue extrair dados de avanço (previsto vs. realizado) das fontes originais, dependendo que os líderes de projeto insiram manualmente esses números em listas do SharePoint.
 
@@ -386,12 +387,12 @@ Com base na análise dos relatórios e transcrições o sistema atual apresenta 
 
 ### Seleção dos RNFs críticos (2 a 4): 
 
-Com base nas vulnerabilidades listadas e no objetivo de negócio (evoluir para uma gestão de portfólio assistida por IA), três RNFs foram selecionados como críticos, pois funcionam como pilares interdependentes para a nova arquitetura:
+Com base nas vulnerabilidades listadas e no objetivo de negócio (evoluir para uma gestão de portfólio assistida por IA), dois RNFs foram selecionados como o foco crítico do projeto:
 
-- **Rastreabilidade**: É o pilar estratégico. O business driver central do novo sistema é habilitar análises preditivas e estratégicas (ex: simular portfólios, calcular probabilidade de benefícios). Sem uma base de dados única que conecte o benefício (do Miro) ao avanço do projeto (do SharePoint/Cronograma), não é possível estruturar uma IA que seja treinada e consiga realizar essas análises.
+- **Rastreabilidade**: É o pilar estratégico. O business driver central é habilitar uma IA que "mapeia o progresso do projeto" e "se o projeto está de acordo com o que foi pré-definido no Miro". Para isso, a arquitetura precisa garantir (A) que os dados do Mapa de Benefícios sejam exportados/sincronizados e estruturados no SharePoint e (B) que a IA consiga ler os dados de progresso (também no SharePoint) para compará-los com as metas originais.
 
 
-- **Segurança** É o pilar da fundação. A nova arquitetura centralizará dados estratégicos e permitirá o acesso via IA. Isso aumenta o risco se a gestão de acesso não for robusta. Automatizar o provisionamento (um requisito do PMO) é essencial para mitigar o risco de compliance e garantir que a automação não exponha dados confidenciais.
+- **Segurança** É o pilar da confiabilidade. Se a IA vai tomar decisões e fazer análises preditivas com base nos dados do SharePoint, esses dados devem ser 100% confiáveis. O driver é garantir que as informações inseridas (especialmente alterações no TAP ou no status mensal) sejam validadas. Portanto, um RNF de "aprovação de alterações" (Segurança via workflow) é crítico para garantir a integridade dos dados que alimentarão a IA.
 
 ---
 
@@ -401,17 +402,17 @@ A nova arquitetura (TO-BE) é projetada para endereçar diretamente as vulnerabi
 
 Controle de riscos e mitigação:
 
-**Rastreabilidade**: A nova arquitetura implementará uma base de dados estruturada e unificada (ex: Dataverse). O Mapa de Benefícios deixará de ser um artefato estático e passará a ser uma interface de input para esta base.
+**Rastreabilidade**: A nova arquitetura implementará um conector de dados (Miro → SharePoint) e um agente de IA (SharePoint → Análise). Primeiro, o Mapa de Benefícios, ao ser concluído no Miro, terá seus dados automaticamente exportados e estruturados nas listas do SharePoint, gerando o TAP. Segundo, uma IA lerá continuamente os dados de progresso inseridos no SharePoint e os comparará com as metas originais (agora no SharePoint), gerando alertas de desalinhamento.
 
-- Risco Mitigado: Corrige a quebra na cadeia de valor. O sistema (e a IA) passa a ter visibilidade completa, mitigando o risco de projetos desalinhados com a estratégia ou que não entregam os benefícios esperados. O TAP poderá ser gerado automaticamente a partir dos dados já inseridos.
+- Risco Mitigado: Corrige a quebra de consistência entre o planejado e o executado. Mitiga o risco de projetos desalinhados com a estratégia, pois o desalinhamento será detectado proativamente pela IA, não manualmente meses depois.
 
-- Melhorias em usabilidade e experiência: A experiência do usuário muda de "arqueologia de dados" (comparar PDFs estáticos com listas de SharePoint) para "análise on-demand". O usuário poderá perguntar à IA, em linguagem natural, sobre o status de um benefício.
+- Melhorias em usabilidade e experiência:A experiência do PMO muda de "análise reativa" (ter que "caçar" problemas) para "gestão proativa" (receber alertas da IA). A exportação automática do Miro economiza o tempo de digitação manual do TAP.
 
-**Segurança (Gestão de Acesso)**: A nova arquitetura tratará a segurança como parte do ciclo de vida do projeto, implementando o provisionamento automático de acesso.
+**Segurança (Integridade de Dados)**:A nova arquitetura implementará fluxos de aprovação (Workflows) via Power Automate para alterações em dados críticos nas listas do SharePoint.
 
-- Risco Mitigado: Corrige o risco de compliance e o erro humano. Ao criar um projeto, o sistema automaticamente criará os grupos no SharePoint/AD e aplicará as regras RLS no Power BI, baseado em regras de negócio centralizadas. Isso elimina o gargalo e garante que as permissões sejam aplicadas corretamente.
+- Risco Mitigado: Corrige o risco de dados incorretos ou não validados. Qualquer alteração em um campo-chave (ex: "Benefício Esperado" no TAP, "Data de Conclusão") exigirá a aprovação formal de um Líder de Projeto ou do PMO antes de ser efetivada. Isso garante a integridade e a auditabilidade dos dados que alimentarão a IA.
 
-- Melhorias em usabilidade e experiência: O PMO é liberado do gargalo operacional de setup de projetos. A criação de um novo projeto (e suas permissões) passa de um processo manual de horas para uma ação automatizada de minutos.
+- Melhorias em usabilidade e experiência:A experiência do Líder de Projeto muda de "edição livre" para "processo estruturado". Embora adicione um passo (aprovação), isso aumenta a confiança de toda a gestão nos relatórios e dashboards, pois eles passam a ser fontes de informação formalmente valizadas.
 
 
 
@@ -422,8 +423,8 @@ Controle de riscos e mitigação:
 
 | RNF Crítico | Indicador de Melhoria | Sistema Atual (AS-IS) | Sistema Novo (TO-BE) |
 | :--- | :--- | :--- | :--- |
-| **Rastreabilidade** | Tempo para correlacionar o avanço de um projeto ao seu benefício estratégico. | **Horas/Dias.** <br> (Análise manual, comparando arquivos PDF com listas). | **Segundos.** <br> (Consulta em tempo real via agente de IA). |
-| **Segurança** | Tempo para provisionar o acesso completo de um novo projeto (SharePoint + Power BI). | **Horas.** <br> (Processo manual, fragmentado e sujeito a erros). | **Minutos.** <br> (Processo automatizado e centralizado). |
+| **Rastreabilidade** | Tempo para detectar desalinhamento entre o progresso do projeto e o Mapa de Benefícios. | Semanas/Meses. (Detectado manualmente em balanços semestrais). | Tempo Real / Diário. (Monitoramento contínuo pela IA). |
+| **Segurança** | Nível de Integridade dos Dados de Status do Projeto. |Baixo. (Campos 100% editáveis, sem trilha de auditoria de aprovação). | Alto. (Campos críticos 100% auditáveis, com aprovação formal via workflow).|
 
 
 
@@ -432,20 +433,69 @@ Controle de riscos e mitigação:
 
 ---
 
-## 4.3 Consolidação dos Requisitos e Diretrizes para a Nova Arquitetura
-_(Sintetize os requisitos funcionais e não funcionais que nortearão o projeto da nova arquitetura.)_
+## 4.3 Consolidação dos Requisitos e Diretrizes para a Nova Arquitetatura
+
+A análise das seções 4.1 e 4.2 consolida que a nova arquitetura será norteada por duas diretrizes principais, que corrigem as vulnerabilidades centrais de Rastreabilidade e Segurança (Integridade) do sistema atual.
+
+1.  **Diretriz 1: Implementação de um Pipeline de Dados Estruturado (Rastreabilidade)**
+    A nova arquitetura deve abandonar o modelo de artefatos estáticos (PDFs) e implementar um fluxo de dados contínuo. Isso exige:
+    * **Conectores de Ingestão:** Mecanismos (via API ou automação) para extrair e estruturar os dados do Mapa de Benefícios (Miro) e do Termo de Abertura (TAP) diretamente para as listas centrais (SharePoint).
+    * **Fundação de IA:** Criar um modelo de dados unificado que permita à IA cruzar as metas estratégicas (do Miro/TAP) com os dados de progresso operacional (inseridos no SharePoint). Esta é a base para que a IA possa "mapear o progresso" e "verificar se o mapa de benefício está sendo atingido".
+
+2.  **Diretriz 2: Adoção de Workflows de Validação (Segurança/Integridade)**
+    A nova arquitetura deve garantir a confiabilidade dos dados que alimentam a IA. Para isso, o sistema deve migrar de "edição direta" para "alteração controlada".
+    * **Gate de Aprovação:** Nenhuma alteração em campos críticos (ex: status do TAP, avanço financeiro, datas de entrega) será efetivada diretamente.
+    * **Fluxo de Validação:** Toda alteração deve disparar um fluxo de aprovação formal (seja via Power Automate ou, como será simulado, via um conceito de *Pull Request* no GitHub) que exige a validação de um responsável (Líder ou PMO) antes do *merge* (efetivação) da mudança na base de dados. Isso garante a integridade e cria uma trilha de auditoria completa.
+
+Estas duas diretrizes são os requisitos fundamentais para que a solução evolua de um repositório passivo para um sistema de gestão ativo e preditivo.
 
 ---
 
 # 5. Avaliação dos Mecanismos Utilizados no Sistema Atual (Diagnóstico ATAM)
 
-Esta seção detalha os **mecanismos e componentes arquiteturais** do sistema atual que justificam as **limitações e vulnerabilidades** observadas nos RNFs.  
+Esta seção detalha os **mecanismos e componentes arquiteturais** do sistema atual que justificam as **limitações e vulnerabilidades** observadas nos RNFs.
 O objetivo é compreender **as causas dos defeitos** e construir a base para propor **táticas e soluções evolutivas**.
 
 ---
 
 ## 5.1 Revisão do Mapa de RNFs e Vulnerabilidades
-_(Apresente a consolidação dos RNFs analisados no sistema atual, destacando vulnerabilidades e controles existentes.)_
+
+A seguir, consolidamos os dois RNFs críticos selecionados, detalhando as transações e os controles (ou ausência deles) no sistema atual, conforme a metodologia ATAM.
+
+---
+
+### RNF Crítico 1: Rastreabilidade
+
+**Vulnerabilidade:** Quebra de sincronia entre o "planejado" (Miro) e o "executado" (SharePoint), tornando impossível para o sistema (e para a IA) analisar o alinhamento do projeto aos seus benefícios estratégicos.
+
+* **A. Entrada:**
+    * Transações de planejamento (criação de Mapas de Benefício no Miro).
+    * Transações de execução (atualizações de status de projeto, avanço físico/financeiro inseridos "na mão" nas listas do SharePoint).
+    * Consultas gerenciais (tentativas de correlacionar o status com o benefício).
+
+* **B. Saída:**
+    * *Transações Corretas:* N/A (o sistema não possui um mecanismo para criar essa saída).
+    * *Transações Inadequadas:* A saída do sistema é a própria vulnerabilidade: dois conjuntos de dados paralelos, estáticos e dessincronizados (o PDF do Miro e as listas do SharePoint). Não há um registro sistêmico que aponte o desalinhamento.
+
+* **C. Controle do RNF:**
+    * **Manual.** Não existe controle sistêmico. O controle é 100% humano, reativo e realizado esporadicamente (ex: balanços semestrais), onde os gestores devem comparar manualmente o PDF estático do Miro com os dados atuais do SharePoint para verificar se a "esperança" de atingir o benefício ainda é válida.
+
+---
+
+### RNF Crítico 2: Segurança (Integridade de Dados)
+
+**Vulnerabilidade:** Alterações diretas em campos críticos (status, datas, valores) nas listas do SharePoint sem um fluxo de aprovação formal, comprometendo a confiabilidade e a auditabilidade dos dados que alimentarão a IA.
+
+* **A. Entrada:**
+    * Total de transações de edição de dados nas listas do SharePoint (ex: um usuário alterando o valor de um campo em um TAP ou em um relatório de status mensal).
+    * Isso inclui tanto alterações válidas e corretas quanto alterações inválidas (acidentais, incorretas ou não autorizadas).
+
+* **B. Saída:**
+    * *Transações Corretas (Validadas):* O sistema não as diferencia.
+    * *Transações Inadequadas (Não-Validadas):* Alterações acidentais, incorretas ou não autorizadas que são salvas e efetivadas diretamente no banco de dados (lista) no momento em que o usuário clica em "Salvar".
+
+* **C. Controle do RNF:**
+    * **Inexistente (para Integridade) / Parcial (para Acesso).** O sistema atual controla apenas o *Acesso* (quem pode editar), mas não a *Integridade* (se a edição requer aprovação). Se um usuário tem permissão de edição no SharePoint, ele pode salvar dados incorretos sem qualquer validação sistêmica (workflow). O único controle é o histórico de versão do item da lista (se ativado), que é uma ferramenta de auditoria *reativa*, e não um mecanismo de controle *proativo*.
 
 ---
 
