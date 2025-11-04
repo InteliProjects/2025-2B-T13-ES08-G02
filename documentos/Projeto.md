@@ -530,7 +530,7 @@ Não há um componente de software que force essa sincronia; a resolução depen
 
 **Procedimento de Recuperação:** A "recuperação" é o mesmo procedimento reativo descrito no item B. Como o sistema não detecta a falha, ele não pode iniciar a recuperação.
 
-**Componentes Subsidiários:** Os componentes que subsidiam a recuperação manual são o Miro e o SharePoint. O gestor deve decidir qual das duas "fontes da verdade" está incorreta e atualizá-la manually para espelhar a outra.
+**Componentes Subsidiários:** Os componentes que subsidiam a recuperação manual são o Miro e o SharePoint. O gestor deve decidir qual das duas "fontes da verdade" está incorreta e atualizá-la manualmente para espelhar a outra.
 
 ---
 
