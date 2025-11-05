@@ -491,11 +491,11 @@ O objetivo é compreender **as causas dos defeitos** e construir a base para pro
 ## 5.3 Análise de Causas e Impactos
 ### Análise Integrada das Causas e Impactos das Vulnerabilidades
 &emsp;Esta análise consolida as causas-raiz das vulnerabilidades de **Rastreabilidade** e **Segurança (Integridade de Dados)**, detalhando seus impactos combinados no desempenho do sistema e no negócio do PMO do Metrô.
----
+
 #### **Causa-Raiz Integrada**
 &emsp;A causa fundamental de ambas as vulnerabilidades é uma **arquitetura de ferramentas desacopladas e baseada em intervenção humana**. O sistema "AS IS" não é um sistema coeso, mas uma coleção de ferramentas de produtividade (Miro, SharePoint, Power BI) que dependem de processos manuais para transferir e validar dados.
 * **Para a Rastreabilidade:** A arquitetura falha porque a "ponte" entre o planejamento estratégico (Miro) e a execução (SharePoint) não é um fluxo de dados, mas um **artefato estático (PDF)**. O sistema é, por design, "desacoplado" e não possui táticas preventivas para forçar a sincronia.
-* **Para a Segurança (Integridade):** A arquitetura falha porque confunde *Controle de Acesso* (quem pode editar) com *Controle de Integridade* (se a edição está correta). Ela usa o SharePoint como um banco de dados, mas omite uma camada de validação de negócios, como um **fluxo de aprovação formal (workflow)**, permitindo que dados não validados sejam salvos diretamente.
+* **Para a Segurança (Detecção de anomalias):** O sistema atual é ineficiente em detectar anomalias, necessitando de uma análise manual e exaustiva para encontrar movimentações / alterações suspeitas nos logs.
 &emsp;Em ambos os casos, o sistema substitui controles sistêmicos robustos por intervenções humanas manuais, reativas e propensas a falhas.
 ---
 #### **Impactos no Desempenho do Sistema**
@@ -585,6 +585,7 @@ _(As próximas seções serão adicionadas conforme os artefatos da Sprint 5 for
 
 
 # Referências 
+
 
 
 
