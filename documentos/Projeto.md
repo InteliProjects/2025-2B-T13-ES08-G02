@@ -517,28 +517,76 @@ O objetivo é compreender **as causas dos defeitos** e construir a base para pro
 
 # 6. Especificação da Solução Técnica do Sistema Novo
 
-_(Descreva como a nova arquitetura elimina as vulnerabilidades e implementa melhorias técnicas e de negócio.)_
-
 ---
 
 ## 6.1 Revisão do Mapa de RNFs do Sistema Novo
-_(Consolide os RNFs aprimorados, detalhando entradas, saídas e controles planejados.)_
+#### **RNF 1: Rastreabilidade (O "Log")**
+
+* **Descrição:** Garantir que toda alteração relevante nas fontes de dados (Miro, Simulador SharePoint) seja capturada, processada e armazenada como um log versionado e imutável no GitHub, servindo como a fundação para a análise de IA.
+* **Entrada:**
+    * `JSON de progresso (mock)` enviado pelo `Simulador SharePoint`.
+    * `Dados de mapas de benefícios` consumidos a partir do `Miro`.
+* **Controle (Componentes):**
+    * `Bucket de Staging (S3)`: Recebe o JSON do SharePoint e armazena os dados brutos. A chegada de um novo arquivo serve como gatilho (Tática: Arquitetura Orientada a Eventos).
+    * `Lambda Collector (ETL)`: Componente central de controle. É acionado ("Aciona ETL") pela atualização no S3. Ele lê os dados do bucket, busca os dados correspondentes do `Miro`, consolida ambos e formata o registro.
+* **Saída:**
+    * `Logs versionados` (Commits) enviados e armazenados no repositório `GitHub Logs Hub`.
+
+#### **RNF 2: Segurança (Detecção de Anomalias / Integridade)**
+
+* **Descrição:** Utilizar o motor de IA para analisar proativamente os logs de rastreabilidade (do RNF 1) em busca de inconsistências, desalinhamentos ou padrões suspeitos que indiquem riscos à integridade do portfólio.
+* **Entrada:**
+    * `Logs versionados` armazenados no `GitHub Logs Hub` (a saída do RNF 1).
+* **Controle (Componentes):**
+    * `Lambda Scheduler`: Gatilho temporal (ex: a cada 15 minutos) que inicia o processo de análise, garantindo o monitoramento proativo.
+    * `API & Motor de Análise (IA)`: O cérebro do sistema. É invocado pelo Scheduler, consome os logs do GitHub, executa os modelos de "detecção de inconsistências" e aplica a lógica de negócio para identificar anomalias.
+* **Saída:**
+    * `Alertas e relatórios` enviados ao `Chatbot & Notificações`.
+    * `Dados de análise via API` expostos para consumo do `Dashboard Web`.
+    * `E-mails semanais` (via Chatbot) consolidados para o PMO.
 
 ---
 
 ## 6.2 Táticas Arquiteturais e Componentes Adotados
-_(Apresente as táticas e os componentes técnicos que garantem o atendimento dos RNFs.)_
+Para satisfazer os RNFs de Rastreabilidade e Segurança, as seguintes táticas e componentes-chave foram implementados:
 
+| Tática Arquitetural | Componente(s) Implementador(es) | RNF Atendido |
+| :--- | :--- | :--- |
+| **Coleta Centralizada e Orientada a Eventos** | `Bucket de Staging (S3)` + `Lambda Collector (ETL)` | RNF 1 |
+| **Auditoria Imutável via Commit** | `Lambda Collector (ETL)` + `GitHub Logs Hub` | RNF 1 |
+| **Monitoramento Proativo Agendado** | `Lambda Scheduler` + `API & Motor de Análise (IA)` | RNF 2 |
+| **Detecção de Desalinhamento Assistida por IA** | `API & Motor de Análise (IA)` | RNF 2 |
+| **Exposição de Dados via API (API-First)** | `API & Motor de Análise (IA)` | RNF 2 |
+| **Notificação e Visualização Desacoplada** | `Chatbot & Notificações` + `Dashboard Web` | RNF 2 |
 ---
 
 ## 6.3 Justificativas Arquiteturais e Racional das Decisões
-_(Relacione decisões arquiteturais às vulnerabilidades anteriores e às metas de negócio.)_
+As decisões de design para a arquitetura "TO-BE" foram tomadas para resolver diretamente as vulnerabilidades do sistema "AS-IS" e habilitar os novos objetivos de negócio (gestão assistida por IA).
 
+* **Racional da Rastreabilidade (RNF 1):**
+    * **Por que GitHub?** A decisão de usar o `GitHub Logs Hub` como repositório de logs é o pilar do RNF 1. Em vez de um banco de dados transacional (que pode ser alterado), o GitHub oferece um *log de auditoria por natureza*. Cada "salvamento" é um *commit* com hash, autor (o Lambda) e carimbo de data/hora, garantindo imutabilidade e versionamento nativos. Isso cria a "fonte única da verdade" (Single Source of Truth) que a IA precisa para operar com confiança.
+    * **Por que um ETL (Lambda Collector)?** O `Lambda Collector (ETL)` resolve o problema de dados dispersos. Ele garante que os dados de progresso (SharePoint) e de benefícios (Miro) sejam consolidados em um *único registro atômico* antes do commit. Isso é crucial para a IA, que agora pode analisar um "snapshot" completo do estado em vez de tentar correlacionar dados de dois sistemas diferentes.
+
+* **Racional da Segurança/Integridade (RNF 2):**
+    * **Por que um Scheduler?** O `Lambda Scheduler` (ex: AWS EventBridge) transforma o sistema de *reativo* para *proativo*. O PMO não precisa mais "caçar" problemas. O `Motor de Análise (IA)` é acionado automaticamente, garantindo que "movimentações suspeitas" sejam detectadas perto do tempo real (Near Real-Time), conforme definido pelo intervalo do scheduler.
+    * **Por que um "Motor de Análise" separado?** A separação do `API & Motor de Análise (IA)` como um microsserviço independente (com sua própria API) segue o princípio da Separação de Preocupações (SoC). Isso permite:
+        1.  **Escalabilidade:** O motor de IA pode ser escalado independentemente dos outros serviços.
+        2.  **Manutenibilidade:** A lógica de detecção de anomalias pode ser atualizada sem afetar a coleta de dados (o ETL).
+        3.  **Múltiplos Consumidores:** A API expõe os dados de forma limpa, permitindo que *ambos* o `Chatbot` (para alertas) e o `Dashboard Web` (para visualização) consumam a mesma fonte de inteligência.
 ---
 
 ## 6.4 Consolidação Técnica da Solução
-_(Sintetize as decisões e seus impactos sobre a qualidade do sistema.)_
+O fluxo operacional da nova arquitetura implementa os RNFs da seguinte maneira:
 
+1.  **Coleta (RNF 1):** O `Simulador SharePoint` envia um JSON de progresso para o `Bucket de Staging`. A chegada deste arquivo aciona o `Lambda Collector (ETL)`.
+2.  **Enriquecimento (RNF 1):** O Lambda lê o JSON do S3 e, em seguida, consulta o `Miro` para obter os dados de benefícios associados.
+3.  **Rastreabilidade (RNF 1):** O Lambda consolida esses dois conjuntos de dados em um único artefato de log (ex: JSON consolidado) e realiza um *commit* no repositório `GitHub Logs Hub`. Neste ponto, o RNF 1 está completo: o dado é capturado e armazenado de forma imutável.
+4.  **Ativação (RNF 2):** De forma independente e assíncrona, o `Lambda Scheduler` é ativado em seu intervalo definido (ex: 15 minutos).
+5.  **Análise (RNF 2):** O Scheduler invoca o `API & Motor de Análise (IA)`. O motor "acorda", busca os *commits* mais recentes no `GitHub Logs Hub`, e executa sua lógica de detecção de inconsistências (o "coração" do RNF 2).
+6.  **Distribuição (RNF 2):** Ao final da análise, o motor de IA:
+    * Envia `alertas e relatórios` (para o `Chatbot`) caso anomalias sejam encontradas.
+    * Atualiza os *endpoints* da API com os `dados de análise` mais recentes, que são imediatamente refletidos no `Dashboard Web`.
+    * O `Chatbot`, por sua vez, consolida relatórios e os envia via `Sistema de E-mail` ao PMO, fechando o ciclo de feedback.
 ---
 
 # 7. Simulação do Sistema Novo
@@ -586,6 +634,7 @@ _(As próximas seções serão adicionadas conforme os artefatos da Sprint 5 for
 
 
 # Referências 
+
 
 
 
