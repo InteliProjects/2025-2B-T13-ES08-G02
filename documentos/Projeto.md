@@ -449,52 +449,71 @@ Estas diretrizes mudam o sistema de um repositório passivo para uma plataforma 
 Esta seção detalha os **mecanismos e componentes arquiteturais** do sistema atual que justificam as **limitações e vulnerabilidades** observadas nos RNFs.
 O objetivo é compreender **as causas dos defeitos** e construir a base para propor **táticas e soluções evolutivas**.
 
----
-
 ## 5.1 Revisão do Mapa de RNFs e Vulnerabilidades
 
-A seguir, consolidamos os dois RNFs críticos selecionados, detalhando as transações e os controles (ou ausência deles) no sistema atual, conforme a metodologia ATAM.
+&emsp;A análise do sistema "AS IS" revela uma arquitetura descentralizada (Miro, SharePoint, Power BI) conectada por processos manuais, resultando em vulnerabilidades críticas de requisitos não funcionais. Não existem controles sistêmicos preventivos robustos; o monitoramento e a recuperação são, em sua maioria, reativos e dependem de intervenção humana.
 
----
-
-### RNF Crítico 1: Rastreabilidade (O "Log")
-
-**Vulnerabilidade:** Logs de alteração descentralizados, inexistentes ou estáticos (ex: "fotos" do Miro), tornando a auditoria completa impossível.
-
-* **A. Entrada:**
-    * Transações de planejamento (alterações no Mapa de Benefício no Miro).
-    * Transações de execução (atualizações de status de projeto no SharePoint/Simulador).
-* **B. Saída:**
-    * *Transações Corretas:* N/A (o sistema não possui um mecanismo para criar um log de auditoria unificado).
-    * *Transações Inadequadas:* A saída é a própria vulnerabilidade: dados estáticos (PDFs) e dados voláteis (listas do SharePoint sem histórico de auditoria robusto), ambos desconectados.
-* **C. Controle do RNF:**
-    * **Manual e Reativo.** Não existe controle sistêmico. O controle é 100% humano, onde os gestores devem "caçar" as informações em diferentes ferramentas (Miro, E-mails, SharePoint) para tentar entender o histórico de uma mudança.
-
----
-
-### RNF Crítico 2: Segurança (Detecção de Anomalias / Integridade)
-
-**Vulnerabilidade:** Ausência total de análise proativa sobre os dados inseridos. O sistema confia cegamente que todo *input* é válido e não busca "movimentações suspeitas".
-
-* **A. Entrada:**
-    * Total de transações de edição de dados no SharePoint/Simulador (ex: 15 alterações de orçamento em uma hora; input de status às 3h da manhã; regressão de progresso de 90% para 50%).
-* **B. Saída:**
-    * *Transações Corretas (Validadas):* O sistema não as diferencia.
-    * *Transações Inadequadas (Suspeitas):* A transação é salva e efetivada diretamente. Não há alerta. O dado suspeito é tratado como "correto" e alimenta os dashboards.
-* **C. Controle do RNF:**
-    * **Inexistente.** O sistema atual não possui *nenhuma* tática ou componente para a detecção de anomalias. Ele controla apenas o *Acesso* (quem pode editar), mas não a *Integridade* (se a edição é suspeita ou anômala). O PMO só descobre o problema se, manualmente, notar algo estranho nos relatórios.
-
----
+* **Rastreabilidade:** Vulnerável. O planejamento estratégico (Mapa de Benefícios no Miro) é um artefato estático (PDF) e não é transferido para a base operacional (SharePoint). O controle existente é 100% manual, exigindo que gestores comparem visualmente o PDF com os relatórios do Power BI.
+* **Segurança (Gestão de Acesso):** Vulnerável. O processo de permissão é fragmentado e manual. O controle existente é a criação manual de grupos no SharePoint e o cadastro manual de usuários para RLS no Power BI, representando um gargalo operacional e um risco de compliance.
+* **Integridade e Consistência dos Dados:** Vulnerável. A falta de interoperabilidade exige a inserção manual de dados de status (previsto vs. realizado) em listas do SharePoint. O controle de integridade é inexistente; o único controle reativo é o Histórico de Versão do SharePoint, que permite a recuperação manual após a falha.
+* **Interoperabilidade:** Vulnerável. O sistema não lê arquivos não padronizados (Excel, Project), dependendo de entrada manual para alimentar as listas do SharePoint.
+* **Usabilidade e Eficiência:** Vulnerável. A arquitetura impõe alta carga de trabalho manual e repetitivo (redigitação de dados do Miro para o TAP, preenchimento de relatórios de status).
+* **Disponibilidade da Informação:** Vulnerável. Informações estratégicas (ex: probabilidade de atingir benefícios) não estão disponíveis em tempo real, dependendo de consolidações manuais.
 
 ## 5.2 Táticas Arquiteturais e Componentes Adotados
-_(Descreva os componentes e táticas arquiteturais implementadas para monitorar, atender e recuperar os RNFs.)_
+### RNF Crítico 1: Rastreabilidade (O "Log")
+**Vulnerabilidade:** Logs de alteração descentralizados, inexistentes ou estáticos (ex: "fotos" do Miro), tornando a auditoria completa impossível.
 
+**A. Entrada:**
+* Transações de planejamento (alterações no Mapa de Benefício no Miro).
+* Transações de execução (atualizações de status de projeto no SharePoint/Simulador).
+
+**B. Saída:**
+* **Transações Corretas:** N/A (o sistema não possui um mecanismo para criar um log de auditoria unificado).
+* **Transações Inadequadas:** A saída é a própria vulnerabilidade: dados estáticos (PDFs) e dados voláteis (listas do SharePoint sem histórico de auditoria robusto), ambos desconectados.
+
+**C. Controle do RNF:**
+* **Manual e Reativo.** Não existe controle sistêmico. O controle é 100% humano, onde os gestores devem "caçar" as informações em diferentes ferramentas (Miro, E-mails, SharePoint) para tentar entender o histórico de uma mudança.
 ---
+### RNF Crítico 2: Segurança (Detecção de Anomalias / Integridade)
+**Vulnerabilidade:** Ausência total de análise proativa sobre os dados inseridos. O sistema confia cegamente que todo *input* é válido e não busca "movimentações suspeitas".
+
+**A. Entrada:**
+* Total de transações de edição de dados no SharePoint/Simulador (ex: 15 alterações de orçamento em uma hora; input de status às 3h da manhã; regressão de progresso de 90% para 50%).
+
+**B. Saída:**
+* **Transações Corretas (Validadas):** O sistema não as diferencia.
+* **Transações Inadequadas (Suspeitas):** A transação é salva e efetivada diretamente. Não há alerta. O dado suspeito é tratado como "correto" e alimenta os dashboards.
+
+**C. Controle do RNF:**
+* **Inexistente.** O sistema atual não possui *nenhuma* tática ou componente para a detecção de anomalias. Ele controla apenas o *Acesso* (quem pode editar), mas não a *Integridade* (se a edição é suspeita ou anômala). O PMO só descobre o problema se, manualmente, notar algo estranho nos relatórios.
 
 ## 5.3 Análise de Causas e Impactos
-_(Apresente uma análise integrada das causas das vulnerabilidades encontradas e seus impactos sobre o negócio e o desempenho do sistema.)_
+### Análise Integrada das Causas e Impactos das Vulnerabilidades
+&emsp;Esta análise consolida as causas-raiz das vulnerabilidades de **Rastreabilidade** e **Segurança (Detecção de Anomalias)**, detalhando seus impactos combinados no desempenho do sistema e no negócio do PMO do Metrô.
 
+#### **Causa-Raiz Integrada**
+&emsp;A causa fundamental de ambas as vulnerabilidades é uma **arquitetura de ferramentas desacopladas e baseada em intervenção humana**. O sistema "AS IS" não é um sistema coeso, mas uma coleção de ferramentas de produtividade (Miro, SharePoint, Power BI) que dependem de processos manuais para transferir e validar dados.
+* **Para a Rastreabilidade:** A arquitetura falha porque a "ponte" entre o planejamento estratégico (Miro) e a execução (SharePoint) não é um fluxo de dados, mas um **artefato estático (PDF)**. O sistema é, por design, "desacoplado" e não possui táticas preventivas para forçar a sincronia. Além disso, os logs de alteração são descentralizados, inexistentes ou estáticos, tornando impossível rastrear o histórico completo de mudanças.
+* **Para a Segurança (Detecção de Anomalias):** O sistema atual não possui **capacidade de análise de padrões comportamentais**. Ele não consegue processar os logs de alterações para identificar padrões anômalos automaticamente (ex: múltiplas alterações de orçamento em curto período, regressões de progresso, alterações fora do horário comercial, frequências suspeitas de modificações). A detecção de "movimentações suspeitas" depende exclusivamente de análise manual e exaustiva por parte dos gestores, que precisam revisar manualmente os históricos e relatórios para identificar comportamentos anômalos. O sistema aceita todas as transações como válidas, sem nenhum mecanismo de análise proativa que possa alertar sobre padrões incomuns.
+&emsp;Em ambos os casos, o sistema substitui controles sistêmicos robustos e análises automatizadas por intervenções humanas manuais, reativas e propensas a falhas.
 ---
+#### **Impactos no Desempenho do Sistema**
+1.  **Ausência de Análise Automatizada de Padrões:** O sistema não possui capacidade de processar os logs de alterações para identificar padrões comportamentais. Ele não consegue detectar automaticamente quando múltiplas alterações de orçamento ocorrem em um curto período, quando há regressões suspeitas de progresso (ex: de 90% para 50%), quando alterações ocorrem em horários incomuns (ex: às 3h da manhã), ou quando há frequências anômalas de modificações. Todas essas análises dependem de intervenção humana manual, tornando o sistema fundamentalmente cego a padrões suspeitos que poderiam indicar problemas operacionais ou de segurança.
+2.  **Funcionalidade Reativa, Não Proativa:** O desempenho do sistema é fundamentalmente reativo. Ele não consegue *prevenir* ou *alertar proativamente* sobre problemas.
+    * Para a **Rastreabilidade**, o sistema é totalmente cego à falha; a detecção do desalinhamento não é feita por nenhum componente sistêmico, mas por gestores em **rituais manuais** (balanços semestrais). A geração de dados paralelos e desconectados (PDFs do Miro e listas do SharePoint) não é detectada automaticamente.
+    * Para a **Detecção de Anomalias**, o sistema não possui mecanismo algum para analisar os dados inseridos e identificar comportamentos suspeitos. Ele simplesmente aceita todas as transações como válidas e as registra. Os únicos controles existentes (Histórico de Versão do SharePoint, BI "Energia Organizacional") apenas *apontam* a falha (dado alterado ou dado faltante) *depois* que ela ocorreu, mas não analisam padrões ou comportamentos anômalos.
+---
+#### **Impactos Críticos no Negócio**
+1.  **Cegueira Operacional e Detecção Tardia de Problemas:** Este é o impacto de negócio mais severo relacionado à detecção de anomalias. O PMO não possui capacidade de detectar proativamente padrões suspeitos que podem indicar problemas operacionais, erros sistemáticos ou até mesmo comportamentos maliciosos. Movimentações anômalas (como regressões de progresso, alterações frequentes de orçamento, ou mudanças em horários incomuns) só são descobertas quando gestores manualmente revisam relatórios e identificam "algo estranho". Isso significa que problemas podem persistir por semanas ou meses antes de serem detectados, comprometendo a confiabilidade dos dados e a qualidade das decisões estratégicas. Além disso, a ausência de rastreabilidade completa (logs descentralizados e estáticos) impede que mesmo uma análise manual possa ser realizada de forma confiável, pois não há registro histórico completo e centralizado das alterações.
+2.  **Alto Custo de Análise Manual e Perda de Oportunidades de Análise Estratégica:** O sistema força o PMO a gastar recursos de alto valor (gestores, analistas) em tarefas de baixo valor (análise manual de padrões e detecção reativa de anomalias). O custo da arquitetura atual é pago com o tempo da equipe, que precisa:
+    * Realizar análises manuais e exaustivas dos logs e relatórios para identificar padrões suspeitos.
+    * Realizar comparações visuais manuais entre PDFs e dashboards para detectar desalinhamentos.
+    * Monitorar ativamente quem está atrasado no preenchimento de dados (o propósito do BI "Energia Organizacional").
+    * Auditar históricos de versão manualmente para identificar alterações que possam indicar problemas.
+    Isso desvia o foco da equipe da análise estratégica e preditiva para a "detecção manual de problemas", gerando ineficiência e reduzindo o desempenho do próprio PMO. A equipe não consegue focar em análises avançadas (como simulação de portfólios ou cálculo de probabilidades de benefícios) porque está ocupada com tarefas básicas de detecção que deveriam ser automatizadas.
+
+
 
 # 6. Especificação da Solução Técnica do Sistema Novo
 
@@ -565,4 +584,10 @@ _(Analise os ganhos e perdas resultantes das decisões arquiteturais e o impacto
 # 14. [A construir]
 _(As próximas seções serão adicionadas conforme os artefatos da Sprint 5 forem definidos.)_
 
+
 # Referências 
+
+
+
+
+
