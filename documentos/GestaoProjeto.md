@@ -41,7 +41,23 @@ O principal obstáculo processual foi a ausência de uma ferramenta de gestão d
 - **Refinamento de Escopo:** Alocar mais tempo para pesquisa e detalhamento técnico antes de iniciar a codificação, ajustando as estimativas para refletir a complexidade do domínio.
 
 ## 2.2 Sprint 2
-*(A ser preenchido ao final da Sprint 2)*
+
+A Sprint 2 marcou a efetiva transição das ações de melhoria da Sprint 1 para a prática. O grupo iniciou o desenvolvimento focado na implementação das ferramentas de gestão, resolvendo o principal gargalo processual da Sprint anterior (ausência do Trello).
+
+Paralelamente, foi identificado no início desta Sprint um desalinhamento sobre o escopo e o nível de profundidade esperado para as entregas do módulo. Esse ponto fraco inicial foi tratado ativamente pelo grupo, se transformando em uma nova prática de validação contínua (agora um ponto forte).
+
+**Pontos Fortes:**
+- **Adoção da Ferramenta de Gestão:** Em resposta direta à Ação de Melhoria da S1, o Trello foi adotado como ferramenta central de gestão. O grupo demonstrou disciplina no uso do quadro, melhorando a visibilidade do *workflow*, o gerenciamento do *backlog* e a rastreabilidade das tarefas, resolvendo assim o ponto fraco "Ausência do Trello" da Sprint 1.
+- **Validação Contínua com Professores:** Como resposta ao "Desalinhamento Inicial", o grupo instituiu uma prática proativa de validações frequentes com os professores. Isso aumentou drasticamente a clareza sobre as expectativas de entrega, mitigou o risco de refatoração e melhorou a qualidade do trabalho desenvolvido.
+
+**Pontos Fracos:**
+- **Disponibilidade do Grupo (Risco R-01):** Este ponto fraco, mapeado como risco R-01, persistiu e se materializou. Os processos seletivos de estágio continuaram a impactar a disponibilidade de horas de alguns membros, exigindo uma gestão cuidadosa para evitar sobrecarga e garantir o pareamento em tarefas críticas.
+- **Desalinhamento Inicial com o Módulo:** No começo da Sprint 2, foi gasto um tempo considerável em reuniões de alinhamento para entender o que era esperado. Este esforço, apesar de ter gerado um ponto forte (validações), foi um ponto fraco em termos de planejamento, pois consumiu tempo que poderia ter sido dedicado ao desenvolvimento.
+
+**Ações de Melhoria (Para Sprint 3):**
+- **Refinar o Fluxo de Trabalho no Trello:** Otimizar a atualização do quadro. O grupo deve garantir que os cards reflitam o status real (ex: movendo de "Em Andamento" para "Em Revisão" imediatamente após a conclusão), e na Retrospectiva da S3, analisar o fluxo de tarefas para identificar gargalos (ex: cards parados por muito tempo).
+- **Formalizar a Validação:** Transformar a "validação com professores" de uma prática reativa para um rito proativo. Na Planning da S3, definir e agendar *checkpoints* de validação específicos no cronograma da Sprint.
+- **Gestão do Risco de Disponibilidade:** Continuar o monitoramento ativo do Risco R-01. Na Planning da S3, mapear explicitamente a disponibilidade de horas de cada membro e garantir que tarefas críticas tenham pelo menos dois responsáveis (pareamento).
 
 ## 2.3 Sprint 3
 *(A ser preenchido ao final da Sprint 3)*
@@ -58,12 +74,12 @@ Esta seção detalha os riscos identificados que podem impactar o cronograma, a 
 
 ## 3.1 Matriz de Riscos
 
-| ID | Risco | Categoria | Sprint Identificada | Status | Probabilidade (1-5) | Impacto (1-5) | Ação de Mitigação |
+| ID | Risco | Categoria | Sprint Identificada | Status | Probabilidade (1-5) | Impacto (1-5) | Ação de Mitigação (Atualizada S2) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| R-01 | Indisponibilidade de membros devido a processos seletivos de estágio. | Externo/Recursos | Sprint 1 | Ativo | 4 (Alta) | 4 (Alta) | Comunicação clara de disponibilidade na Planning; pareamento de tarefas críticas. |
-| R-02 | Atraso na disponibilização de ferramentas essenciais (Trello). | Processo/Externo | Sprint 1 | Ocorrido | 5 (Certeza) | 3 (Média) | (Ação Corretiva) Uso de comunicação síncrona. (Ação de Acompanhamento) Garantir adoção total do Trello na Sprint 2. |
-| R-03 | Subestimação da complexidade do domínio (novos requisitos/arquitetura). | Técnico/Escopo | Sprint 1 | Ativo | 5 (Alta) | 4 (Alta) | Alocar mais tempo para refinamento técnico (Spikes) antes de estimar tarefas de implementação. |
-| R-04 | ... | ... | ... | ... | ... | ... | ... |
+| R-01 | Indisponibilidade de membros devido a processos seletivos de estágio. | Externo/Recursos | Sprint 1 | Ativo (Materializado) | 4 (Alta) | 4 (Alta) | Monitoramento contínuo na S3 Planning. Mapear disponibilidade de horas e parear tarefas críticas. |
+| R-02 | **Ferramenta de Gestão (Trello)** | **Processo/Externo** | **Sprint 1** | **RESOLVIDO** | - | - | **Risco Fechado.** O Trello foi adotado com sucesso na Sprint 2, eliminando o problema processual. |
+| R-03 | Subestimação da complexidade do domínio (novos requisitos/arquitetura). | Técnico/Escopo | Sprint 1 | Em Monitoramento | 3 (Média) | 4 (Alta) | Adoção da mitigação "Validação Contínua com Professores" (novo ponto forte da S2). |
+| R-04 | Desalinhamento sobre as expectativas do módulo/entregas. | Processo/Escopo | Sprint 2 | Em Monitoramento | 3 (Média) | 5 (Alta) | Instituir validações com professores como um rito fixo e definir *checkpoints* na Planning S3. |
 
 # 4. Análise Post Mortem
 *(Esta seção será preenchida consolidando todos os aprendizados ao final do projeto)*
@@ -76,3 +92,4 @@ Esta seção detalha os riscos identificados que podem impactar o cronograma, a 
 
 ## 4.3 Lições Aprendidas
 *(A ser preenchido ao final do projeto)*
+
