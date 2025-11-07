@@ -1,3 +1,32 @@
+<table>
+  <tr>
+    <td style="text-align: center;">
+        <a href= "https://www.metro.sp.gov.br/">
+            <img src="img/logo-metrosp.png" alt="Metrô São Paulo" width="150" border="0">
+        </a>
+    </td>
+    <td style="text-align: center;">
+                <a href= "https://www.inteli.edu.br/">
+            <img src="img/logo-Inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" width="150" border="0">
+        </a>
+    </td>
+  </tr>
+</table>
+
+# Nome do Projeto: 
+
+## Nome do Grupo: Estação Brigadeiro
+
+## Integrantes:
+
+- <a href="https://www.linkedin.com/in/arthur-bretas/">Arthur Bretas</a>
+- <a href="https://www.linkedin.com/in/danielaraujogonncalves/">Daniel Augusto</a>
+- <a href="https://www.linkedin.com/in/daviversan/">Davi Versan</a>
+- <a href="https://www.linkedin.com/in/anna-riciopo/">Anna Riciopo</a>
+- <a href="https://www.linkedin.com/in/andre-lobo-dev/">Andre Lobo</a>
+- <a href="https://www.linkedin.com/in/calebe-matias/">Calebe Matias</a>
+- <a href="https://www.linkedin.com/in/anacdejesus/">Ana Carolina</a>
+
 # 1. Introdução
 
 Este documento detalha as convenções, padrões e boas práticas de desenvolvimento de software adotadas pelo grupo. O seu objetivo é estabelecer diretrizes claras para a utilização de boas práticas, visando a organização, a qualidade do código e a manutenibilidade do nosso código-fonte. Todos os membros do grupo devem seguir as instruções definidas, facilitando a colaboração e a integração contínua.
@@ -223,3 +252,4 @@ Para manter a clareza e a rastreabilidade, utilizamos as seguintes ferramentas:
 - 12 Factor App: Config: https://12factor.net/config
 - Dotenv (Exemplo e uso de arquivos .env): https://github.com/motdotla/dotenv#usage
 - Best Practices for Rollbacks (Atlassian): https://www.atlassian.com/continuous-delivery/principles/rollback-strategies
+
