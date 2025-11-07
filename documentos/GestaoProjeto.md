@@ -1,3 +1,31 @@
+<table>
+  <tr>
+    <td style="text-align: center;">
+        <a href= "https://www.metro.sp.gov.br/">
+            <img src="img/logo-metrosp.png" alt="Metrô São Paulo" width="150" border="0">
+        </a>
+    </td>
+    <td style="text-align: center;">
+                <a href= "https://www.inteli.edu.br/">
+            <img src="img/logo-Inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" width="150" border="0">
+        </a>
+    </td>
+  </tr>
+</table>
+
+# Nome do Projeto: 
+
+## Nome do Grupo: Estação Brigadeiro
+
+## Integrantes:
+
+- <a href="https://www.linkedin.com/in/arthur-bretas/">Arthur Bretas</a>
+- <a href="https://www.linkedin.com/in/danielaraujogonncalves/">Daniel Augusto</a>
+- <a href="https://www.linkedin.com/in/daviversan/">Davi Versan</a>
+- <a href="https://www.linkedin.com/in/anna-riciopo/">Anna Riciopo</a>
+- <a href="https://www.linkedin.com/in/andre-lobo-dev/">Andre Lobo</a>
+- <a href="https://www.linkedin.com/in/calebe-matias/">Calebe Matias</a>
+- <a href="https://www.linkedin.com/in/anacdejesus/">Ana Carolina</a>
 # 1. Introdução
 Este documento registra a gestão evolutiva do projeto, servindo como um diário de bordo para o progresso do grupo. O objetivo é documentar e analisar o desempenho a cada Sprint, formalizar a gestão de riscos identificados e consolidar os aprendizados ao final do ciclo. Este é um documento vivo, atualizado ao final de cada Sprint.
 
@@ -92,4 +120,5 @@ Esta seção detalha os riscos identificados que podem impactar o cronograma, a 
 
 ## 4.3 Lições Aprendidas
 *(A ser preenchido ao final do projeto)*
+
 
