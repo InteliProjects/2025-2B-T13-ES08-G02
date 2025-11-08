@@ -26,6 +26,7 @@
 - <a href="https://www.linkedin.com/in/andre-lobo-dev/">Andre Lobo</a>
 - <a href="https://www.linkedin.com/in/calebe-matias/">Calebe Matias</a>
 - <a href="https://www.linkedin.com/in/anacdejesus/">Ana Carolina</a>
+
 # 1. Introdução
 Este documento registra a gestão evolutiva do projeto, servindo como um diário de bordo para o progresso do grupo. O objetivo é documentar e analisar o desempenho a cada Sprint, formalizar a gestão de riscos identificados e consolidar os aprendizados ao final do ciclo. Este é um documento vivo, atualizado ao final de cada Sprint.
 

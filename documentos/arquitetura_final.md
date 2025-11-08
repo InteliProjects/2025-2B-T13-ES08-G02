@@ -14,18 +14,17 @@
 
 ## Integrantes:
 
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
-- <a href="https://www.linkedin.com/in/username/">Nome</a>
+- <a href="https://www.linkedin.com/in/arthur-bretas/">Arthur Bretas</a>
+- <a href="https://www.linkedin.com/in/danielaraujogonncalves/">Daniel Augusto</a>
+- <a href="https://www.linkedin.com/in/daviversan/">Davi Versan</a>
+- <a href="https://www.linkedin.com/in/anna-riciopo/">Anna Riciopo</a>
+- <a href="https://www.linkedin.com/in/andre-lobo-dev/">Andre Lobo</a>
+- <a href="https://www.linkedin.com/in/calebe-matias/">Calebe Matias</a>
+- <a href="https://www.linkedin.com/in/anacdejesus/">Ana Carolina</a>
 
 
 # Sumário
-incluir Sumário
+Incluir Sumário
 
 
 
