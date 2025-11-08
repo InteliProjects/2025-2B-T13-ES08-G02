@@ -35,15 +35,20 @@ Este documento registra a gestão evolutiva do projeto, servindo como um diário
 - [2. Avaliação das Sprints](#2-avaliação-das-sprints)
   - [2.1 Sprint 1](#21-sprint-1)
   - [2.2 Sprint 2](#22-sprint-2)
-  - [2.3 Sprint 3](#23-sprint-3)
+  - [2.3 Planejamento Sprint 3](#23-planejamento-sprint-3)
   - [2.4 Sprint 4](#24-sprint-4)
   - [2.5 Sprint 5](#25-sprint-5)
 - [3. Análise de Riscos](#3-análise-de-riscos)
   - [3.1 Matriz de Riscos](#31-matriz-de-riscos)
-- [4. Análise Post Mortem](#4-análise-post-mortem)
-  - [4.1 Sucessos do Projeto](#41-sucessos-do-projeto)
-  - [4.2 Oportunidades de Melhoria](#42-oportunidades-de-melhoria)
-  - [4.3 Lições Aprendidas](#43-lições-aprendidas)
+- [4. Gestão do Processo de Desenvolvimento](#4-gestao-do-processo-de-desenvolvimento)
+  - [4.1 Dailies](#41-dailies)
+  - [4.2 Uso do GitHub](#42-uso-do-github)
+  - [4.3 Commits](#43-commits)
+  - [4.4 Outras Políticas Relevantes](#44-outras-políticas-relevantes)
+- [5. Análise Post Mortem](#5-análise-post-mortem)
+  - [5.1 Sucessos do Projeto](#51-sucessos-do-projeto)
+  - [5.2 Oportunidades de Melhoria](#52-oportunidades-de-melhoria)
+  - [5.3 Lições Aprendidas](#53-lições-aprendidas)
 
 # 2. Avaliação das Sprints
 Nesta seção, é realizada uma análise crítica de cada Sprint concluída, detalhando as principais atividades, os resultados, os pontos fortes e as dificuldades encontradas.
@@ -88,8 +93,32 @@ Paralelamente, foi identificado no início desta Sprint um desalinhamento sobre 
 - **Formalizar a Validação:** Transformar a "validação com professores" de uma prática reativa para um rito proativo. Na Planning da S3, definir e agendar *checkpoints* de validação específicos no cronograma da Sprint.
 - **Gestão do Risco de Disponibilidade:** Continuar o monitoramento ativo do Risco R-01. Na Planning da S3, mapear explicitamente a disponibilidade de horas de cada membro e garantir que tarefas críticas tenham pelo menos dois responsáveis (pareamento).
 
-## 2.3 Sprint 3
-*(A ser preenchido ao final da Sprint 3)*
+## 2.3 Planejamento Sprint 3
+
+### 2.3.1 Diretrizes Gerais
+- **Métrica t-shirt aplicada a todas as estimativas** (PP = ≤ 0,5 dia, P = até 1 dia, M = até 2 dias, G = até 4 dias). As estimativas foram validadas com o Escritório de Projetos para garantir comparabilidade com os demais grupos.
+- **Critérios do Escritório de Projetos** incorporados em cada card: descrição objetiva, vínculo com *epic* do módulo e evidenciação dos artefatos que comprovam o DoD.
+- **Acompanhamento contínuo**: cada card tem responsável primário e *buddy* para cobertura, permitindo monitoramento do risco R-01 (disponibilidade).
+
+### 2.3.2 Backlog Prioritário (Sprint 3)
+
+| ID | Descrição da Task | Tipo | Métrica T-shirt | Definition of Ready (DoR) | Definition of Done (DoD) |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| S3-01 | Refinar arquitetura de ingestão de dados de lotação e mapear integrações | Arquitetura | M | Card descreve fluxos alvo, dependências de APIs validadas e responsáveis definidos | Documento de arquitetura atualizado em `documentos/arquitetura_final.md`, revisado pelo time e anexado ao Trello |
+| S3-02 | Implementar serviço de coleta de dados em tempo real (linha piloto) | Desenvolvimento | G | Requisitos funcionais aprovados, mock de API disponível e ambiente configurado | Serviço rodando no ambiente local, testes unitários cobrindo 80% e PR aprovado |
+| S3-03 | Criar dashboard de monitoramento para a Squad Operações | UX/Frontend | M | Wireframe validado, fonte de dados conhecida, critérios de aceitação escritos | Dashboard publicado no Storybook, responsivo, com checklist de acessibilidade cumprido |
+| S3-04 | Desenhar plano de testes e fluxos de validação contínua | Qualidade/Teste | P | Lista de cenários priorizados, stakeholders de aprovação confirmados | Plano com matriz de testes anexada ao Trello e assinatura da PO |
+| S3-05 | Rodar workshop de alinhamento com Escritório de Projetos | Processo | PP | Agenda aprovada, participantes confirmados e objetivos escritos | Ata publicada no repositório (`docs/GestaoProjeto.md`), decisões convertidas em tarefas no Trello |
+| S3-06 | Atualizar matriz de riscos com aprendizados da Sprint 2 | Gestão | P | Dados de incidências coletados e probabilidade/impacto estimados | Tabela revisada neste documento com status e ações distribuídas |
+
+### 2.3.3 DoR e DoD Globais para a Sprint 3
+- **DoR**: card com descrição SMART, dependências e critérios de aceite, responsável e *buddy* identificados, impactos em outras frentes avaliados.
+- **DoD**: entrega versionada no GitHub, revisão aprovada por outro integrante, evidências anexadas (prints, logs ou links), documentação mínima atualizada (README ou documento específico) e card movido para *Done* com registro da validação.
+
+### 2.3.4 Rotina de Acompanhamento
+- Checkpoints formais agendados nas semanas 1 e 2 com professores (cumprindo recomendação do Escritório de Projetos).
+- Uso de *burn-up* semanal extraído do Trello para avaliar capacidade x escopo.
+- Riscos R-01 e R-04 monitorados em cada Daily; se probabilidade subir um ponto, o time dispara plano de contingência registrado no Trello.
 
 ## 2.4 Sprint 4
 *(A ser preenchido ao final da Sprint 4)*
@@ -110,16 +139,42 @@ Esta seção detalha os riscos identificados que podem impactar o cronograma, a 
 | R-03 | Subestimação da complexidade do domínio (novos requisitos/arquitetura). | Técnico/Escopo | Sprint 1 | Em Monitoramento | 3 (Média) | 4 (Alta) | Adoção da mitigação "Validação Contínua com Professores" (novo ponto forte da S2). |
 | R-04 | Desalinhamento sobre as expectativas do módulo/entregas. | Processo/Escopo | Sprint 2 | Em Monitoramento | 3 (Média) | 5 (Alta) | Instituir validações com professores como um rito fixo e definir *checkpoints* na Planning S3. |
 
-# 4. Análise Post Mortem
+# 4. Gestão do Processo de Desenvolvimento
+
+## 4.1 Dailies
+- Realizadas em dias letivos às 9h, com limite de 15 minutos.
+- Agenda fixa: (1) avanços desde a última Daily, (2) plano para o dia, (3) impedimentos e necessidade de ajuda.
+- *Scrum master* rotativo (responsável do dia) garante ata no Trello e checklist de riscos (R-01 a R-04) atualizado.
+- Ausência deve ser registrada até 8h30 no grupo do WhatsApp; quem faltar grava *async update* no Trello.
+
+## 4.2 Uso do GitHub
+- Todo card do Trello deve estar ligado a uma issue GitHub com prefixo `S3-XX`.
+- Branches seguem política descrita em [`documentos/GestaoConfiguracao.md`](./GestaoConfiguracao.md); criação de PR é obrigatória mesmo para tarefas pequenas.
+- Revisões cruzadas: ninguém aprova o próprio PR; responsáveis registram validação no card antes de mover para *Done*.
+- Releases parciais da Sprint são tagueadas (`sprint3-preview-<data>`), facilitando demonstrações intermediárias.
+
+## 4.3 Commits
+- Mensagens no formato `<tipo>(<escopo>): <resumo>` alinhado ao Conventional Commits (`feat`, `fix`, `chore`, etc.).
+- Descrições devem citar o ID do card (ex.: `feat: adiciona coleta s3-02`), tornando rastreável no Trello.
+- Commits pequenos e frequentes (máx. 4h de trabalho); caso ultrapasse, dividir em commits lógicos.
+- Antes de cada commit: rodar testes locais e atualizar documentação se houver mudança de contrato.
+
+## 4.4 Outras Políticas Relevantes
+- **Reunião de Planejamento** semanal com pauta fixa (review, capacity, priorização, riscos).
+- **Pareamento** obrigatório para tarefas classificadas como G (garante compartilhamento de contexto e reduz risco R-01).
+- **Checklist de qualidade**: antes do merge, conferir cobertura mínima, linters e atualizações de documentação.
+- **Comunicação externa**: decisões validadas com professores ou Escritório de Projetos são registradas na ata de workshop (task S3-05).
+
+# 5. Análise Post Mortem
 *(Esta seção será preenchida consolidando todos os aprendizados ao final do projeto)*
 
-## 4.1 Sucessos do Projeto
+## 5.1 Sucessos do Projeto
 *(A ser preenchido ao final do projeto)*
 
-## 4.2 Oportunidades de Melhoria
+## 5.2 Oportunidades de Melhoria
 *(A ser preenchido ao final do projeto)*
 
-## 4.3 Lições Aprendidas
+## 5.3 Lições Aprendidas
 *(A ser preenchido ao final do projeto)*
 
 
