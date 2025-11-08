@@ -366,14 +366,15 @@ O objetivo é evidenciar as melhorias esperadas no sistema novo, considerando **
 
 ## 4.1 Requisitos Não Funcionais do Sistema Novo
 
-O mapeamento dos RNFs foi realizado a partir da análise do sistema atual (AS-IS), onde a gestão do portfólio estratégico depende de uma arquitetura descentralizada. O planejamento estratégico (Mapas de Benefícios) é feito em ferramentas visuais (ex: Miro), enquanto a execução e o monitoramento (cronogramas, TAPs, relatórios) ocorrem em listas do SharePoint, planilhas (Excel) e arquivos de projeto (MS Project). A conexão entre essas esferas é majoritariamente manual, gerando diversas vulnerabilidades.
+O mapeamento dos RNFs foi realizado a partir da análise do sistema atual (AS-IS), onde a gestão do portfólio estratégico depende de uma arquitetura descentralizada. O planejamento estratégico (Mapas de Benefícios) é feito em ferramentas visuais (ex: Miro), enquanto a execução e o monitoramento (cronogramas, TAPs, relatórios) ocorrem em listas do SharePoint, planilhas (Excel) e arquivos de projeto. A conexão entre essas esferas é majoritariamente manual, gerando diversas vulnerabilidades.
+
 ### Requisitos vulneráveis no sistema atual:
 
 Com base na análise dos relatórios e transcrições o sistema atual apresenta diversas vulnerabilidades de requisitos não funcionais, decorrentes de sua arquitetura descentralizada (Miro + SharePoint + Power BI) e baseada em processos manuais:
 
-1. **Rastreabilidade**: A hierarquia de valor (Programa → Projeto → Benefícios) é definida em um ambiente visual, mas o resultado é um artefato estático (ex: "foto" ou PDF). Essa informação estratégica não é transferida para a base de dados operacional (SharePoint), quebrando a cadeia de valor. Torna-se impossível rastrear automaticamente se o avanço de um projeto está, de fato, contribuindo para o benefício estratégico que o justificou.
+1. **Rastreabilidade** As alterações nos Mapas de Benefício (Miro) são estáticas ("fotos"). As alterações nos dados do SharePoint (Simulador) são voláteis; o histórico de versão nativo não é um log de auditoria detalhado, centralizado e imutável. É impossível responder "Quem alterou o quê e quando?" de forma confiável através dos sistemas.
 
-2. **Segurança (Gestão de Acesso)**: O processo de permissão é fragmentado e manual. A equipe do PMO precisa criar grupos de acesso "na mão" no SharePoint e, separadamente, cadastrar usuários "na mão" no Power BI (para aplicar a Segurança em Nível de Linha - RLS). Isso representa um gargalo operacional e um risco de compliance, pois erros humanos podem conceder acesso a dados confidenciais.
+2. **Segurança (Integridade e Análise)**: O sistema atual não possui mecanismos para analisar os dados de entrada em busca de anomalias ou "movimentações suspeitas". Se um dado incorreto (acidental ou intencional) é inserido, ele é aceito como verdadeiro, poluindo os relatórios e levando a tomadas de decisão baseadas em informações comprometidas.
 
 3. **Interoperabilidade**: O sistema não possui capacidade de ler ou interpretar arquivos não padronizados. Como a gestão de cronogramas é livre (Excel, Project, etc.), o sistema não consegue extrair dados de avanço (previsto vs. realizado) das fontes originais, dependendo que os líderes de projeto insiram manualmente esses números em listas do SharePoint.
 
@@ -386,12 +387,12 @@ Com base na análise dos relatórios e transcrições o sistema atual apresenta 
 
 ### Seleção dos RNFs críticos (2 a 4): 
 
-Com base nas vulnerabilidades listadas e no objetivo de negócio (evoluir para uma gestão de portfólio assistida por IA), três RNFs foram selecionados como críticos, pois funcionam como pilares interdependentes para a nova arquitetura:
+Com base nas vulnerabilidades listadas e no objetivo de negócio (evoluir para uma gestão de portfólio assistida por IA), dois RNFs foram selecionados como o foco crítico do projeto:
 
-- **Rastreabilidade**: É o pilar estratégico. O business driver central do novo sistema é habilitar análises preditivas e estratégicas (ex: simular portfólios, calcular probabilidade de benefícios). Sem uma base de dados única que conecte o benefício (do Miro) ao avanço do projeto (do SharePoint/Cronograma), não é possível estruturar uma IA que seja treinada e consiga realizar essas análises.
+- **RNF 1: Rastreabilidade (O "Log")**: É o pilar da fundação. O business driver é garantir que toda alteração relevante no Miro e no Simulador de SharePoint seja capturada e armazenada como um log imutável e detalhado no GitHub. O foco é a coleta de dados robusta, pois sem isso, a IA não pode operar.
 
 
-- **Segurança** É o pilar da fundação. A nova arquitetura centralizará dados estratégicos e permitirá o acesso via IA. Isso aumenta o risco se a gestão de acesso não for robusta. Automatizar o provisionamento (um requisito do PMO) é essencial para mitigar o risco de compliance e garantir que a automação não exponha dados confidenciais.
+- **RNF 2: Segurança (Detecção de Anomalias / Integridade)**: É o pilar da inteligência. O driver é a capacidade do sistema de usar a IA para analisar ativamente esses logs do GitHub. O foco é a análise de segurança para garantir a integridade dos dados, buscando padrões que indiquem riscos ou "movimentações suspeitas".
 
 ---
 
@@ -401,17 +402,17 @@ A nova arquitetura (TO-BE) é projetada para endereçar diretamente as vulnerabi
 
 Controle de riscos e mitigação:
 
-**Rastreabilidade**: A nova arquitetura implementará uma base de dados estruturada e unificada (ex: Dataverse). O Mapa de Benefícios deixará de ser um artefato estático e passará a ser uma interface de input para esta base.
+**RNF 1: Rastreabilidade (O "Log")**: A nova arquitetura implementará um mecanismo de preparação de dados. Este componente irá monitorar o Miro e o Simulador de SharePoint e traduzir toda alteração de negócio em um commit de log detalhado no GitHub.
 
-- Risco Mitigado: Corrige a quebra na cadeia de valor. O sistema (e a IA) passa a ter visibilidade completa, mitigando o risco de projetos desalinhados com a estratégia ou que não entregam os benefícios esperados. O TAP poderá ser gerado automaticamente a partir dos dados já inseridos.
+- Risco Mitigado: Elimina o risco de logs descentralizados, estáticos ou inexistentes. O GitHub torna-se o hub de auditoria e a fonte única da verdade para todo o histórico do projeto, implementando a tática de Auditoria Imutável.
 
-- Melhorias em usabilidade e experiência: A experiência do usuário muda de "arqueologia de dados" (comparar PDFs estáticos com listas de SharePoint) para "análise on-demand". O usuário poderá perguntar à IA, em linguagem natural, sobre o status de um benefício.
+- Melhorias em usabilidade e experiência: O PMO não precisa mais "caçar" o histórico em múltiplas ferramentas. A IA pode agora consultar um único local para obter o histórico completo.
 
-**Segurança (Gestão de Acesso)**: A nova arquitetura tratará a segurança como parte do ciclo de vida do projeto, implementando o provisionamento automático de acesso.
+**RNF 2: Segurança (Detecção de Anomalias / Integridade)**:A nova arquitetura implementa um motor de análise (IA). Este componente lê proativamente os logs do GitHub para executar análises de segurança e progresso.
 
-- Risco Mitigado: Corrige o risco de compliance e o erro humano. Ao criar um projeto, o sistema automaticamente criará os grupos no SharePoint/AD e aplicará as regras RLS no Power BI, baseado em regras de negócio centralizadas. Isso elimina o gargalo e garante que as permissões sejam aplicadas corretamente.
+- Risco Mitigado: Implementa a tática de Detecção de Anomalias (Intrusion Detection). A IA analisa os logs em busca de padrões anômalos que o sistema atual ignora (ex: alterações de status fora do horário comercial, regressão de progresso, múltiplas alterações de orçamento). Isso mitiga o risco de dados corrompidos serem usados para tomada de decisão.
 
-- Melhorias em usabilidade e experiência: O PMO é liberado do gargalo operacional de setup de projetos. A criação de um novo projeto (e suas permissões) passa de um processo manual de horas para uma ação automatizada de minutos.
+- Melhorias em usabilidade e experiência: O PMO ganha uma "visão mais holística". O sistema muda de reativo (PMO encontra o erro) para proativo (IA alerta o PMO sobre "movimentações suspeitas" via Dashboard ou relatórios semanais).
 
 
 
@@ -422,67 +423,170 @@ Controle de riscos e mitigação:
 
 | RNF Crítico | Indicador de Melhoria | Sistema Atual (AS-IS) | Sistema Novo (TO-BE) |
 | :--- | :--- | :--- | :--- |
-| **Rastreabilidade** | Tempo para correlacionar o avanço de um projeto ao seu benefício estratégico. | **Horas/Dias.** <br> (Análise manual, comparando arquivos PDF com listas). | **Segundos.** <br> (Consulta em tempo real via agente de IA). |
-| **Segurança** | Tempo para provisionar o acesso completo de um novo projeto (SharePoint + Power BI). | **Horas.** <br> (Processo manual, fragmentado e sujeito a erros). | **Minutos.** <br> (Processo automatizado e centralizado). |
-
-
-
+| **Rastreabilidade** | Tempo para auditar uma alteração específica (Quem/O quê/Quando). | Horas / Dias. (Análise manual de logs descentralizados, se existirem).| Segundos. (Consulta direta da IA no log centralizado do GitHub). |
+| **Segurança** | Tempo para detectar uma "movimentação suspeita" (ex: input anômalo). |BInfinito / Manual. (O sistema não detecta, depende da descoberta humana). | Tempo Real / Horário. (Monitoramento contínuo ou em lote pela IA).|
 
 
 
 ---
 
-## 4.3 Consolidação dos Requisitos e Diretrizes para a Nova Arquitetura
-_(Sintetize os requisitos funcionais e não funcionais que nortearão o projeto da nova arquitetura.)_
+## 4.3 Consolidação dos Requisitos e Diretrizes para a Nova Arquitetatura
+
+A análise das seções 4.1 e 4.2 consolida que a nova arquitetura será norteada por duas diretrizes principais, que corrigem as vulnerabilidades centrais do sistema atual sem alterar o fluxo de trabalho do usuário.
+
+1.  **Diretriz 1: Auditoria Centralizada via Logs (Rastreabilidade)**
+    A arquitetura deve garantir que toda interação de negócio (seja do Miro ou do Simulador de SharePoint) seja capturada, processada por um mecanismo de software e armazenada como um commit de log estruturado e imutável no GitHub. O GitHub atuará como o hub de auditoria do sistema.
+
+2. **Diretriz 2: Análise Proativa por IA (Segurança e Progresso)** 
+    A arquitetura deve implementar um motor de análise (IA) que consome ativamente os logs do GitHub. A IA é responsável por duas análises: (A) verificação do progresso (comparando o executado com o Mapa de Benefícios) e (B) verificação de integridade (buscando "movimentações suspeitas").
+
+Estas diretrizes mudam o sistema de um repositório passivo para uma plataforma de análise ativa.
 
 ---
 
 # 5. Avaliação dos Mecanismos Utilizados no Sistema Atual (Diagnóstico ATAM)
 
-Esta seção detalha os **mecanismos e componentes arquiteturais** do sistema atual que justificam as **limitações e vulnerabilidades** observadas nos RNFs.  
+Esta seção detalha os **mecanismos e componentes arquiteturais** do sistema atual que justificam as **limitações e vulnerabilidades** observadas nos RNFs.
 O objetivo é compreender **as causas dos defeitos** e construir a base para propor **táticas e soluções evolutivas**.
 
----
-
 ## 5.1 Revisão do Mapa de RNFs e Vulnerabilidades
-_(Apresente a consolidação dos RNFs analisados no sistema atual, destacando vulnerabilidades e controles existentes.)_
 
----
+&emsp;A análise do sistema "AS IS" revela uma arquitetura descentralizada (Miro, SharePoint, Power BI) conectada por processos manuais, resultando em vulnerabilidades críticas de requisitos não funcionais. Não existem controles sistêmicos preventivos robustos; o monitoramento e a recuperação são, em sua maioria, reativos e dependem de intervenção humana.
+
+* **Rastreabilidade:** Vulnerável. O planejamento estratégico (Mapa de Benefícios no Miro) é um artefato estático (PDF) e não é transferido para a base operacional (SharePoint). O controle existente é 100% manual, exigindo que gestores comparem visualmente o PDF com os relatórios do Power BI.
+* **Segurança (Gestão de Acesso):** Vulnerável. O processo de permissão é fragmentado e manual. O controle existente é a criação manual de grupos no SharePoint e o cadastro manual de usuários para RLS no Power BI, representando um gargalo operacional e um risco de compliance.
+* **Integridade e Consistência dos Dados:** Vulnerável. A falta de interoperabilidade exige a inserção manual de dados de status (previsto vs. realizado) em listas do SharePoint. O controle de integridade é inexistente; o único controle reativo é o Histórico de Versão do SharePoint, que permite a recuperação manual após a falha.
+* **Interoperabilidade:** Vulnerável. O sistema não lê arquivos não padronizados (Excel, Project), dependendo de entrada manual para alimentar as listas do SharePoint.
+* **Usabilidade e Eficiência:** Vulnerável. A arquitetura impõe alta carga de trabalho manual e repetitivo (redigitação de dados do Miro para o TAP, preenchimento de relatórios de status).
+* **Disponibilidade da Informação:** Vulnerável. Informações estratégicas (ex: probabilidade de atingir benefícios) não estão disponíveis em tempo real, dependendo de consolidações manuais.
 
 ## 5.2 Táticas Arquiteturais e Componentes Adotados
-_(Descreva os componentes e táticas arquiteturais implementadas para monitorar, atender e recuperar os RNFs.)_
+### RNF Crítico 1: Rastreabilidade (O "Log")
+**Vulnerabilidade:** Logs de alteração descentralizados, inexistentes ou estáticos (ex: "fotos" do Miro), tornando a auditoria completa impossível.
 
+**A. Entrada:**
+* Transações de planejamento (alterações no Mapa de Benefício no Miro).
+* Transações de execução (atualizações de status de projeto no SharePoint/Simulador).
+
+**B. Saída:**
+* **Transações Corretas:** N/A (o sistema não possui um mecanismo para criar um log de auditoria unificado).
+* **Transações Inadequadas:** A saída é a própria vulnerabilidade: dados estáticos (PDFs) e dados voláteis (listas do SharePoint sem histórico de auditoria robusto), ambos desconectados.
+
+**C. Controle do RNF:**
+* **Manual e Reativo.** Não existe controle sistêmico. O controle é 100% humano, onde os gestores devem "caçar" as informações em diferentes ferramentas (Miro, E-mails, SharePoint) para tentar entender o histórico de uma mudança.
 ---
+### RNF Crítico 2: Segurança (Detecção de Anomalias / Integridade)
+**Vulnerabilidade:** Ausência total de análise proativa sobre os dados inseridos. O sistema confia cegamente que todo *input* é válido e não busca "movimentações suspeitas".
+
+**A. Entrada:**
+* Total de transações de edição de dados no SharePoint/Simulador (ex: 15 alterações de orçamento em uma hora; input de status às 3h da manhã; regressão de progresso de 90% para 50%).
+
+**B. Saída:**
+* **Transações Corretas (Validadas):** O sistema não as diferencia.
+* **Transações Inadequadas (Suspeitas):** A transação é salva e efetivada diretamente. Não há alerta. O dado suspeito é tratado como "correto" e alimenta os dashboards.
+
+**C. Controle do RNF:**
+* **Inexistente.** O sistema atual não possui *nenhuma* tática ou componente para a detecção de anomalias. Ele controla apenas o *Acesso* (quem pode editar), mas não a *Integridade* (se a edição é suspeita ou anômala). O PMO só descobre o problema se, manualmente, notar algo estranho nos relatórios.
 
 ## 5.3 Análise de Causas e Impactos
-_(Apresente uma análise integrada das causas das vulnerabilidades encontradas e seus impactos sobre o negócio e o desempenho do sistema.)_
+### Análise Integrada das Causas e Impactos das Vulnerabilidades
+&emsp;Esta análise consolida as causas-raiz das vulnerabilidades de **Rastreabilidade** e **Segurança (Detecção de Anomalias)**, detalhando seus impactos combinados no desempenho do sistema e no negócio do PMO do Metrô.
 
+#### **Causa-Raiz Integrada**
+&emsp;A causa fundamental de ambas as vulnerabilidades é uma **arquitetura de ferramentas desacopladas e baseada em intervenção humana**. O sistema "AS IS" não é um sistema coeso, mas uma coleção de ferramentas de produtividade (Miro, SharePoint, Power BI) que dependem de processos manuais para transferir e validar dados.
+* **Para a Rastreabilidade:** A arquitetura falha porque a "ponte" entre o planejamento estratégico (Miro) e a execução (SharePoint) não é um fluxo de dados, mas um **artefato estático (PDF)**. O sistema é, por design, "desacoplado" e não possui táticas preventivas para forçar a sincronia. Além disso, os logs de alteração são descentralizados, inexistentes ou estáticos, tornando impossível rastrear o histórico completo de mudanças.
+* **Para a Segurança (Detecção de Anomalias):** O sistema atual não possui **capacidade de análise de padrões comportamentais**. Ele não consegue processar os logs de alterações para identificar padrões anômalos automaticamente (ex: múltiplas alterações de orçamento em curto período, regressões de progresso, alterações fora do horário comercial, frequências suspeitas de modificações). A detecção de "movimentações suspeitas" depende exclusivamente de análise manual e exaustiva por parte dos gestores, que precisam revisar manualmente os históricos e relatórios para identificar comportamentos anômalos. O sistema aceita todas as transações como válidas, sem nenhum mecanismo de análise proativa que possa alertar sobre padrões incomuns.
+&emsp;Em ambos os casos, o sistema substitui controles sistêmicos robustos e análises automatizadas por intervenções humanas manuais, reativas e propensas a falhas.
 ---
+#### **Impactos no Desempenho do Sistema**
+1.  **Ausência de Análise Automatizada de Padrões:** O sistema não possui capacidade de processar os logs de alterações para identificar padrões comportamentais. Ele não consegue detectar automaticamente quando múltiplas alterações de orçamento ocorrem em um curto período, quando há regressões suspeitas de progresso (ex: de 90% para 50%), quando alterações ocorrem em horários incomuns (ex: às 3h da manhã), ou quando há frequências anômalas de modificações. Todas essas análises dependem de intervenção humana manual, tornando o sistema fundamentalmente cego a padrões suspeitos que poderiam indicar problemas operacionais ou de segurança.
+2.  **Funcionalidade Reativa, Não Proativa:** O desempenho do sistema é fundamentalmente reativo. Ele não consegue *prevenir* ou *alertar proativamente* sobre problemas.
+    * Para a **Rastreabilidade**, o sistema é totalmente cego à falha; a detecção do desalinhamento não é feita por nenhum componente sistêmico, mas por gestores em **rituais manuais** (balanços semestrais). A geração de dados paralelos e desconectados (PDFs do Miro e listas do SharePoint) não é detectada automaticamente.
+    * Para a **Detecção de Anomalias**, o sistema não possui mecanismo algum para analisar os dados inseridos e identificar comportamentos suspeitos. Ele simplesmente aceita todas as transações como válidas e as registra. Os únicos controles existentes (Histórico de Versão do SharePoint, BI "Energia Organizacional") apenas *apontam* a falha (dado alterado ou dado faltante) *depois* que ela ocorreu, mas não analisam padrões ou comportamentos anômalos.
+---
+#### **Impactos Críticos no Negócio**
+1.  **Cegueira Operacional e Detecção Tardia de Problemas:** Este é o impacto de negócio mais severo relacionado à detecção de anomalias. O PMO não possui capacidade de detectar proativamente padrões suspeitos que podem indicar problemas operacionais, erros sistemáticos ou até mesmo comportamentos maliciosos. Movimentações anômalas (como regressões de progresso, alterações frequentes de orçamento, ou mudanças em horários incomuns) só são descobertas quando gestores manualmente revisam relatórios e identificam "algo estranho". Isso significa que problemas podem persistir por semanas ou meses antes de serem detectados, comprometendo a confiabilidade dos dados e a qualidade das decisões estratégicas. Além disso, a ausência de rastreabilidade completa (logs descentralizados e estáticos) impede que mesmo uma análise manual possa ser realizada de forma confiável, pois não há registro histórico completo e centralizado das alterações.
+2.  **Alto Custo de Análise Manual e Perda de Oportunidades de Análise Estratégica:** O sistema força o PMO a gastar recursos de alto valor (gestores, analistas) em tarefas de baixo valor (análise manual de padrões e detecção reativa de anomalias). O custo da arquitetura atual é pago com o tempo da equipe, que precisa:
+    * Realizar análises manuais e exaustivas dos logs e relatórios para identificar padrões suspeitos.
+    * Realizar comparações visuais manuais entre PDFs e dashboards para detectar desalinhamentos.
+    * Monitorar ativamente quem está atrasado no preenchimento de dados (o propósito do BI "Energia Organizacional").
+    * Auditar históricos de versão manualmente para identificar alterações que possam indicar problemas.
+    Isso desvia o foco da equipe da análise estratégica e preditiva para a "detecção manual de problemas", gerando ineficiência e reduzindo o desempenho do próprio PMO. A equipe não consegue focar em análises avançadas (como simulação de portfólios ou cálculo de probabilidades de benefícios) porque está ocupada com tarefas básicas de detecção que deveriam ser automatizadas.
+
+
 
 # 6. Especificação da Solução Técnica do Sistema Novo
-
-_(Descreva como a nova arquitetura elimina as vulnerabilidades e implementa melhorias técnicas e de negócio.)_
 
 ---
 
 ## 6.1 Revisão do Mapa de RNFs do Sistema Novo
-_(Consolide os RNFs aprimorados, detalhando entradas, saídas e controles planejados.)_
+#### **RNF 1: Rastreabilidade (O "Log")**
+
+* **Descrição:** Garantir que toda alteração relevante nas fontes de dados (Miro, Simulador SharePoint) seja capturada, processada e armazenada como um log versionado e imutável no GitHub, servindo como a fundação para a análise de IA.
+* **Entrada:**
+    * `JSON de progresso (mock)` enviado pelo `Simulador SharePoint`.
+    * `Dados de mapas de benefícios` consumidos a partir do `Miro`.
+* **Controle (Componentes):**
+    * `Bucket de Staging (S3)`: Recebe o JSON do SharePoint e armazena os dados brutos. A chegada de um novo arquivo serve como gatilho (Tática: Arquitetura Orientada a Eventos).
+    * `Lambda Collector (ETL)`: Componente central de controle. É acionado ("Aciona ETL") pela atualização no S3. Ele lê os dados do bucket, busca os dados correspondentes do `Miro`, consolida ambos e formata o registro.
+* **Saída:**
+    * `Logs versionados` (Commits) enviados e armazenados no repositório `GitHub Logs Hub`.
+
+#### **RNF 2: Segurança (Detecção de Anomalias / Integridade)**
+
+* **Descrição:** Utilizar o motor de IA para analisar proativamente os logs de rastreabilidade (do RNF 1) em busca de inconsistências, desalinhamentos ou padrões suspeitos que indiquem riscos à integridade do portfólio.
+* **Entrada:**
+    * `Logs versionados` armazenados no `GitHub Logs Hub` (a saída do RNF 1).
+* **Controle (Componentes):**
+    * `Lambda Scheduler`: Gatilho temporal (ex: a cada 15 minutos) que inicia o processo de análise, garantindo o monitoramento proativo.
+    * `API & Motor de Análise (IA)`: O cérebro do sistema. É invocado pelo Scheduler, consome os logs do GitHub, executa os modelos de "detecção de inconsistências" e aplica a lógica de negócio para identificar anomalias.
+* **Saída:**
+    * `Alertas e relatórios` enviados ao `Chatbot & Notificações`.
+    * `Dados de análise via API` expostos para consumo do `Dashboard Web`.
+    * `E-mails semanais` (via Chatbot) consolidados para o PMO.
 
 ---
 
 ## 6.2 Táticas Arquiteturais e Componentes Adotados
-_(Apresente as táticas e os componentes técnicos que garantem o atendimento dos RNFs.)_
+Para satisfazer os RNFs de Rastreabilidade e Segurança, as seguintes táticas e componentes-chave foram implementados:
 
+| Tática Arquitetural | Componente(s) Implementador(es) | RNF Atendido |
+| :--- | :--- | :--- |
+| **Coleta Centralizada e Orientada a Eventos** | `Bucket de Staging (S3)` + `Lambda Collector (ETL)` | RNF 1 |
+| **Auditoria Imutável via Commit** | `Lambda Collector (ETL)` + `GitHub Logs Hub` | RNF 1 |
+| **Monitoramento Proativo Agendado** | `Lambda Scheduler` + `API & Motor de Análise (IA)` | RNF 2 |
+| **Detecção de Desalinhamento Assistida por IA** | `API & Motor de Análise (IA)` | RNF 2 |
+| **Exposição de Dados via API (API-First)** | `API & Motor de Análise (IA)` | RNF 2 |
+| **Notificação e Visualização Desacoplada** | `Chatbot & Notificações` + `Dashboard Web` | RNF 2 |
 ---
 
 ## 6.3 Justificativas Arquiteturais e Racional das Decisões
-_(Relacione decisões arquiteturais às vulnerabilidades anteriores e às metas de negócio.)_
+As decisões de design para a arquitetura "TO-BE" foram tomadas para resolver diretamente as vulnerabilidades do sistema "AS-IS" e habilitar os novos objetivos de negócio (gestão assistida por IA).
 
+* **Racional da Rastreabilidade (RNF 1):**
+    * **Por que GitHub?** A decisão de usar o `GitHub Logs Hub` como repositório de logs é o pilar do RNF 1. Em vez de um banco de dados transacional (que pode ser alterado), o GitHub oferece um *log de auditoria por natureza*. Cada "salvamento" é um *commit* com hash, autor (o Lambda) e carimbo de data/hora, garantindo imutabilidade e versionamento nativos. Isso cria a "fonte única da verdade" (Single Source of Truth) que a IA precisa para operar com confiança.
+    * **Por que um ETL (Lambda Collector)?** O `Lambda Collector (ETL)` resolve o problema de dados dispersos. Ele garante que os dados de progresso (SharePoint) e de benefícios (Miro) sejam consolidados em um *único registro atômico* antes do commit. Isso é crucial para a IA, que agora pode analisar um "snapshot" completo do estado em vez de tentar correlacionar dados de dois sistemas diferentes.
+
+* **Racional da Segurança/Integridade (RNF 2):**
+    * **Por que um Scheduler?** O `Lambda Scheduler` (ex: AWS EventBridge) transforma o sistema de *reativo* para *proativo*. O PMO não precisa mais "caçar" problemas. O `Motor de Análise (IA)` é acionado automaticamente, garantindo que "movimentações suspeitas" sejam detectadas perto do tempo real (Near Real-Time), conforme definido pelo intervalo do scheduler.
+    * **Por que um "Motor de Análise" separado?** A separação do `API & Motor de Análise (IA)` como um microsserviço independente (com sua própria API) segue o princípio da Separação de Preocupações (SoC). Isso permite:
+        1.  **Escalabilidade:** O motor de IA pode ser escalado independentemente dos outros serviços.
+        2.  **Manutenibilidade:** A lógica de detecção de anomalias pode ser atualizada sem afetar a coleta de dados (o ETL).
+        3.  **Múltiplos Consumidores:** A API expõe os dados de forma limpa, permitindo que *ambos* o `Chatbot` (para alertas) e o `Dashboard Web` (para visualização) consumam a mesma fonte de inteligência.
 ---
 
 ## 6.4 Consolidação Técnica da Solução
-_(Sintetize as decisões e seus impactos sobre a qualidade do sistema.)_
+O fluxo operacional da nova arquitetura implementa os RNFs da seguinte maneira:
 
+1.  **Coleta (RNF 1):** O `Simulador SharePoint` envia um JSON de progresso para o `Bucket de Staging`. A chegada deste arquivo aciona o `Lambda Collector (ETL)`.
+2.  **Enriquecimento (RNF 1):** O Lambda lê o JSON do S3 e, em seguida, consulta o `Miro` para obter os dados de benefícios associados.
+3.  **Rastreabilidade (RNF 1):** O Lambda consolida esses dois conjuntos de dados em um único artefato de log (ex: JSON consolidado) e realiza um *commit* no repositório `GitHub Logs Hub`. Neste ponto, o RNF 1 está completo: o dado é capturado e armazenado de forma imutável.
+4.  **Ativação (RNF 2):** De forma independente e assíncrona, o `Lambda Scheduler` é ativado em seu intervalo definido (ex: 15 minutos).
+5.  **Análise (RNF 2):** O Scheduler invoca o `API & Motor de Análise (IA)`. O motor "acorda", busca os *commits* mais recentes no `GitHub Logs Hub`, e executa sua lógica de detecção de inconsistências (o "coração" do RNF 2).
+6.  **Distribuição (RNF 2):** Ao final da análise, o motor de IA:
+    * Envia `alertas e relatórios` (para o `Chatbot`) caso anomalias sejam encontradas.
+    * Atualiza os *endpoints* da API com os `dados de análise` mais recentes, que são imediatamente refletidos no `Dashboard Web`.
+    * O `Chatbot`, por sua vez, consolida relatórios e os envia via `Sistema de E-mail` ao PMO, fechando o ciclo de feedback.
 ---
 
 # 7. Simulação do Sistema Novo
@@ -528,4 +632,11 @@ _(Analise os ganhos e perdas resultantes das decisões arquiteturais e o impacto
 # 14. [A construir]
 _(As próximas seções serão adicionadas conforme os artefatos da Sprint 5 forem definidos.)_
 
+
 # Referências 
+
+
+
+
+
+
