@@ -69,31 +69,32 @@ As simulações realizadas podem ser encontradas no repositório do projeto, na 
 
 Utilizamos **modelagem de cadeia de Markov** para quantificar o impacto da arquitetura proposta em dois RNFs críticos: **Segurança** e **Rastreabilidade**. As simulações comparam cenários AS IS (atual) vs TO BE (proposto).
 
-### 4.1. RNF Segurança: Confidencialidade e Detecção de Anomalias
+### 4.1. RNF Segurança: Detecção de Anomalias por IA
 
 **Notebook:** `src/simulacoes/rnf-seguranca.ipynb`
 
-**Metodologia:** Cadeia de Markov combinada com detecção de anomalias por IA. A cadeia modela 4 estados do pipeline de logs: Plaintext, Criptografado, Análise decriptada e Incidente de confidencialidade.
+**Metodologia:** Cadeia de Markov combinada com detecção de anomalias por IA. A cadeia modela 4 estados do pipeline de análise: Operação Normal, Análise por IA, Alerta Gerado e Incidente Confirmado.
 
 **Cenários simulados:**
 
 1. **AS IS (Cenário atual):** 
    - Triagem manual/reativa de anomalias
-   - Logs predominantemente em texto claro
+   - Sem sistema automatizado de detecção
    - Detecção com baixa precisão (12.6%) e alta taxa de falsos positivos (8%)
 
 2. **TO BE (Cenário proposto):**
    - IA de detecção de anomalias com features versionadas
-   - Criptografia sistemática no ETL
-   - Descriptografia efêmera apenas durante análise controlada
+   - Análise automatizada e contínua
+   - Calibração dinâmica de thresholds para reduzir falsos positivos
 
 **Principais resultados quantitativos:**
 
 | Indicador | AS IS | TO BE | Melhoria |
 |-----------|-------|-------|----------|
-| **Incidentes de confidencialidade** | 6.9% | 1.4% | **-79.7%** |
-| **Logs criptografados** | 25.0% | 80.0% | **+220%** |
-| **Logs em plaintext** | 52.6% | 2.3% | **-95.6%** |
+| **Incidentes confirmados** | 27.3% | 1.6% | **-94.1%** |
+| **Operação normal** | 48.2% | 9.0% | -81.3% (IA trabalha mais!) |
+| **Análise por IA (monitoramento)** | 4.0% | 76.2% | **+1805%** 🚀 |
+| **Alertas gerados** | 20.4% | 13.2% | **-35.3%** |
 | **Precisão da detecção** | 12.6% | 39.4% | **+213%** |
 | **Recall (sensibilidade)** | 37.2% | 62.0% | **+66.7%** |
 | **Taxa de falsos positivos (FPR)** | 8.0% | 3.1% | **-61.3%** |
@@ -110,11 +111,14 @@ Utilizamos **modelagem de cadeia de Markov** para quantificar o impacto da arqui
 
 A simulação do cenário AS IS revelou **três vulnerabilidades críticas**:
 
-1. **Exposição persistente:** 52.6% dos logs permanecem em texto claro no estado estacionário, criando superfície de ataque ampla
+1. **Sistema reativo sem prevenção:** Apenas 4% do tempo com análise proativa, deixando 48.2% "ocioso" em operação normal sem monitoramento
 2. **Detecção ineficaz:** Precisão de apenas 12.6% gera fadiga de alertas (8% de falsos positivos), comprometendo a resposta a incidentes reais
-3. **Incidência elevada:** Probabilidade de 6.9% de incidentes de confidencialidade no longo prazo é inaceitável para dados sensíveis do PMO
+3. **Alta taxa de incidentes:** **27.3%** de incidentes confirmados no longo prazo é CRÍTICO para dados sensíveis do PMO
 
-A arquitetura proposta (TO BE) reduz essas vulnerabilidades em **~80%** através de criptografia sistemática, IA calibrada e descriptografia efêmera controlada por cofre de chaves.
+A arquitetura proposta (TO BE) **transforma o sistema**:
+- **94.1% menos incidentes** (27.3% → 1.6%)
+- **IA monitora 76.2% do tempo** (vs 4% no AS IS) - **prevenção proativa contínua!**
+- Análise automatizada com features versionadas e thresholds calibrados dinamicamente
 
 ---
 
@@ -224,7 +228,8 @@ As duas simulações de RNF demonstram o impacto quantitativo da arquitetura pro
 
 | RNF | Métrica-Chave | AS IS | TO BE | Melhoria |
 |-----|---------------|-------|-------|----------|
-| **Segurança** | Incidentes de confidencialidade | 6.9% | 1.4% | **-79.7%** |
+| **Segurança** | Incidentes confirmados | 27.3% | 1.6% | **-94.1%** |
+| **Segurança** | Monitoramento ativo (IA) | 4.0% | 76.2% | **+1805%** |
 | **Segurança** | Precisão da detecção | 12.6% | 39.4% | **+213%** |
 | **Rastreabilidade** | Taxa de sucesso (OK) | 0% | 82.0% | **+∞** |
 | **Rastreabilidade** | Taxa de falha total (CI) | 100% | 18.0% | **-82%** |
