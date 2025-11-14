@@ -600,9 +600,88 @@ _(Descreva brevemente a implementação prática das táticas e componentes arqu
 ---
 
 ## 8.1 Testes e Validação dos Mecanismos
-_(Resuma os testes automatizados criados para validar os mecanismos implementados e indique onde estão localizados no repositório.)_
+### Teste 01
+
+&emsp;Os testes são executados como testes de integração (E2E) a partir de um script local (`pytest`) que interage com a infraestrutura AWS implantada.
+
+| ID | Cenário de Teste / tática arquitetural | Componente(s) Alvo | Parâmetros de Entrada (Input) | Critérios de Aceitação (Saída Esperada) |
+| :--- | :--- | :--- | :--- | :--- |
+| **T01** | **Caminho Feliz (Ingestão centralizada via API)** | API-GW, Lambda, DynamoDB | Um JSON válido (ex: `source: "test_miro"`), contendo `project_id` e `payload`. | 1. A API retorna **HTTP Status `201 Created`**.<br>2. O corpo da resposta contém um `log_id` válido.<br>3. O script de teste (`boto3`) **encontra** o item no DynamoDB usando esse `log_id`.<br>4. O item no DynamoDB tem `has_anomalies.value` definido como `False`. |
+| **T02** | **Validação de Schema (Log centralizado e consultável)** | API-GW, Lambda | Um JSON inválido, faltando a chave obrigatória `payload`. | 1. A API retorna **HTTP Status `400 Bad Request`**.<br>2. O corpo da resposta contém uma mensagem de erro.<br>3. Nenhum novo item é persistido no DynamoDB. |
+| **T03** | **Conversão de Tipo (Ingestão centralizada via API)** | Lambda, DynamoDB | Um JSON válido contendo números `float` (ex: `spi: 0.85`, `progress: 45.5`). | 1. A API retorna **HTTP Status `201 Created`**.<br>2. O item é persistido no DynamoDB com sucesso, provando que a Lambda converteu `float` para `Decimal` (um requisito do DynamoDB). |
+
+
+#### Componente 1: AWS Lambda (`ingest_pmo_logs_lambda`)
+
+* **Especificação:** Uma função Python 3.11 acionada pelo API Gateway.
+* **Codificação (Lógica):**
+    1.  Recebe o corpo (body) da requisição HTTP.
+    2.  **Validação (T02):** Verifica se as chaves `source` e `payload` existem. Se não, retorna um `statusCode 400`.
+    3.  **Transformação (T03):** Usa `json.loads(body, parse_float=Decimal)` para converter automaticamente todos os números `float` do JSON para o tipo `Decimal`, prevenindo o erro de "Float types not supported" do DynamoDB.
+    4.  **Enriquecimento (T01):** Gera um `log_id` (via `uuid.uuid4()`), captura o `timestamp`, e adiciona o objeto padrão `has_anomalies: { 'value': False, 'explanation': 'Não processado' }`.
+    5.  **Carregamento (T01):** Usa `boto3` para executar um `table.put_item()` no DynamoDB.
+    6.  Retorna `statusCode 201` com o `log_id` no corpo da resposta.
+* **Aderência:** Este componente cumpre perfeitamente o papel de "Middleware de Ingestão e Formatação" no diagrama de arquitetura.
+
+#### Componente 2: Amazon API Gateway
+
+* **Especificação:** Um endpoint de REST API.
+* **Codificação (Configuração):**
+    1.  Criação de um endpoint HTTP `POST`.
+    2.  Configuração da integração do tipo "Lambda Function".
+    3.  O "request" e "response" são mapeados como proxy, permitindo que a Lambda tenha controle total sobre os status de retorno (ex: 201, 400, 500).
+* **Aderência:** Atua como o "Portão de Entrada" (Front-Door) seguro para a arquitetura, conforme o diagrama.
+
+#### Componente 3: Amazon DynamoDB (`logs_pmo_metro`)
+
+* **Especificação:** Tabela NoSQL de alta performance para escrita.
+* **Codificação (Configuração):**
+    1.  **Chave de Partição:** `log_id` (Tipo: String).
+    2.  **Chave de Classificação:** `timestamp` (Tipo: String).
+* **Aderência:** Serve como o repositório de dados centralizado ("Single Source of Truth") para os logs, conforme especificado na arquitetura.
 
 ---
+
+#### Componentes Testados
+
+1.  **AWS API Gateway:** Endpoint REST para receber os logs.
+2.  **AWS Lambda (`ingest_pmo_logs_lambda`):** Função de validação, formatação (float $\to$ decimal) e ingestão.
+3.  **Amazon DynamoDB (`logs_pmo_metro`):** Banco de dados NoSQL de armazenamento.
+4.  **Boto3 (Local):** Usado pelo `pytest` para se conectar ao DynamoDB e verificar se os dados foram persistidos corretamente.
+
+### Pré-requisitos para Executar os Testes
+
+Antes de rodar `pytest`, seu ambiente local precisa estar configurado:
+
+1.  **Infraestrutura AWS Implantada:** A tabela DynamoDB, a função Lambda e o API Gateway devem estar criados e implantados na sua conta AWS.
+2.  **Bibliotecas Python:** Instale as dependências de teste:
+    ```bash
+    pip install pytest requests boto3
+    ```
+3.  **Credenciais AWS (Obrigatório):** Os testes falharão com `UnrecognizedClientException` se suas credenciais não estiverem configuradas.
+    * Execute `aws configure` no seu terminal.
+    * Forneça um `AWS Access Key ID` e `AWS Secret Access Key` válidos. Certifique-se de que o usuário IAM associado tenha permissão de `dynamodb:GetItem` para a tabela.
+
+### Como Executar os Testes
+
+1.  No arquivo `testes/teste-01.py`, atualize a variável global `API_URL` com o endpoint do seu API Gateway.
+
+2.  Execute o `pytest` a partir da raiz do projeto:
+
+    ```bash
+    pytest -v testes/
+    ```
+
+3.  **Saída Esperada:** Você deve ver 3 testes passando (`PASSED`), confirmando que a arquitetura de ingestão está 100% funcional.
+
+    ```
+    ============================= test session starts ==============================
+    testes/teste-01.py::test_t01_integridade_caminho_feliz PASSED
+    testes/teste-01.py::test_t02_validacao_schema PASSED
+    testes/teste-01.py::test_t03_tipagem_numerica PASSED
+    ============================== 3 passed in 3.50s ===============================
+    ```
+
 
 # 9. Revisão do Modelo de Simulação do Sistema Novo
 _(Apresente a revisão do modelo de simulação e a comparação entre os resultados do sistema atual e do novo, incluindo condições normais, de exceção e de limite.)_
@@ -634,6 +713,7 @@ _(As próximas seções serão adicionadas conforme os artefatos da Sprint 5 for
 
 
 # Referências 
+
 
 
 
