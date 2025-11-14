@@ -520,30 +520,34 @@ O objetivo é compreender **as causas dos defeitos** e construir a base para pro
 ---
 
 ## 6.1 Revisão do Mapa de RNFs do Sistema Novo
-#### **RNF 1: Rastreabilidade (O "Log")**
+A nova arquitetura é fundamentada em um fluxo orientado a eventos, desacoplado e resiliente, focado em garantir a ingestão ordenada e a análise imediata dos dados.
 
-* **Descrição:** Garantir que toda alteração relevante nas fontes de dados (Miro, Simulador SharePoint) seja capturada, processada e armazenada como um log versionado e imutável no GitHub, servindo como a fundação para a análise de IA.
+#### **RNF 1: Rastreabilidade (Ingestão e Log Atômico)**
+
+* **Descrição:** Garantir que toda e qualquer alteração nas fontes de dados (Simulador, Miro, Planilhas, etc.) seja capturada de forma centralizada e ordenada, processada como um log atômico e único (com "fingerprint" de consistência) e persistida de forma segura no banco de dados central.
 * **Entrada:**
-    * `JSON de progresso (mock)` enviado pelo `Simulador SharePoint`.
-    * `Dados de mapas de benefícios` consumidos a partir do `Miro`.
+    * `Chamadas JSON (HTTPS)` enviadas pelas diversas `Fontes de Dados` (Simulador, Miro, PWA, etc.).
 * **Controle (Componentes):**
-    * `Bucket de Staging (S3)`: Recebe o JSON do SharePoint e armazena os dados brutos. A chegada de um novo arquivo serve como gatilho (Tática: Arquitetura Orientada a Eventos).
-    * `Lambda Collector (ETL)`: Componente central de controle. É acionado ("Aciona ETL") pela atualização no S3. Ele lê os dados do bucket, busca os dados correspondentes do `Miro`, consolida ambos e formata o registro.
+    * `API Gateway (REST API)`: Ponto de entrada único que recebe, valida e autentica todas as requisições.
+    * `Fila de Ingestão (FIFO)`: Garante que os dados sejam processados na ordem exata em que foram recebidos, prevenindo condições de corrida e garantindo a consistência sequencial do log.
+    * `Microsserviço Armazenador`: Consome da fila FIFO, gera o "fingerprint" para garantir a unicidade, e formata o registro atômico.
 * **Saída:**
-    * `Logs versionados` (Commits) enviados e armazenados no repositório `GitHub Logs Hub`.
+    * `Log atômico` persistido no `Database (BD)`.
+    * `Mensagem de evento` (ex: ID do novo log) enviada para a `Fila de Análise (Standard)`.
 
 #### **RNF 2: Segurança (Detecção de Anomalias / Integridade)**
 
-* **Descrição:** Utilizar o motor de IA para analisar proativamente os logs de rastreabilidade (do RNF 1) em busca de inconsistências, desalinhamentos ou padrões suspeitos que indiquem riscos à integridade do portfólio.
+* **Descrição:** Utilizar o motor de IA para analisar proativamente cada log *imediatamente* após sua ingestão (de forma assíncrona) em busca de inconsistências, desalinhamentos ou padrões suspeitos que indiquem riscos à integridade.
 * **Entrada:**
-    * `Logs versionados` armazenados no `GitHub Logs Hub` (a saída do RNF 1).
+    * `Mensagem de evento` consumida da `Fila de Análise (Standard)`.
 * **Controle (Componentes):**
-    * `Lambda Scheduler`: Gatilho temporal (ex: a cada 15 minutos) que inicia o processo de análise, garantindo o monitoramento proativo.
-    * `API & Motor de Análise (IA)`: O cérebro do sistema. É invocado pelo Scheduler, consome os logs do GitHub, executa os modelos de "detecção de inconsistências" e aplica a lógica de negócio para identificar anomalias.
+    * `Microsserviço de Análise`: O cérebro do sistema, acionado por eventos da fila. Contém:
+        * `Controller`: Recebe a mensagem e orquestra o fluxo interno.
+        * `Motor de Análise (IA)`: Busca o log completo no `Database (BD)`, executa os modelos de "detecção de inconsistências" e aplica a lógica de negócio.
+        * `Módulo de Alerta (SNS)`: Dispara notificações com base nos resultados da análise.
 * **Saída:**
-    * `Alertas e relatórios` enviados ao `Chatbot & Notificações`.
-    * `Dados de análise via API` expostos para consumo do `Dashboard Web`.
-    * `E-mails semanais` (via Chatbot) consolidados para o PMO.
+    * `Alertas e Notificações` (via SNS) enviados aos canais de destino (Chatbot, E-mail, etc.).
+    * `Resultados da Análise` (ex: status, tipo de anomalia) persistidos de volta no `Database (BD)`, enriquecendo o log original.
 
 ---
 
@@ -552,42 +556,43 @@ Para satisfazer os RNFs de Rastreabilidade e Segurança, as seguintes táticas e
 
 | Tática Arquitetural | Componente(s) Implementador(es) | RNF Atendido |
 | :--- | :--- | :--- |
-| **Coleta Centralizada e Orientada a Eventos** | `Bucket de Staging (S3)` + `Lambda Collector (ETL)` | RNF 1 |
-| **Auditoria Imutável via Commit** | `Lambda Collector (ETL)` + `GitHub Logs Hub` | RNF 1 |
-| **Monitoramento Proativo Agendado** | `Lambda Scheduler` + `API & Motor de Análise (IA)` | RNF 2 |
-| **Detecção de Desalinhamento Assistida por IA** | `API & Motor de Análise (IA)` | RNF 2 |
-| **Exposição de Dados via API (API-First)** | `API & Motor de Análise (IA)` | RNF 2 |
-| **Notificação e Visualização Desacoplada** | `Chatbot & Notificações` + `Dashboard Web` | RNF 2 |
+| **Ingestão Centralizada via API (API-First)** | `API Gateway (REST API)` | RNF 1 |
+| **Garantia de Ordem (FIFO)** | `Fila de Ingestão (FIFO)` | RNF 1 |
+| **Processamento Atômico de Log** | `Microsserviço Armazenador` | RNF 1 |
+| **Log Centralizado e Consultável** | `Database (BD)` | RNF 1 & 2 |
+| **Análise Assíncrona e Desacoplada** | `Fila de Análise (Standard)` | RNF 1 & 2 |
+| **Detecção de Desalinhamento (IA)** | `Microsserviço de Análise (Motor)` | RNF 2 |
+| **Notificação via Pub/Sub** | `Módulo de Alerta (SNS)` | RNF 2 |
+| **Orquestração e Resiliência** | `Controle de Fluxo (Step Functions)` | RNF 1 (Resiliência) |
 ---
 
 ## 6.3 Justificativas Arquiteturais e Racional das Decisões
-As decisões de design para a arquitetura "TO-BE" foram tomadas para resolver diretamente as vulnerabilidades do sistema "AS-IS" e habilitar os novos objetivos de negócio (gestão assistida por IA).
+As decisões de design para a nova arquitetura "TO-BE" resolvem gargalos de processamento, desacoplam responsabilidades e aumentam a resiliência e a velocidade da análise.
 
 * **Racional da Rastreabilidade (RNF 1):**
-    * **Por que GitHub?** A decisão de usar o `GitHub Logs Hub` como repositório de logs é o pilar do RNF 1. Em vez de um banco de dados transacional (que pode ser alterado), o GitHub oferece um *log de auditoria por natureza*. Cada "salvamento" é um *commit* com hash, autor (o Lambda) e carimbo de data/hora, garantindo imutabilidade e versionamento nativos. Isso cria a "fonte única da verdade" (Single Source of Truth) que a IA precisa para operar com confiança.
-    * **Por que um ETL (Lambda Collector)?** O `Lambda Collector (ETL)` resolve o problema de dados dispersos. Ele garante que os dados de progresso (SharePoint) e de benefícios (Miro) sejam consolidados em um *único registro atômico* antes do commit. Isso é crucial para a IA, que agora pode analisar um "snapshot" completo do estado em vez de tentar correlacionar dados de dois sistemas diferentes.
+    * **Por que API Gateway + Fila FIFO?** Esta combinação substitui o "Bucket S3" como mecanismo de gatilho. O `API Gateway` cria um ponto de entrada unificado e seguro. A `Fila de Ingestão (FIFO)` é a mudança crucial: ela resolve o problema de processamento concorrente e fora de ordem, garantindo que o log seja construído em sequência cronológica estrita, o que é vital para a análise de integridade.
+    * **Por que "Database (BD)" em vez de GitHub?** A substituição do `GitHub Logs Hub` por um `Database (BD)` centraliza *todos* os dados (logs brutos e resultados da análise) em um único local. Isso simplifica a arquitetura e permite consultas complexas. A imutabilidade e consistência, antes garantidas pelo "commit", agora são asseguradas pelo "fingerprint" gerado pelo `Microsserviço Armazenador`.
+    * **Por que "Fila de Análise (Standard)"?** Este componente é a cola que desacopla o RNF 1 do RNF 2. O `Microsserviço Armazenador` tem uma única responsabilidade: salvar o dado o mais rápido possível e "avisar" (via fila) que um novo dado chegou. Ele não precisa saber *o que* vai acontecer depois, tornando o sistema resiliente. Se a análise falhar, a ingestão não é afetada.
 
 * **Racional da Segurança/Integridade (RNF 2):**
-    * **Por que um Scheduler?** O `Lambda Scheduler` (ex: AWS EventBridge) transforma o sistema de *reativo* para *proativo*. O PMO não precisa mais "caçar" problemas. O `Motor de Análise (IA)` é acionado automaticamente, garantindo que "movimentações suspeitas" sejam detectadas perto do tempo real (Near Real-Time), conforme definido pelo intervalo do scheduler.
-    * **Por que um "Motor de Análise" separado?** A separação do `API & Motor de Análise (IA)` como um microsserviço independente (com sua própria API) segue o princípio da Separação de Preocupações (SoC). Isso permite:
-        1.  **Escalabilidade:** O motor de IA pode ser escalado independentemente dos outros serviços.
-        2.  **Manutenibilidade:** A lógica de detecção de anomalias pode ser atualizada sem afetar a coleta de dados (o ETL).
-        3.  **Múltiplos Consumidores:** A API expõe os dados de forma limpa, permitindo que *ambos* o `Chatbot` (para alertas) e o `Dashboard Web` (para visualização) consumam a mesma fonte de inteligência.
+    * **Por que Orientado a Eventos (Fila) em vez de Scheduler?** A substituição do `Lambda Scheduler` (temporal, ex: a cada 15 min) pela `Fila de Análise` (orientada a eventos) é um ganho de performance fundamental. A análise agora é *imediata* (Near Real-Time) para *cada* dado que chega, em vez de ocorrer em "lotes". O PMO não espera mais 15 minutos para saber de uma anomalia; ele é notificado segundos após o fato.
+    * **Por que Microsserviços Separados?** A divisão clara entre `Microsserviço Armazenador` (RNF 1) e `Microsserviço de Análise` (RNF 2) segue o Princípio da Responsabilidade Única (SRP). Isso permite escalar os serviços de forma independente: se a análise de IA for "pesada" e exigir mais recursos, podemos escalar apenas o `Microsserviço de Análise` sem impactar a performance da ingestão de dados.
+    * **Por que "Step Functions"?** O `Controle de Fluxo (Step Functions)` adiciona uma camada explícita de orquestração e resiliência que não existia. Ele monitora o fluxo (especialmente o `Armazenador`), trata timeouts e permite que um "Admin" force o reprocessamento de mensagens que falharam, garantindo que nenhum dado seja perdido.
 ---
 
 ## 6.4 Consolidação Técnica da Solução
 O fluxo operacional da nova arquitetura implementa os RNFs da seguinte maneira:
 
-1.  **Coleta (RNF 1):** O `Simulador SharePoint` envia um JSON de progresso para o `Bucket de Staging`. A chegada deste arquivo aciona o `Lambda Collector (ETL)`.
-2.  **Enriquecimento (RNF 1):** O Lambda lê o JSON do S3 e, em seguida, consulta o `Miro` para obter os dados de benefícios associados.
-3.  **Rastreabilidade (RNF 1):** O Lambda consolida esses dois conjuntos de dados em um único artefato de log (ex: JSON consolidado) e realiza um *commit* no repositório `GitHub Logs Hub`. Neste ponto, o RNF 1 está completo: o dado é capturado e armazenado de forma imutável.
-4.  **Ativação (RNF 2):** De forma independente e assíncrona, o `Lambda Scheduler` é ativado em seu intervalo definido (ex: 15 minutos).
-5.  **Análise (RNF 2):** O Scheduler invoca o `API & Motor de Análise (IA)`. O motor "acorda", busca os *commits* mais recentes no `GitHub Logs Hub`, e executa sua lógica de detecção de inconsistências (o "coração" do RNF 2).
-6.  **Distribuição (RNF 2):** Ao final da análise, o motor de IA:
-    * Envia `alertas e relatórios` (para o `Chatbot`) caso anomalias sejam encontradas.
-    * Atualiza os *endpoints* da API com os `dados de análise` mais recentes, que são imediatamente refletidos no `Dashboard Web`.
-    * O `Chatbot`, por sua vez, consolida relatórios e os envia via `Sistema de E-mail` ao PMO, fechando o ciclo de feedback.
----
+1.  **Coleta (RNF 1):** As `Fontes de Dados` enviam um JSON de progresso/alteração para o `API Gateway`.
+2.  **Enfileiramento (RNF 1):** O Gateway valida a chamada e posta a mensagem na `Fila de Ingestão (FIFO)`.
+3.  **Armazenamento (RNF 1):** O `Microsserviço Armazenador` é acionado pela mensagem na fila, consome-a, gera o "fingerprint" de consistência e persiste o log atômico no `Database (BD)`.
+4.  **Desacoplamento (RNF 1 -> 2):** Imediatamente após a persistência, o `Armazenador` envia uma nova mensagem (ex: o ID do log recém-criado) para a `Fila de Análise (Standard)`. Neste ponto, o RNF 1 está completo.
+5.  **Ativação (RNF 2):** De forma assíncrona e quase instantânea, o `Microsserviço de Análise` é acionado pela mensagem na `Fila de Análise`.
+6.  **Análise (RNF 2):** O `Controller` do microsserviço recebe o ID, o `Motor de Análise (IA)` busca o log completo no `Database (BD)` e executa sua lógica de detecção de inconsistências.
+7.  **Distribuição (RNF 2):** Ao final da análise:
+    * O `Motor` persiste os resultados (ex: "Anomalia Detectada: Risco Alto") de volta no `Database (BD)`.
+    * Se uma anomalia for encontrada, o `Módulo de Alerta (SNS)` é disparado, enviando notificações para os sistemas de destino (Chatbot, E-mail do PMO, etc.).
+8.  **Monitoramento (Resiliência):** Durante todo o tempo, o `Controle de Fluxo (Step Functions)` monitora o processo, permitindo reprocessamento manual ou via timeout de qualquer falha na etapa de armazenamento.
 
 # 7. Simulação do Sistema Novo
 _(Apresente a simulação comparativa entre o sistema atual e o sistema novo, evidenciando as melhorias obtidas nos RNFs selecionados.)_
@@ -595,9 +600,66 @@ _(Apresente a simulação comparativa entre o sistema atual e o sistema novo, ev
 ---
 
 # 8. Implementação dos Mecanismos Arquiteturais
-_(Descreva brevemente a implementação prática das táticas e componentes arquiteturais definidos.)_
+<br/>
+<div align="center">
+  <sub>Figura x - Nova arquitetura</sub>
+  <img src="img/new_arq_metro.png" width="100%" />
+  <sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
+<br/>
+
+### Etapa 1: Ingestão e Rastreabilidade (Log Atômico)
+
+O mecanismo de Rastreabilidade (RNF 1) é iniciado pelo front-end e implementado pela combinação do API Gateway e uma função Lambda de ingestão.
+
+1.  **Front-end (Simulador):** O usuário gera um evento de execução, que dispara uma requisição `POST` para o endpoint `/events` do sistema.
+2.  **API Gateway (HTTP API):** Serve como o ponto de entrada único. Ele recebe a requisição e encaminha o *payload* cru diretamente para o `Lambda Ingest`.
+3.  **Lambda Ingest:** Esta função é o "porteiro" do sistema.
+    * Valida o *payload* recebido.
+    * Gera um `request_id` único para rastreamento.
+    * Executa um `PutItem` condicional no **DynamoDB (Log Hub)** para criar o registro.
+    * O item é salvo com `status = pending`. O uso do `PutItem` condicional garante a **idempotência**, prevenindo a duplicidade de logs.
+    * O `request_id` é retornado sincronicamente ao front-end.
 
 ---
+
+### Etapa 2: Desacoplamento e Enfileiramento (Tática: Fila de Jobs)
+
+Para proteger o motor de análise contra picos de ingestão e garantir o processamento ordenado, uma fila de jobs é usada.
+
+1.  **DynamoDB Stream:** A inserção (`INSERT`) do novo item (com `status = pending`) no DynamoDB gera um evento imediato no seu *Stream*.
+2.  **Lambda Stream Consumer:** Esta função é acionada pelo evento do Stream.
+    * Ela "ouve" *apenas* os eventos de `INSERT`.
+    * Extrai o `request_id` do evento.
+    * Empacota uma mensagem de job simples (contendo o `request_id`).
+    * Envia esta mensagem para a **SQS (Job Queue)**.
+3.  **SQS (Job Queue):** A fila armazena os jobs de análise pendentes, servindo como um *buffer* resiliente. Ela possui uma *Dead-Letter Queue (DLQ)* configurada para capturar mensagens que falham no processamento.
+
+---
+
+### Etapa 3: Análise e Detecção de Anomalias (RNF 2)
+
+O mecanismo de Segurança (RNF 2) é implementado por um serviço de contêiner que consome da fila de jobs.
+
+1.  **ECS + Fargate (Analisador de Logs):** O serviço de análise (rodando em ECS Fargate) consome continuamente as mensagens da `SQS (Job Queue)`.
+2.  **Controle de Concorrência:** Ao receber uma mensagem, o serviço primeiro executa um `UpdateItem` condicional no DynamoDB para alterar o `status` do item de `pending` para `processing`. Isso atua como um "lock", garantindo que o job seja processado apenas uma vez.
+3.  **Execução da Análise (Service):**
+    * O serviço executa heurísticas locais de validação.
+    * Ele chama o motor de IA (`Gemini/GPT`), buscando as credenciais de forma segura no `AWS Secrets Manager`. Os dados e as instruções de análise são enviados à IA.
+4.  **Persistência do Resultado (Repositorie):**
+    * Após receber a resposta da IA (ex: `has_anomalia: true`, `explanation: "..."`), o serviço atualiza o item no DynamoDB.
+    * O `status` é alterado para `processed`, e os campos de resultado (`has_anomalia`, `explanation`) são adicionados.
+
+---
+
+### Etapa 4: Notificação e Fechamento do Ciclo
+
+A notificação de anomalias é o passo final, também acionado de forma reativa pelo banco de dados.
+
+1.  **DynamoDB Stream (Evento de UPDATE):** A atualização do item (mudança de `status` para `processed`) pela ECS gera um *novo* evento (`UPDATE`) no mesmo *Stream* do DynamoDB.
+2.  **Lambda Notifier:** Uma segunda função Lambda, o `Lambda Notifier`, é acionada por este evento de `UPDATE`.
+    * Ela verifica o item atualizado.
+    * Se a chave `has_anomalia` existir e for `true`, a função dispara um alerta (ex: envia um e-mail para o PMO ou publica em um tópico SNS).
 
 ## 8.1 Testes e Validação dos Mecanismos
 _(Resuma os testes automatizados criados para validar os mecanismos implementados e indique onde estão localizados no repositório.)_
@@ -634,6 +696,7 @@ _(As próximas seções serão adicionadas conforme os artefatos da Sprint 5 for
 
 
 # Referências 
+
 
 
 
