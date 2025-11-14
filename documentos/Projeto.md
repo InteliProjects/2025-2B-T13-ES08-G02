@@ -1,3 +1,4 @@
+
 <Table>
   <tr>
     <td><a href= "https://www.metro.sp.gov.br/"><img src="img/logo-metrosp.png" alt="Centro Paula Souza" border="0"></td>
@@ -558,10 +559,9 @@ Para satisfazer os RNFs de Rastreabilidade e Segurança, as seguintes táticas e
 | :--- | :--- | :--- |
 | **Ingestão Centralizada via API (API-First)** | `API Gateway (REST API)` | RNF 1 |
 | **Garantia de Ordem (FIFO)** | `Fila de Ingestão (FIFO)` | RNF 1 |
-| **Processamento Atômico de Log** | `Microsserviço Armazenador` | RNF 1 |
 | **Log Centralizado e Consultável** | `Database (BD)` | RNF 1 & 2 |
 | **Análise Assíncrona e Desacoplada** | `Fila de Análise (Standard)` | RNF 1 & 2 |
-| **Detecção de Desalinhamento (IA)** | `Microsserviço de Análise (Motor)` | RNF 2 |
+| **Detecção de Desalinhamento (IA)** | `Microsserviço de análise` | RNF 2 |
 | **Notificação via Pub/Sub** | `Módulo de Alerta (SNS)` | RNF 2 |
 | **Orquestração e Resiliência** | `Controle de Fluxo (Step Functions)` | RNF 1 (Resiliência) |
 ---
@@ -576,7 +576,6 @@ As decisões de design para a nova arquitetura "TO-BE" resolvem gargalos de proc
 
 * **Racional da Segurança/Integridade (RNF 2):**
     * **Por que Orientado a Eventos (Fila) em vez de Scheduler?** A substituição do `Lambda Scheduler` (temporal, ex: a cada 15 min) pela `Fila de Análise` (orientada a eventos) é um ganho de performance fundamental. A análise agora é *imediata* (Near Real-Time) para *cada* dado que chega, em vez de ocorrer em "lotes". O PMO não espera mais 15 minutos para saber de uma anomalia; ele é notificado segundos após o fato.
-    * **Por que Microsserviços Separados?** A divisão clara entre `Microsserviço Armazenador` (RNF 1) e `Microsserviço de Análise` (RNF 2) segue o Princípio da Responsabilidade Única (SRP). Isso permite escalar os serviços de forma independente: se a análise de IA for "pesada" e exigir mais recursos, podemos escalar apenas o `Microsserviço de Análise` sem impactar a performance da ingestão de dados.
     * **Por que "Step Functions"?** O `Controle de Fluxo (Step Functions)` adiciona uma camada explícita de orquestração e resiliência que não existia. Ele monitora o fluxo (especialmente o `Armazenador`), trata timeouts e permite que um "Admin" force o reprocessamento de mensagens que falharam, garantindo que nenhum dado seja perdido.
 ---
 
@@ -585,11 +584,10 @@ O fluxo operacional da nova arquitetura implementa os RNFs da seguinte maneira:
 
 1.  **Coleta (RNF 1):** As `Fontes de Dados` enviam um JSON de progresso/alteração para o `API Gateway`.
 2.  **Enfileiramento (RNF 1):** O Gateway valida a chamada e posta a mensagem na `Fila de Ingestão (FIFO)`.
-3.  **Armazenamento (RNF 1):** O `Microsserviço Armazenador` é acionado pela mensagem na fila, consome-a, gera o "fingerprint" de consistência e persiste o log atômico no `Database (BD)`.
-4.  **Desacoplamento (RNF 1 -> 2):** Imediatamente após a persistência, o `Armazenador` envia uma nova mensagem (ex: o ID do log recém-criado) para a `Fila de Análise (Standard)`. Neste ponto, o RNF 1 está completo.
-5.  **Ativação (RNF 2):** De forma assíncrona e quase instantânea, o `Microsserviço de Análise` é acionado pela mensagem na `Fila de Análise`.
-6.  **Análise (RNF 2):** O `Controller` do microsserviço recebe o ID, o `Motor de Análise (IA)` busca o log completo no `Database (BD)` e executa sua lógica de detecção de inconsistências.
-7.  **Distribuição (RNF 2):** Ao final da análise:
+3.  **Armazenamento (RNF 1):** Os logs são verificados para garantir consistência e persistidos no `Database (BD)`.
+4.  **Ativação (RNF 2):** De forma assíncrona e quase instantânea, o `Microsserviço de Análise` é acionado pela mensagem na `Fila de Análise`.
+5.  **Análise (RNF 2):** O `Controller` do microsserviço recebe o ID, o `Motor de Análise (IA)` busca o log completo no `Database (BD)` e executa sua lógica de detecção de inconsistências.
+6.  **Distribuição (RNF 2):** Ao final da análise:
     * O `Motor` persiste os resultados (ex: "Anomalia Detectada: Risco Alto") de volta no `Database (BD)`.
     * Se uma anomalia for encontrada, o `Módulo de Alerta (SNS)` é disparado, enviando notificações para os sistemas de destino (Chatbot, E-mail do PMO, etc.).
 8.  **Monitoramento (Resiliência):** Durante todo o tempo, o `Controle de Fluxo (Step Functions)` monitora o processo, permitindo reprocessamento manual ou via timeout de qualquer falha na etapa de armazenamento.
@@ -696,6 +694,7 @@ _(As próximas seções serão adicionadas conforme os artefatos da Sprint 5 for
 
 
 # Referências 
+
 
 
 
