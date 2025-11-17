@@ -1,0 +1,12 @@
+# Ignorar arquivos do Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.backup
+*.lock.hcl
+
+# Ignorar arquivos zip gerados (nossos builds das lambdas)
+*.zip
+infra/terraform/zips/
+
+# Ignorar variáveis locais com senhas (segurança!)
+*.tfvars
