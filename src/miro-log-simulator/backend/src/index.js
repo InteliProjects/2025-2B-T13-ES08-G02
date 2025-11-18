@@ -20,14 +20,6 @@ app.get('/health', (req, res) => {
   res.json({ status: 'ok', service: 'Miro Log Simulator' });
 });
 
-app.listen(PORT, () => {
-  console.log(`Servidor rodando na porta ${PORT}`);
-});
-
-
-// ============================================
-// INICIALIZAÇÃO DO SERVIDOR
-// ============================================
 
 app.listen(PORT, () => {
   console.log('');
@@ -38,6 +30,7 @@ app.listen(PORT, () => {
   console.log('');
   console.log('📍 Endpoints disponíveis:');
   console.log(`   GET  http://localhost:${PORT}/health`);
+  console.log(`   GET  http://localhost:${PORT}/api/health`);
   console.log(`   POST http://localhost:${PORT}/api/generate-log`);
   console.log(`   POST http://localhost:${PORT}/api/send-log`);
   console.log(`   POST http://localhost:${PORT}/api/send-batch`);

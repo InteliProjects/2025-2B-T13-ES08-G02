@@ -1,7 +1,7 @@
 // ============================================
 // SERVICE: ENVIAR PARA WEBHOOK
 // ============================================
-
+const axios = require('axios');
 class WebhookService {
   
   static async sendToWebhook(webhookUrl, payload, retries = 3) {

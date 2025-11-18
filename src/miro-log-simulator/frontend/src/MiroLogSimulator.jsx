@@ -23,10 +23,10 @@ const MiroLogSimulator = () => {
       if (data.success) {
         setLogs([data.log, ...logs]);
       } else {
-        alert('❌ Erro ao gerar log');
+        alert('Erro ao gerar log');
       }
     } catch (error) {
-      alert(`❌ Erro de conexão com backend: ${error.message}`);
+      alert(`Erro de conexão com backend: ${error.message}`);
     }
   };
 
@@ -50,12 +50,12 @@ const MiroLogSimulator = () => {
 
       if (data.success) {
         setLogs([data.log, ...logs]);
-        alert('✅ Log enviado com sucesso para o webhook!');
+        alert('Log enviado com sucesso para o webhook!');
       } else {
-        alert(`❌ Erro ao enviar: ${data.error}`);
+        alert(`Erro ao enviar: ${data.error}`);
       }
     } catch (error) {
-      alert(`❌ Erro de conexão: ${error.message}`);
+      alert(`Erro de conexão: ${error.message}`);
     } finally {
       setSending(false);
     }
@@ -84,9 +84,9 @@ const MiroLogSimulator = () => {
       const data = await response.json();
       setLastResponse(data);
 
-      alert(`✅ ${data.successful}/${data.total} logs enviados com sucesso!`);
+      alert(`${data.successful}/${data.total} logs enviados com sucesso!`);
     } catch (error) {
-      alert(`❌ Erro de conexão: ${error.message}`);
+      alert(`Erro de conexão: ${error.message}`);
     } finally {
       setSending(false);
     }
@@ -110,9 +110,9 @@ const MiroLogSimulator = () => {
       const data = await response.json();
       setLastResponse(data);
 
-      alert('✅ Workflow completo simulado: criar → editar → mover');
+      alert('Workflow completo simulado: criar → editar → mover');
     } catch (error) {
-      alert(`❌ Erro de conexão: ${error.message}`);
+      alert(`Erro de conexão: ${error.message}`);
     } finally {
       setSending(false);
     }
@@ -133,7 +133,7 @@ const MiroLogSimulator = () => {
           <div className="flex items-center justify-between mb-4">
             <div>
               <h1 className="text-3xl font-bold text-gray-800">
-                🎨 Simulador de Logs do Miro
+                Simulador de Logs do Miro
               </h1>
               <p className="text-gray-600 mt-1">
                 Sistema completo: Frontend → Backend → Webhook
@@ -187,28 +187,28 @@ const MiroLogSimulator = () => {
                 disabled={sending}
                 className="bg-green-500 hover:bg-green-600 disabled:bg-gray-400 text-white text-sm font-semibold py-3 px-4 rounded-lg transition-colors"
               >
-                ⚡ Criar
+                Criar
               </button>
               <button
                 onClick={() => sendLog('updated')}
                 disabled={sending}
                 className="bg-blue-500 hover:bg-blue-600 disabled:bg-gray-400 text-white text-sm font-semibold py-3 px-4 rounded-lg transition-colors"
               >
-                ⚡ Editar
+                Editar
               </button>
               <button
                 onClick={() => sendLog('moved')}
                 disabled={sending}
                 className="bg-purple-500 hover:bg-purple-600 disabled:bg-gray-400 text-white text-sm font-semibold py-3 px-4 rounded-lg transition-colors"
               >
-                ⚡ Mover
+                Mover
               </button>
               <button
                 onClick={simulateWorkflow}
                 disabled={sending}
                 className="bg-orange-500 hover:bg-orange-600 disabled:bg-gray-400 text-white text-sm font-semibold py-3 px-4 rounded-lg transition-colors"
               >
-                🎬 Workflow
+                Workflow
               </button>
             </div>
           </div>
@@ -216,7 +216,7 @@ const MiroLogSimulator = () => {
           {/* Botões de geração local */}
           <div>
             <h3 className="font-semibold text-gray-800 mb-3 flex items-center gap-2">
-              📝 Gerar Logs Locais (sem enviar)
+              Gerar Logs Locais (sem enviar)
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <button
@@ -329,7 +329,7 @@ const MiroLogSimulator = () => {
 
         {/* Info Footer */}
         <div className="mt-6 text-center text-sm text-gray-600">
-          <p>💡 Arquitetura: Frontend → Backend Express → API Gateway Webhook</p>
+          <p>Arquitetura: Frontend → Backend Express → API Gateway Webhook</p>
           <p className="mt-1">Board ID fixo: <code className="bg-gray-200 px-2 py-1 rounded">3458764595883030614</code></p>
         </div>
       </div>

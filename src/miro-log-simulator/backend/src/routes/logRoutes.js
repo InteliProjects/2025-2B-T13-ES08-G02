@@ -2,8 +2,13 @@
 // ROTAS DA API
 // ============================================
 
+const express = require('express');
+const router = express.Router();
+const MiroLogGenerator = require('../generators/MiroLogGenerator');
+const WebhookService = require('../service/WebhookService');
+
 // Health check
-app.get('/health', (req, res) => {
+router.get('/health', (req, res) => {
   res.json({
     status: 'ok',
     service: 'Miro Log Simulator',
@@ -12,7 +17,7 @@ app.get('/health', (req, res) => {
 });
 
 // Gerar log (sem enviar)
-app.post('/api/generate-log', (req, res) => {
+router.post('/generate-log', (req, res) => {
   const { eventType } = req.body;
 
   let log;
@@ -42,7 +47,7 @@ app.post('/api/generate-log', (req, res) => {
 });
 
 // Enviar log para webhook (rota principal)
-app.post('/api/send-log', async (req, res) => {
+router.post('/send-log', async (req, res) => {
   const { eventType, webhookUrl } = req.body;
 
   if (!webhookUrl) {
@@ -96,7 +101,7 @@ app.post('/api/send-log', async (req, res) => {
 });
 
 // Enviar múltiplos logs
-app.post('/api/send-batch', async (req, res) => {
+router.post('/send-batch', async (req, res) => {
   const { logs, webhookUrl } = req.body;
 
   if (!webhookUrl) {
@@ -131,7 +136,7 @@ app.post('/api/send-batch', async (req, res) => {
 });
 
 // Simular fluxo completo (criar → editar → mover)
-app.post('/api/simulate-workflow', async (req, res) => {
+router.post('/simulate-workflow', async (req, res) => {
   const { webhookUrl } = req.body;
 
   if (!webhookUrl) {
@@ -208,3 +213,4 @@ app.post('/api/simulate-workflow', async (req, res) => {
   });
 });
 
+module.exports = router;
