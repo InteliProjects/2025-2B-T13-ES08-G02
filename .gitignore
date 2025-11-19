@@ -1,0 +1,31 @@
+# Ignorar arquivos do Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.backup
+*.lock.hcl
+
+# Ignorar arquivos zip gerados (nossos builds das lambdas)
+*.zip
+infra/terraform/zips/
+terraform/zips/
+
+# Ignorar variáveis locais com senhas (segurança!)
+*.tfvars
+
+# Ignorar dependências Python instaladas localmente (são geradas automaticamente)
+# Mantém apenas index.py e requirements.txt
+lambdas/**/boto3/
+lambdas/**/botocore/
+lambdas/**/urllib3/
+lambdas/**/s3transfer/
+lambdas/**/jmespath/
+lambdas/**/dateutil/
+lambdas/**/six.py
+lambdas/**/bin/
+lambdas/**/*.dist-info/
+lambdas/**/__pycache__/
+lambdas/**/*.pyc
+lambdas/**/*.pyo
+# Exceção: manter apenas index.py e requirements.txt
+!lambdas/**/index.py
+!lambdas/**/requirements.txt
