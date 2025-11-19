@@ -1,0 +1,14 @@
+{
+  "name": "lambda-anomaly-alert",
+  "version": "1.0.0",
+  "description": "Lambda acionada por DynamoDB Streams para analisar anomalias com Gemini e enviar e-mail via SES.",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node -e \"console.log('ok')\""
+  },
+  "dependencies": {
+    "@aws-sdk/client-ses": "^3.654.0",
+    "@aws-sdk/util-dynamodb": "^3.654.0"
+  }
+}
