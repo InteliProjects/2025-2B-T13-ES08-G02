@@ -1,0 +1,30 @@
+{
+  "name": "miro-log-simulator",
+  "version": "1.0.0",
+  "description": "Simulador de logs do Miro para testes de integração",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "node src/test-simulator.js"
+  },
+  "keywords": [
+    "miro",
+    "webhook",
+    "simulator",
+    "logs"
+  ],
+  "author": "Seu Nome",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.13.2",
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
