@@ -739,8 +739,108 @@ _(Liste os ajustes realizados após os testes, indicando melhorias, critérios d
 
 ---
 
-# 11. Evidências de Testes Não Funcionais
-_(Apresente os resultados e análises dos testes automatizados não funcionais realizados após os ajustes de implementação.)_
+# 11. Mapa e Resultados de Testes Automatizados
+
+&emsp;Requisitos não funcionais são difíceis de serem testados manualmente. Com isso, não raro, esses testes automatizados implicam em sistemas/programas que testam sistemas. Neste artefato, são detalhadas as etapas de coleta, análise e avaliação dos resultados obtidos a partir dos testes automatizados realizados no contexto das táticas arquiteturais e dos Requisitos Não Funcionais (RNFs) selecionados. O objetivo é fornecer uma visão abrangente do desempenho das implementações, identificar possíveis problemas e oportunidades de melhoria, bem como avaliar os riscos resultantes.
+
+## 11.1 Mapa de Testes Automatizados
+&emsp;Nesta etapa, o foco está em apresentar um panorama completo dos testes automatizados realizados, alinhados de forma precisa com os cenários de simulação e considerando a automação e a massa de testes utilizada.
+
+### 11.1.1 RNF 1: Rastreabilidade (Ingestão e Persistência)
+**Contexto:** Validação do fluxo de entrada de logs do Miro/SharePoint até o armazenamento imutável.
+
+*   **Componente:** Lambda `receive_data` & DynamoDB
+    *   **Teste T-01: Ingestão de Carga Válida**
+        *   **Descrição:** Script automatizado enviando múltiplos payloads JSON corretos via API Gateway.
+        *   **Resultado Esperado:** Todos os itens persistidos no DynamoDB com `log_id` único e `timestamp`.
+        *   **Status:** [ ] Pendente [ ] Realizado
+    *   **Teste T-02: Validação de Integridade (Schema)**
+        *   **Descrição:** Envio de payloads malformados para testar rejeição.
+        *   **Resultado Esperado:** API retorna erro 4xx e dados não são salvos.
+        *   **Status:** [ ] Pendente [ ] Realizado
+
+### 11.1.2 RNF 2: Segurança (Detecção de Anomalias)
+**Contexto:** Validação da capacidade do sistema de identificar comportamentos suspeitos nos logs armazenados.
+
+*   **Componente:** Lambda `process_data` (Motor de Análise)
+    *   **Teste T-03: Simulação de Anomalia**
+        *   **Descrição:** Execução do processador sobre uma massa de dados contendo registros suspeitos (mockados ou reais).
+        *   **Resultado Esperado:** Sistema identifica registros anômalos e gera flag de alerta.
+        *   **Status:** [ ] Pendente [ ] Realizado
+
+*   **Componente:** Lambda `send_email` (Notificação)
+    *   **Teste T-04: Disparo de Alerta**
+        *   **Descrição:** Verificação se a detecção de anomalia aciona corretamente o serviço de notificação.
+        *   **Resultado Esperado:** Log de envio de e-mail registrado com sucesso (simulação).
+        *   **Status:** [ ] Pendente [ ] Realizado
+
+## 11.2 Registros de Testes Automatizados
+&emsp;Nesta seção, serão detalhados os resultados obtidos a partir dos testes automatizados, incluindo informações sobre sucessos, falhas e comportamentos inesperados. 
+
+### 11.2.1 Resultados: Front-End / Gerador de Logs
+
+> **Descrição do Teste:**
+> [Descreva o cenário de envio de logs simulados para o API Gateway]
+>
+> **Evidências:**
+> (Cole aqui prints do envio, console logs do navegador ou confirmação de resposta da API)
+>
+> **Análise:**
+> [Houve falha no envio? O payload foi construído corretamente?]
+
+### 11.2.2 Resultados: Componente ReceiveData (Ingestão)
+>
+> **Descrição do Teste:**
+> [Teste de recepção no API Gateway e persistência no DynamoDB]
+>
+> **Evidências:**
+> (Cole aqui prints do CloudWatch Logs da Lambda ReceiveData e itens criados no DynamoDB)
+>
+> **Análise:**
+> [Os dados foram salvos com o ID correto? A validação de schema funcionou?]
+
+### 11.2.3 Resultados: Componente ProcessData (Análise e IA)
+>
+> **Descrição do Teste:**
+> [Teste da lógica de detecção de anomalias e integração com Gemini (mock ou real)]
+>
+> **Evidências:**
+> (Cole aqui prints dos Logs de execução mostrando a identificação de anomalias)
+>
+> **Análise:**
+> [A lógica de detecção funcionou como esperado? O gatilho para a notificação foi acionado?]
+
+### 11.2.4 Resultados: Componente Notification (Alertas)
+>
+> **Descrição do Teste:**
+> [Teste de recebimento do evento de anomalia e envio de notificação]
+>
+> **Evidências:**
+> (Cole aqui prints dos Logs de envio de e-mail/alerta ou print do e-mail recebido)
+>
+> **Análise:**
+> [O alerta chegou ao destinatário correto? O conteúdo estava correto?]
+
+## 11.3 Avaliação dos Resultados e Limites do Sistema
+&emsp;Aqui, será realizada uma análise profunda dos resultados obtidos a partir dos testes automatizados, comparando os cenários atuais com as metas e requisitos estabelecidos.
+
+*   **Pontos Fortes:**
+    *   [Espaço para preencher]
+*   **Áreas de Atenção / Limitações:**
+    *   [Espaço para preencher]
+*   **Ajustes Propostos:**
+    *   [Espaço para preencher]
+
+## 11.4 Avaliação dos Riscos Resultantes
+&emsp;Nesta etapa, será feita uma revisão minuciosa dos riscos inicialmente identificados, considerando os resultados dos testes e as implementações realizadas.
+
+*   **Risco: Falha na Integridade dos Logs**
+    *   **Impacto Observado:** [Alto/Médio/Baixo]
+    *   **Mitigação:** [Estratégia adotada]
+
+*   **Risco: Falha na Detecção de Anomalias**
+    *   **Impacto Observado:** [Alto/Médio/Baixo]
+    *   **Mitigação:** [Estratégia adotada]
 
 ---
 
