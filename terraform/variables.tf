@@ -11,12 +11,27 @@ variable "environment" {
 }
 
 variable "dynamo_table_name" {
-  default     = "tabela-ainda-nao-criada"
+  description = "Nome da Tabela"
+  default     = "logs_pmo_metro"
 }
 
-# Variáveis sensíveis (com valores falsos para teste)
-variable "email_from" { default = "teste@exemplo.com" }
-variable "smtp_host" { default = "smtp.fake.com" }
-variable "smtp_user" { default = "user_fake" }
-variable "smtp_password" { default = "pass_fake" }
-variable "gemini_key" { default = "key_fake" }
+variable "gemini_key" {
+  description = "Chave da API do Google Gemini"
+  type        = string
+}
+
+variable "email_from" {
+  default = "teste@exemplo.com"
+}
+
+variable "smtp_host" {
+  default = "smtp.fake.com"
+}
+
+variable "smtp_user" {
+  default = "user_fake"
+}
+
+variable "smtp_password" {
+  default = "pass_fake"
+}
