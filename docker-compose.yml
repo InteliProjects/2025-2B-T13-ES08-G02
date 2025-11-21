@@ -1,0 +1,12 @@
+services:
+  toolbox:
+    build: .
+    volumes:
+      - .:/app  # Mapeia sua pasta do Windows/Mac para dentro do Linux
+    env_file:
+      - terraform/terraform.tfvars # Tenta ler variáveis daqui se possível
+    environment:
+      # Mapeia as chaves do seu PC para o Container
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+      - AWS_DEFAULT_REGION=us-east-2
