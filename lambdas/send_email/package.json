@@ -5,7 +5,7 @@
   "main": "index.js",
   "type": "commonjs",
   "scripts": {
-    "test": "node -e \"console.log('ok')\""
+    "test": "node --test"
   },
   "dependencies": {
     "@aws-sdk/client-ses": "^3.654.0",
