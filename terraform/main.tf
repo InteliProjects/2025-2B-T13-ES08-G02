@@ -36,7 +36,7 @@ resource "aws_s3_bucket" "lambda_layers_bucket" {
 # 3.2 Zipar a pasta 'minha-layer'
 data "archive_file" "layer_zip" {
   type        = "zip"
-  source_dir  = "../minha-layer"
+  source_dir  = "../infra/layers/minha-layer"
   output_path = "zips/layer_pydantic.zip"
 }
 
