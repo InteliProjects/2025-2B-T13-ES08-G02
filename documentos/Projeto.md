@@ -513,151 +513,137 @@ O objetivo é compreender **as causas dos defeitos** e construir a base para pro
     * Monitorar ativamente quem está atrasado no preenchimento de dados (o propósito do BI "Energia Organizacional").
     * Auditar históricos de versão manualmente para identificar alterações que possam indicar problemas.
     Isso desvia o foco da equipe da análise estratégica e preditiva para a "detecção manual de problemas", gerando ineficiência e reduzindo o desempenho do próprio PMO. A equipe não consegue focar em análises avançadas (como simulação de portfólios ou cálculo de probabilidades de benefícios) porque está ocupada com tarefas básicas de detecção que deveriam ser automatizadas.
-
+---
 
 
 # 6. Especificação da Solução Técnica do Sistema Novo
 
----
+
 
 ## 6.1 Revisão do Mapa de RNFs do Sistema Novo
-A nova arquitetura é fundamentada em um fluxo orientado a eventos, desacoplado e resiliente, focado em garantir a ingestão ordenada e a análise imediata dos dados.
+A nova arquitetura é fundamentada em um modelo **Serverless** e **Assíncrono (Batch/Event-Driven)**, focado em garantir a ingestão rápida de dados e uma análise profunda de integridade via Inteligência Artificial.
 
-#### **RNF 1: Rastreabilidade (Ingestão e Log Atômico)**
+#### **RNF 1: Rastreabilidade (Ingestão e Persistência de Logs)**
 
-* **Descrição:** Garantir que toda e qualquer alteração nas fontes de dados (Simulador, Miro, Planilhas, etc.) seja capturada de forma centralizada e ordenada, processada como um log atômico e único (com "fingerprint" de consistência) e persistida de forma segura no banco de dados central.
+* **Descrição:** Garantir que todas as alterações e eventos gerados pelas fontes de dados (Front-end/Simulador) sejam capturados imediatamente, estruturados e persistidos em um banco de dados NoSQL flexível, mantendo o registro original intacto ("Raw Data") para auditoria futura.
 * **Entrada:**
-    * `Chamadas JSON (HTTPS)` enviadas pelas diversas `Fontes de Dados` (Simulador, Miro, PWA, etc.).
+    * `Chamadas JSON (HTTPS)` enviadas pelo Front-end/Simulador contendo metadados do usuário, ação e payload.
 * **Controle (Componentes):**
-    * `API Gateway (REST API)`: Ponto de entrada único que recebe, valida e autentica todas as requisições.
-    * `Fila de Ingestão (FIFO)`: Garante que os dados sejam processados na ordem exata em que foram recebidos, prevenindo condições de corrida e garantindo a consistência sequencial do log.
-    * `Microsserviço Armazenador`: Consome da fila FIFO, gera o "fingerprint" para garantir a unicidade, e formata o registro atômico.
+    * `API Gateway (HTTP API)`: Ponto de entrada público e seguro que recebe as requisições REST.
+    * `Lambda receive_data`: Função leve responsável por receber o payload, higienizar dados básicos, gerar timestamps e salvar imediatamente no banco.
 * **Saída:**
-    * `Log atômico` persistido no `Database (BD)`.
-    * `Mensagem de evento` (ex: ID do novo log) enviada para a `Fila de Análise (Standard)`.
+    * `Log estruturado` persistido no `DynamoDB` com status inicial de processamento (ex: "Não processado").
 
 #### **RNF 2: Segurança (Detecção de Anomalias / Integridade)**
 
-* **Descrição:** Utilizar o motor de IA para analisar proativamente cada log *imediatamente* após sua ingestão (de forma assíncrona) em busca de inconsistências, desalinhamentos ou padrões suspeitos que indiquem riscos à integridade.
+* **Descrição:** Utilizar um motor de IA Generativa (Google Gemini) para analisar lotes de logs pendentes, aplicando regras de negócio complexas (horário, semântica, variação numérica) para identificar fraudes, erros ou ataques que passariam despercebidos por validações estáticas.
 * **Entrada:**
-    * `Mensagem de evento` consumida da `Fila de Análise (Standard)`.
+    * `Gatilho Temporal (EventBridge)` ou invocação manual, que inicia o ciclo de auditoria.
+    * `Logs pendentes` recuperados do `DynamoDB`.
 * **Controle (Componentes):**
-    * `Microsserviço de Análise`: O cérebro do sistema, acionado por eventos da fila. Contém:
-        * `Controller`: Recebe a mensagem e orquestra o fluxo interno.
-        * `Motor de Análise (IA)`: Busca o log completo no `Database (BD)`, executa os modelos de "detecção de inconsistências" e aplica a lógica de negócio.
-        * `Módulo de Alerta (SNS)`: Dispara notificações com base nos resultados da análise.
+    * `EventBridge (Scheduler)`: Agendador que dispara a rotina de análise periodicamente (ex: 1x ao dia) ou sob demanda.
+    * `Lambda process_data`: O "cérebro" do sistema. Utiliza **Layers customizadas** (Python libs) para integrar com o Google Gemini, envia os dados para análise e interpreta o veredito.
+    * `Lambda send_email`: Microsserviço de notificação acionado apenas quando uma anomalia é confirmada.
 * **Saída:**
-    * `Alertas e Notificações` (via SNS) enviados aos canais de destino (Chatbot, E-mail, etc.).
-    * `Resultados da Análise` (ex: status, tipo de anomalia) persistidos de volta no `Database (BD)`, enriquecendo o log original.
+    * `Atualização do Log` no `DynamoDB` com o veredito da IA (`is_anomaly: true/false` e a explicação).
+    * `Alerta Ativo` (E-mail) enviado aos gestores caso uma anomalia crítica seja detectada.
 
 ---
 
 ## 6.2 Táticas Arquiteturais e Componentes Adotados
-Para satisfazer os RNFs de Rastreabilidade e Segurança, as seguintes táticas e componentes-chave foram implementados:
+Para satisfazer os RNFs de Rastreabilidade e Segurança na nova arquitetura Serverless, adotamos as seguintes táticas:
 
 | Tática Arquitetural | Componente(s) Implementador(es) | RNF Atendido |
 | :--- | :--- | :--- |
-| **Ingestão Centralizada via API (API-First)** | `API Gateway (REST API)` | RNF 1 |
-| **Garantia de Ordem (FIFO)** | `Fila de Ingestão (FIFO)` | RNF 1 |
-| **Log Centralizado e Consultável** | `Database (BD)` | RNF 1 & 2 |
-| **Análise Assíncrona e Desacoplada** | `Fila de Análise (Standard)` | RNF 1 & 2 |
-| **Detecção de Desalinhamento (IA)** | `Microsserviço de análise` | RNF 2 |
-| **Notificação via Pub/Sub** | `Módulo de Alerta (SNS)` | RNF 2 |
-| **Orquestração e Resiliência** | `Controle de Fluxo (Step Functions)` | RNF 1 (Resiliência) |
+| **Ingestão Desacoplada** | `API Gateway` + `Lambda receive_data` | RNF 1 |
+| **Persistência Schemaless** | `Amazon DynamoDB` | RNF 1 |
+| **Processamento em Lote (Batch)** | `EventBridge` + `Lambda process_data` | RNF 2 |
+| **Gestão de Dependências Complexas** | `AWS Lambda Layers` (via S3) | RNF 2 |
+| **Análise Cognitiva (LLM)** | `Google Gemini 1.5 Flash` (via SDK Google GenAI) | RNF 2 |
+| **Comunicação Inter-serviços** | `AWS SDK (Boto3)` (Lambda invoca Lambda) | RNF 2 |
+
 ---
 
 ## 6.3 Justificativas Arquiteturais e Racional das Decisões
-As decisões de design para a nova arquitetura "TO-BE" resolvem gargalos de processamento, desacoplam responsabilidades e aumentam a resiliência e a velocidade da análise.
+As decisões de design para a nova arquitetura "TO-BE" priorizam baixo custo operacional (pay-per-use), facilidade de manutenção (Infraestrutura como Código com Terraform) e inteligência avançada.
 
 * **Racional da Rastreabilidade (RNF 1):**
-    * **Por que API Gateway + Fila FIFO?** Esta combinação substitui o "Bucket S3" como mecanismo de gatilho. O `API Gateway` cria um ponto de entrada unificado e seguro. A `Fila de Ingestão (FIFO)` é a mudança crucial: ela resolve o problema de processamento concorrente e fora de ordem, garantindo que o log seja construído em sequência cronológica estrita, o que é vital para a análise de integridade.
-    * **Por que "Database (BD)" em vez de GitHub?** A substituição do `GitHub Logs Hub` por um `Database (BD)` centraliza *todos* os dados (logs brutos e resultados da análise) em um único local. Isso simplifica a arquitetura e permite consultas complexas. A imutabilidade e consistência, antes garantidas pelo "commit", agora são asseguradas pelo "fingerprint" gerado pelo `Microsserviço Armazenador`.
-    * **Por que "Fila de Análise (Standard)"?** Este componente é a cola que desacopla o RNF 1 do RNF 2. O `Microsserviço Armazenador` tem uma única responsabilidade: salvar o dado o mais rápido possível e "avisar" (via fila) que um novo dado chegou. Ele não precisa saber *o que* vai acontecer depois, tornando o sistema resiliente. Se a análise falhar, a ingestão não é afetada.
+    * **Por que DynamoDB?** O DynamoDB foi escolhido por sua capacidade de armazenar JSONs arbitrários (`log_data`) sem necessidade de migração de schema rígido. Isso permite que o sistema audite diferentes tipos de eventos (Miro, Project, Excel) sem alterações no banco de dados.
+    * **Por que Lambda `receive_data` separada?** Para garantir baixa latência ao usuário. A função de recebimento apenas salva o dado e retorna "OK". Ela não espera a IA processar (que pode levar segundos), garantindo uma experiência fluida no Front-end.
 
 * **Racional da Segurança/Integridade (RNF 2):**
-    * **Por que Orientado a Eventos (Fila) em vez de Scheduler?** A substituição do `Lambda Scheduler` (temporal, ex: a cada 15 min) pela `Fila de Análise` (orientada a eventos) é um ganho de performance fundamental. A análise agora é *imediata* (Near Real-Time) para *cada* dado que chega, em vez de ocorrer em "lotes". O PMO não espera mais 15 minutos para saber de uma anomalia; ele é notificado segundos após o fato.
-    * **Por que "Step Functions"?** O `Controle de Fluxo (Step Functions)` adiciona uma camada explícita de orquestração e resiliência que não existia. Ele monitora o fluxo (especialmente o `Armazenador`), trata timeouts e permite que um "Admin" force o reprocessamento de mensagens que falharam, garantindo que nenhum dado seja perdido.
+    * **Por que Google Gemini (IA)?** Regras estáticas (ex: `if value > 1000`) falham em detectar nuances como "Texto sem sentido" ou "Contexto de segurança". O Gemini consegue interpretar semântica e aplicar regras subjetivas de negócio (ex: "Mudança brusca sem justificativa").
+    * **Por que Lambda Layers via S3?** A biblioteca do Google GenAI e suas dependências (Pydantic, etc.) excedem o limite de upload direto da AWS Lambda. A arquitetura utiliza um Bucket S3 para armazenar a Layer zipada, permitindo que a função `process_data` carregue ambientes Python complexos sem falhas de deploy.
+    * **Por que EventBridge?** A auditoria não precisa ser síncrona. O processamento agendado (Batch) permite analisar o "dia fechado" ou períodos específicos, otimizando custos e permitindo uma visão consolidada das anomalias.
+
 ---
 
 ## 6.4 Consolidação Técnica da Solução
 O fluxo operacional da nova arquitetura implementa os RNFs da seguinte maneira:
 
-1.  **Coleta (RNF 1):** As `Fontes de Dados` enviam um JSON de progresso/alteração para o `API Gateway`.
-2.  **Enfileiramento (RNF 1):** O Gateway valida a chamada e posta a mensagem na `Fila de Ingestão (FIFO)`.
-3.  **Armazenamento (RNF 1):** Os logs são verificados para garantir consistência e persistidos no `Database (BD)`.
-4.  **Ativação (RNF 2):** De forma assíncrona e quase instantânea, o `Microsserviço de Análise` é acionado pela mensagem na `Fila de Análise`.
-5.  **Análise (RNF 2):** O `Controller` do microsserviço recebe o ID, o `Motor de Análise (IA)` busca o log completo no `Database (BD)` e executa sua lógica de detecção de inconsistências.
-6.  **Distribuição (RNF 2):** Ao final da análise:
-    * O `Motor` persiste os resultados (ex: "Anomalia Detectada: Risco Alto") de volta no `Database (BD)`.
-    * Se uma anomalia for encontrada, o `Módulo de Alerta (SNS)` é disparado, enviando notificações para os sistemas de destino (Chatbot, E-mail do PMO, etc.).
-8.  **Monitoramento (Resiliência):** Durante todo o tempo, o `Controle de Fluxo (Step Functions)` monitora o processo, permitindo reprocessamento manual ou via timeout de qualquer falha na etapa de armazenamento.
-
-# 7. Simulação do Sistema Novo
-_(Apresente a simulação comparativa entre o sistema atual e o sistema novo, evidenciando as melhorias obtidas nos RNFs selecionados.)_
+1.  **Registro (RNF 1):** O sistema de origem envia um POST para a URL do `API Gateway`.
+2.  **Persistência Rápida (RNF 1):** A `receive_data` recebe o JSON, adiciona um ID único e Timestamp, e salva no `DynamoDB` com a flag `has_anomalies.explanation = "Não processado"`.
+3.  **Acionamento (RNF 2):** O `EventBridge` (ou gatilho manual) acorda a função `process_data`.
+4.  **Varredura e Análise (RNF 2):**
+    * A `process_data` escaneia o DynamoDB buscando apenas itens pendentes.
+    * Para cada item, ela monta um **Prompt de Engenharia** contendo as regras de negócio (Horário, Valores, Texto).
+    * O log é enviado ao **Google Gemini**.
+5.  **Veredito e Ação (RNF 2):**
+    * O Gemini retorna um JSON estruturado (`is_anomaly`, `reason`).
+    * A Lambda atualiza o item no DynamoDB com a explicação da IA.
+    * Se for uma anomalia, a função `process_data` invoca assincronamente a `send_email` para alertar o PMO imediatamente.
 
 ---
 
 # 8. Implementação dos Mecanismos Arquiteturais
+
 <br/>
 <div align="center">
-  <sub>Figura x - Nova arquitetura</sub>
+  <sub>Figura 8 - Diagrama da Nova Arquitetura Serverless</sub>
   <img src="img/new_arq_metro.png" width="100%" />
   <sup>Fonte: Material produzido pelos autores (2025)</sup>
 </div>
 <br/>
 
-### Etapa 1: Ingestão e Rastreabilidade (Log Atômico)
+### Etapa 1: Mecanismo de Ingestão (API Gateway + Lambda)
 
-O mecanismo de Rastreabilidade (RNF 1) é iniciado pelo front-end e implementado pela combinação do API Gateway e uma função Lambda de ingestão.
+O ponto de entrada é gerenciado inteiramente via **Terraform**, garantindo que a infraestrutura seja reproduzível.
 
-1.  **Front-end (Simulador):** O usuário gera um evento de execução, que dispara uma requisição `POST` para o endpoint `/events` do sistema.
-2.  **API Gateway (HTTP API):** Serve como o ponto de entrada único. Ele recebe a requisição e encaminha o *payload* cru diretamente para o `Lambda Ingest`.
-3.  **Lambda Ingest:** Esta função é o "porteiro" do sistema.
-    * Valida o *payload* recebido.
-    * Gera um `request_id` único para rastreamento.
-    * Executa um `PutItem` condicional no **DynamoDB (Log Hub)** para criar o registro.
-    * O item é salvo com `status = pending`. O uso do `PutItem` condicional garante a **idempotência**, prevenindo a duplicidade de logs.
-    * O `request_id` é retornado sincronicamente ao front-end.
+1.  **API Gateway (HTTP):** Exposto publicamente, configurado com CORS para aceitar requisições do Front-end.
+2.  **Lambda `receive_data` (Node.js):**
+    * Utiliza o SDK da AWS (`@aws-sdk/client-dynamodb`) para alta performance.
+    * Recebe o corpo da requisição e estrutura o item para o formato do DynamoDB.
+    * **Mecanismo de Estado:** Define o estado inicial do log, garantindo que ele entre na fila de processamento da próxima etapa.
 
----
+### Etapa 2: Mecanismo de Processamento Inteligente (Python + Layers)
 
-### Etapa 2: Desacoplamento e Enfileiramento (Tática: Fila de Jobs)
+Este é o núcleo da solução, onde a complexidade de integração com IA foi resolvida.
 
-Para proteger o motor de análise contra picos de ingestão e garantir o processamento ordenado, uma fila de jobs é usada.
+1.  **Gestão de Dependências (Layers S3):**
+    * Devido ao tamanho das bibliotecas de IA, foi implementada uma pipeline onde o Terraform zipa as dependências (`google-genai`, `pydantic`) compatíveis com Linux, faz upload para um **Bucket S3**, e acopla essa Layer à função Lambda.
+2.  **Lambda `process_data` (Python 3.12):**
+    * **Scan Eficiente:** Implementa filtros no DynamoDB para ler apenas o que não foi processado, economizando recursos de computação.
+    * **Engenharia de Prompt:** O código constrói dinamicamente um prompt para o Gemini, injetando o JSON do log e as regras de anomalia (ex: validação de horário, consistência numérica).
+    * **Tratamento de Tipos:** Utiliza a classe `Decimal` para garantir precisão financeira ao ler/gravar no DynamoDB.
 
-1.  **DynamoDB Stream:** A inserção (`INSERT`) do novo item (com `status = pending`) no DynamoDB gera um evento imediato no seu *Stream*.
-2.  **Lambda Stream Consumer:** Esta função é acionada pelo evento do Stream.
-    * Ela "ouve" *apenas* os eventos de `INSERT`.
-    * Extrai o `request_id` do evento.
-    * Empacota uma mensagem de job simples (contendo o `request_id`).
-    * Envia esta mensagem para a **SQS (Job Queue)**.
-3.  **SQS (Job Queue):** A fila armazena os jobs de análise pendentes, servindo como um *buffer* resiliente. Ela possui uma *Dead-Letter Queue (DLQ)* configurada para capturar mensagens que falham no processamento.
+### Etapa 3: Mecanismo de Persistência e Atualização
 
----
+O banco de dados atua como a fonte da verdade e o orquestrador de estado.
 
-### Etapa 3: Análise e Detecção de Anomalias (RNF 2)
+1.  **DynamoDB (`logs_pmo_metro`):**
+    * Tabela configurada com `PAY_PER_REQUEST` para otimização de custos.
+    * Schema flexível: Armazena o objeto `log_data` completo como um Map, permitindo auditoria de qualquer estrutura de dados.
+2.  **Atualização Atômica:** A Lambda de processamento realiza um `update_item` específico apenas nos campos de anomalia, preservando a integridade dos dados originais do log.
 
-O mecanismo de Segurança (RNF 2) é implementado por um serviço de contêiner que consome da fila de jobs.
+### Etapa 4: Mecanismo de Notificação Ativa
 
-1.  **ECS + Fargate (Analisador de Logs):** O serviço de análise (rodando em ECS Fargate) consome continuamente as mensagens da `SQS (Job Queue)`.
-2.  **Controle de Concorrência:** Ao receber uma mensagem, o serviço primeiro executa um `UpdateItem` condicional no DynamoDB para alterar o `status` do item de `pending` para `processing`. Isso atua como um "lock", garantindo que o job seja processado apenas uma vez.
-3.  **Execução da Análise (Service):**
-    * O serviço executa heurísticas locais de validação.
-    * Ele chama o motor de IA (`Gemini/GPT`), buscando as credenciais de forma segura no `AWS Secrets Manager`. Os dados e as instruções de análise são enviados à IA.
-4.  **Persistência do Resultado (Repositorie):**
-    * Após receber a resposta da IA (ex: `has_anomalia: true`, `explanation: "..."`), o serviço atualiza o item no DynamoDB.
-    * O `status` é alterado para `processed`, e os campos de resultado (`has_anomalia`, `explanation`) são adicionados.
+O fechamento do ciclo de segurança ocorre através de notificação direta.
 
----
-
-### Etapa 4: Notificação e Fechamento do Ciclo
-
-A notificação de anomalias é o passo final, também acionado de forma reativa pelo banco de dados.
-
-1.  **DynamoDB Stream (Evento de UPDATE):** A atualização do item (mudança de `status` para `processed`) pela ECS gera um *novo* evento (`UPDATE`) no mesmo *Stream* do DynamoDB.
-2.  **Lambda Notifier:** Uma segunda função Lambda, o `Lambda Notifier`, é acionada por este evento de `UPDATE`.
-    * Ela verifica o item atualizado.
-    * Se a chave `has_anomalia` existir e for `true`, a função dispara um alerta (ex: envia um e-mail para o PMO ou publica em um tópico SNS).
+1.  **Invocação Direta (Lambda-to-Lambda):**
+    * Ao detectar uma anomalia (`is_anomaly: true`), a `process_data` utiliza o `boto3` para invocar a função `send_email` em modo `Event` (assíncrono).
+2.  **Lambda `send_email`:**
+    * Recebe o payload já processado e formatado.
+    * Responsável por comunicar o PMO (via SMTP ou Mock de log) com os detalhes exatos da anomalia identificada pela IA (ex: "Usuário deletou tabela fora do horário comercial").
 
 ## 8.1 Testes e Validação dos Mecanismos
 _(Resuma os testes automatizados criados para validar os mecanismos implementados e indique onde estão localizados no repositório.)_
