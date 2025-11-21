@@ -789,15 +789,55 @@ _(Liste os ajustes realizados após os testes, indicando melhorias, critérios d
 > [Houve falha no envio? O payload foi construído corretamente?]
 
 ### 11.2.2 Resultados: Componente ReceiveData (Ingestão)
->
-> **Descrição do Teste:**
-> [Teste de recepção no API Gateway e persistência no DynamoDB]
->
-> **Evidências:**
-> (Cole aqui prints do CloudWatch Logs da Lambda ReceiveData e itens criados no DynamoDB)
->
-> **Análise:**
-> [Os dados foram salvos com o ID correto? A validação de schema funcionou?]
+#### 1. Descrição do Teste
+O objetivo deste teste foi validar o fluxo completo de ingestão de dados de logs simulados (SharePoint e Miro). O teste consistiu em enviar requisições HTTP POST via script de simulação para o API Gateway, verificando se a função Lambda foi acionada corretamente e se os dados foram formatados e persistidos na tabela do DynamoDB sem perda de integridade ou erros de tipagem numérica.
+
+**Fluxo Executado:**
+`Simulador (JSON)` → `API Gateway (POST)` → `Lambda (Processamento)` → `DynamoDB (PutItem)`
+
+---
+
+#### 2. Evidências
+
+#### Evidência A: Integração da Arquitetura
+Confirmação de que a função Lambda `ingest-event` está corretamente configurada com o gatilho do API Gateway, servindo como porta de entrada para os dados.
+
+<br/>
+<div align="center">
+  <sub>Figura X - Lambda de ingestão de dados </sub>
+  <img src="img/lambda_ingest.png" width="100%" />
+  <sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
+<br/>
+*Figura 1: Console da AWS Lambda mostrando o vínculo ativo com o API Gateway na região us-east-2.*
+
+#### Evidência B: Persistência de Dados no DynamoDB
+Confirmação de que os itens foram salvos na tabela `logs_pmo_metro`. A imagem abaixo demonstra a inserção bem-sucedida de itens gerados pelo simulador.
+
+
+<br/>
+<div align="center">
+  <sub>Figura X - Logs no DynamoDB</sub>
+  <img src="img/logs_dynamodb.png" width="100%" />
+  <sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
+<br/>
+*Figura 2: Console do DynamoDB listando os logs ingeridos. Nota-se a presença dos campos `log_id`, `has_anomalies`, `log_data` e `timestamp`.*
+
+
+#### 3. Análise dos Resultados
+
+&emsp;Com base nas evidências coletadas e nos logs do sistema, a análise conclui que o teste foi **BEM-SUCEDIDO**.
+
+* **Geração de Identificadores:** Todos os registros apresentam um `log_id` único no formato UUID (ex: `6efb4077...`, `db79fba6...`), confirmando que a lógica de geração de chaves da Lambda está funcional.
+* **Integridade do Schema:** A estrutura do objeto JSON foi preservada. O campo `has_anomalies` foi criado corretamente com o estado inicial padrão:
+    * `explanation`: "Não processado"
+    * `value`: `False` (Booleano)
+* **Correção de Tipagem Numérica:** A presença dos registros confirma que a correção aplicada no código (`parse_float=Decimal`) funcionou. O DynamoDB aceitou os payloads contendo números decimais (provenientes dos dados de progresso e SPI do simulador) sem retornar o erro "Float types are not supported".
+* **Timestamp:** O campo `timestamp` foi registrado corretamente (ex: `2025-11-19...`), permitindo a ordenação temporal dos eventos.
+
+&emsp;**Conclusão:** A camada de ingestão está estável, resiliente a tipos numéricos e pronta para alimentar a próxima etapa da arquitetura.
+
 
 ### 11.2.3 Resultados: Componente ProcessData (Análise e IA)
 >
@@ -859,6 +899,7 @@ _(As próximas seções serão adicionadas conforme os artefatos da Sprint 5 for
 
 
 # Referências 
+
 
 
 
