@@ -1,3 +1,4 @@
+
 <Table>
   <tr>
     <td><a href= "https://www.metro.sp.gov.br/"><img src="img/logo-metrosp.png" alt="Centro Paula Souza" border="0"></td>
@@ -512,97 +513,221 @@ O objetivo é compreender **as causas dos defeitos** e construir a base para pro
     * Monitorar ativamente quem está atrasado no preenchimento de dados (o propósito do BI "Energia Organizacional").
     * Auditar históricos de versão manualmente para identificar alterações que possam indicar problemas.
     Isso desvia o foco da equipe da análise estratégica e preditiva para a "detecção manual de problemas", gerando ineficiência e reduzindo o desempenho do próprio PMO. A equipe não consegue focar em análises avançadas (como simulação de portfólios ou cálculo de probabilidades de benefícios) porque está ocupada com tarefas básicas de detecção que deveriam ser automatizadas.
-
+---
 
 
 # 6. Especificação da Solução Técnica do Sistema Novo
 
----
+
 
 ## 6.1 Revisão do Mapa de RNFs do Sistema Novo
-#### **RNF 1: Rastreabilidade (O "Log")**
+A nova arquitetura é fundamentada em um modelo **Serverless** e **Assíncrono (Batch/Event-Driven)**, focado em garantir a ingestão rápida de dados e uma análise profunda de integridade via Inteligência Artificial.
 
-* **Descrição:** Garantir que toda alteração relevante nas fontes de dados (Miro, Simulador SharePoint) seja capturada, processada e armazenada como um log versionado e imutável no GitHub, servindo como a fundação para a análise de IA.
+#### **RNF 1: Rastreabilidade (Ingestão e Persistência de Logs)**
+
+* **Descrição:** Garantir que todas as alterações e eventos gerados pelas fontes de dados (Front-end/Simulador) sejam capturados imediatamente, estruturados e persistidos em um banco de dados NoSQL flexível, mantendo o registro original intacto ("Raw Data") para auditoria futura.
 * **Entrada:**
-    * `JSON de progresso (mock)` enviado pelo `Simulador SharePoint`.
-    * `Dados de mapas de benefícios` consumidos a partir do `Miro`.
+    * `Chamadas JSON (HTTPS)` enviadas pelo Front-end/Simulador contendo metadados do usuário, ação e payload.
 * **Controle (Componentes):**
-    * `Bucket de Staging (S3)`: Recebe o JSON do SharePoint e armazena os dados brutos. A chegada de um novo arquivo serve como gatilho (Tática: Arquitetura Orientada a Eventos).
-    * `Lambda Collector (ETL)`: Componente central de controle. É acionado ("Aciona ETL") pela atualização no S3. Ele lê os dados do bucket, busca os dados correspondentes do `Miro`, consolida ambos e formata o registro.
+    * `API Gateway (HTTP API)`: Ponto de entrada público e seguro que recebe as requisições REST.
+    * `Lambda receive_data`: Função leve responsável por receber o payload, higienizar dados básicos, gerar timestamps e salvar imediatamente no banco.
 * **Saída:**
-    * `Logs versionados` (Commits) enviados e armazenados no repositório `GitHub Logs Hub`.
+    * `Log estruturado` persistido no `DynamoDB` com status inicial de processamento (ex: "Não processado").
 
 #### **RNF 2: Segurança (Detecção de Anomalias / Integridade)**
 
-* **Descrição:** Utilizar o motor de IA para analisar proativamente os logs de rastreabilidade (do RNF 1) em busca de inconsistências, desalinhamentos ou padrões suspeitos que indiquem riscos à integridade do portfólio.
+* **Descrição:** Utilizar um motor de IA Generativa (Google Gemini) para analisar lotes de logs pendentes, aplicando regras de negócio complexas (horário, semântica, variação numérica) para identificar fraudes, erros ou ataques que passariam despercebidos por validações estáticas.
 * **Entrada:**
-    * `Logs versionados` armazenados no `GitHub Logs Hub` (a saída do RNF 1).
+    * `Gatilho Temporal (EventBridge)` ou invocação manual, que inicia o ciclo de auditoria.
+    * `Logs pendentes` recuperados do `DynamoDB`.
 * **Controle (Componentes):**
-    * `Lambda Scheduler`: Gatilho temporal (ex: a cada 15 minutos) que inicia o processo de análise, garantindo o monitoramento proativo.
-    * `API & Motor de Análise (IA)`: O cérebro do sistema. É invocado pelo Scheduler, consome os logs do GitHub, executa os modelos de "detecção de inconsistências" e aplica a lógica de negócio para identificar anomalias.
+    * `EventBridge (Scheduler)`: Agendador que dispara a rotina de análise periodicamente (ex: 1x ao dia) ou sob demanda.
+    * `Lambda process_data`: O "cérebro" do sistema. Utiliza **Layers customizadas** (Python libs) para integrar com o Google Gemini, envia os dados para análise e interpreta o veredito.
+    * `Lambda send_email`: Microsserviço de notificação acionado apenas quando uma anomalia é confirmada.
 * **Saída:**
-    * `Alertas e relatórios` enviados ao `Chatbot & Notificações`.
-    * `Dados de análise via API` expostos para consumo do `Dashboard Web`.
-    * `E-mails semanais` (via Chatbot) consolidados para o PMO.
+    * `Atualização do Log` no `DynamoDB` com o veredito da IA (`is_anomaly: true/false` e a explicação).
+    * `Alerta Ativo` (E-mail) enviado aos gestores caso uma anomalia crítica seja detectada.
 
 ---
 
 ## 6.2 Táticas Arquiteturais e Componentes Adotados
-Para satisfazer os RNFs de Rastreabilidade e Segurança, as seguintes táticas e componentes-chave foram implementados:
+Para satisfazer os RNFs de Rastreabilidade e Segurança na nova arquitetura Serverless, adotamos as seguintes táticas:
 
 | Tática Arquitetural | Componente(s) Implementador(es) | RNF Atendido |
 | :--- | :--- | :--- |
-| **Coleta Centralizada e Orientada a Eventos** | `Bucket de Staging (S3)` + `Lambda Collector (ETL)` | RNF 1 |
-| **Auditoria Imutável via Commit** | `Lambda Collector (ETL)` + `GitHub Logs Hub` | RNF 1 |
-| **Monitoramento Proativo Agendado** | `Lambda Scheduler` + `API & Motor de Análise (IA)` | RNF 2 |
-| **Detecção de Desalinhamento Assistida por IA** | `API & Motor de Análise (IA)` | RNF 2 |
-| **Exposição de Dados via API (API-First)** | `API & Motor de Análise (IA)` | RNF 2 |
-| **Notificação e Visualização Desacoplada** | `Chatbot & Notificações` + `Dashboard Web` | RNF 2 |
+| **Ingestão Desacoplada** | `API Gateway` + `Lambda receive_data` | RNF 1 |
+| **Persistência Schemaless** | `Amazon DynamoDB` | RNF 1 |
+| **Processamento em Lote (Batch)** | `EventBridge` + `Lambda process_data` | RNF 2 |
+| **Gestão de Dependências Complexas** | `AWS Lambda Layers` (via S3) | RNF 2 |
+| **Análise Cognitiva (LLM)** | `Google Gemini 1.5 Flash` (via SDK Google GenAI) | RNF 2 |
+| **Comunicação Inter-serviços** | `AWS SDK (Boto3)` (Lambda invoca Lambda) | RNF 2 |
+
 ---
 
 ## 6.3 Justificativas Arquiteturais e Racional das Decisões
-As decisões de design para a arquitetura "TO-BE" foram tomadas para resolver diretamente as vulnerabilidades do sistema "AS-IS" e habilitar os novos objetivos de negócio (gestão assistida por IA).
+As decisões de design para a nova arquitetura "TO-BE" priorizam baixo custo operacional (pay-per-use), facilidade de manutenção (Infraestrutura como Código com Terraform) e inteligência avançada.
 
 * **Racional da Rastreabilidade (RNF 1):**
-    * **Por que GitHub?** A decisão de usar o `GitHub Logs Hub` como repositório de logs é o pilar do RNF 1. Em vez de um banco de dados transacional (que pode ser alterado), o GitHub oferece um *log de auditoria por natureza*. Cada "salvamento" é um *commit* com hash, autor (o Lambda) e carimbo de data/hora, garantindo imutabilidade e versionamento nativos. Isso cria a "fonte única da verdade" (Single Source of Truth) que a IA precisa para operar com confiança.
-    * **Por que um ETL (Lambda Collector)?** O `Lambda Collector (ETL)` resolve o problema de dados dispersos. Ele garante que os dados de progresso (SharePoint) e de benefícios (Miro) sejam consolidados em um *único registro atômico* antes do commit. Isso é crucial para a IA, que agora pode analisar um "snapshot" completo do estado em vez de tentar correlacionar dados de dois sistemas diferentes.
+    * **Por que DynamoDB?** O DynamoDB foi escolhido por sua capacidade de armazenar JSONs arbitrários (`log_data`) sem necessidade de migração de schema rígido. Isso permite que o sistema audite diferentes tipos de eventos (Miro, Project, Excel) sem alterações no banco de dados.
+    * **Por que Lambda `receive_data` separada?** Para garantir baixa latência ao usuário. A função de recebimento apenas salva o dado e retorna "OK". Ela não espera a IA processar (que pode levar segundos), garantindo uma experiência fluida no Front-end.
 
 * **Racional da Segurança/Integridade (RNF 2):**
-    * **Por que um Scheduler?** O `Lambda Scheduler` (ex: AWS EventBridge) transforma o sistema de *reativo* para *proativo*. O PMO não precisa mais "caçar" problemas. O `Motor de Análise (IA)` é acionado automaticamente, garantindo que "movimentações suspeitas" sejam detectadas perto do tempo real (Near Real-Time), conforme definido pelo intervalo do scheduler.
-    * **Por que um "Motor de Análise" separado?** A separação do `API & Motor de Análise (IA)` como um microsserviço independente (com sua própria API) segue o princípio da Separação de Preocupações (SoC). Isso permite:
-        1.  **Escalabilidade:** O motor de IA pode ser escalado independentemente dos outros serviços.
-        2.  **Manutenibilidade:** A lógica de detecção de anomalias pode ser atualizada sem afetar a coleta de dados (o ETL).
-        3.  **Múltiplos Consumidores:** A API expõe os dados de forma limpa, permitindo que *ambos* o `Chatbot` (para alertas) e o `Dashboard Web` (para visualização) consumam a mesma fonte de inteligência.
+    * **Por que Google Gemini (IA)?** Regras estáticas (ex: `if value > 1000`) falham em detectar nuances como "Texto sem sentido" ou "Contexto de segurança". O Gemini consegue interpretar semântica e aplicar regras subjetivas de negócio (ex: "Mudança brusca sem justificativa").
+    * **Por que Lambda Layers via S3?** A biblioteca do Google GenAI e suas dependências (Pydantic, etc.) excedem o limite de upload direto da AWS Lambda. A arquitetura utiliza um Bucket S3 para armazenar a Layer zipada, permitindo que a função `process_data` carregue ambientes Python complexos sem falhas de deploy.
+    * **Por que EventBridge?** A auditoria não precisa ser síncrona. O processamento agendado (Batch) permite analisar o "dia fechado" ou períodos específicos, otimizando custos e permitindo uma visão consolidada das anomalias.
+
 ---
 
 ## 6.4 Consolidação Técnica da Solução
 O fluxo operacional da nova arquitetura implementa os RNFs da seguinte maneira:
 
-1.  **Coleta (RNF 1):** O `Simulador SharePoint` envia um JSON de progresso para o `Bucket de Staging`. A chegada deste arquivo aciona o `Lambda Collector (ETL)`.
-2.  **Enriquecimento (RNF 1):** O Lambda lê o JSON do S3 e, em seguida, consulta o `Miro` para obter os dados de benefícios associados.
-3.  **Rastreabilidade (RNF 1):** O Lambda consolida esses dois conjuntos de dados em um único artefato de log (ex: JSON consolidado) e realiza um *commit* no repositório `GitHub Logs Hub`. Neste ponto, o RNF 1 está completo: o dado é capturado e armazenado de forma imutável.
-4.  **Ativação (RNF 2):** De forma independente e assíncrona, o `Lambda Scheduler` é ativado em seu intervalo definido (ex: 15 minutos).
-5.  **Análise (RNF 2):** O Scheduler invoca o `API & Motor de Análise (IA)`. O motor "acorda", busca os *commits* mais recentes no `GitHub Logs Hub`, e executa sua lógica de detecção de inconsistências (o "coração" do RNF 2).
-6.  **Distribuição (RNF 2):** Ao final da análise, o motor de IA:
-    * Envia `alertas e relatórios` (para o `Chatbot`) caso anomalias sejam encontradas.
-    * Atualiza os *endpoints* da API com os `dados de análise` mais recentes, que são imediatamente refletidos no `Dashboard Web`.
-    * O `Chatbot`, por sua vez, consolida relatórios e os envia via `Sistema de E-mail` ao PMO, fechando o ciclo de feedback.
----
-
-# 7. Simulação do Sistema Novo
-_(Apresente a simulação comparativa entre o sistema atual e o sistema novo, evidenciando as melhorias obtidas nos RNFs selecionados.)_
+1.  **Registro (RNF 1):** O sistema de origem envia um POST para a URL do `API Gateway`.
+2.  **Persistência Rápida (RNF 1):** A `receive_data` recebe o JSON, adiciona um ID único e Timestamp, e salva no `DynamoDB` com a flag `has_anomalies.explanation = "Não processado"`.
+3.  **Acionamento (RNF 2):** O `EventBridge` (ou gatilho manual) acorda a função `process_data`.
+4.  **Varredura e Análise (RNF 2):**
+    * A `process_data` escaneia o DynamoDB buscando apenas itens pendentes.
+    * Para cada item, ela monta um **Prompt de Engenharia** contendo as regras de negócio (Horário, Valores, Texto).
+    * O log é enviado ao **Google Gemini**.
+5.  **Veredito e Ação (RNF 2):**
+    * O Gemini retorna um JSON estruturado (`is_anomaly`, `reason`).
+    * A Lambda atualiza o item no DynamoDB com a explicação da IA.
+    * Se for uma anomalia, a função `process_data` invoca assincronamente a `send_email` para alertar o PMO imediatamente.
 
 ---
 
 # 8. Implementação dos Mecanismos Arquiteturais
-_(Descreva brevemente a implementação prática das táticas e componentes arquiteturais definidos.)_
 
----
+<br/>
+<div align="center">
+  <sub>Figura 8 - Diagrama da Nova Arquitetura Serverless</sub>
+  <img src="img/new_arq_metro.png" width="100%" />
+  <sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
+<br/>
+
+### Etapa 1: Mecanismo de Ingestão (API Gateway + Lambda)
+
+O ponto de entrada é gerenciado inteiramente via **Terraform**, garantindo que a infraestrutura seja reproduzível.
+
+1.  **API Gateway (HTTP):** Exposto publicamente, configurado com CORS para aceitar requisições do Front-end.
+2.  **Lambda `receive_data` (Node.js):**
+    * Utiliza o SDK da AWS (`@aws-sdk/client-dynamodb`) para alta performance.
+    * Recebe o corpo da requisição e estrutura o item para o formato do DynamoDB.
+    * **Mecanismo de Estado:** Define o estado inicial do log, garantindo que ele entre na fila de processamento da próxima etapa.
+
+### Etapa 2: Mecanismo de Processamento Inteligente (Python + Layers)
+
+Este é o núcleo da solução, onde a complexidade de integração com IA foi resolvida.
+
+1.  **Gestão de Dependências (Layers S3):**
+    * Devido ao tamanho das bibliotecas de IA, foi implementada uma pipeline onde o Terraform zipa as dependências (`google-genai`, `pydantic`) compatíveis com Linux, faz upload para um **Bucket S3**, e acopla essa Layer à função Lambda.
+2.  **Lambda `process_data` (Python 3.12):**
+    * **Scan Eficiente:** Implementa filtros no DynamoDB para ler apenas o que não foi processado, economizando recursos de computação.
+    * **Engenharia de Prompt:** O código constrói dinamicamente um prompt para o Gemini, injetando o JSON do log e as regras de anomalia (ex: validação de horário, consistência numérica).
+    * **Tratamento de Tipos:** Utiliza a classe `Decimal` para garantir precisão financeira ao ler/gravar no DynamoDB.
+
+### Etapa 3: Mecanismo de Persistência e Atualização
+
+O banco de dados atua como a fonte da verdade e o orquestrador de estado.
+
+1.  **DynamoDB (`logs_pmo_metro`):**
+    * Tabela configurada com `PAY_PER_REQUEST` para otimização de custos.
+    * Schema flexível: Armazena o objeto `log_data` completo como um Map, permitindo auditoria de qualquer estrutura de dados.
+2.  **Atualização Atômica:** A Lambda de processamento realiza um `update_item` específico apenas nos campos de anomalia, preservando a integridade dos dados originais do log.
+
+### Etapa 4: Mecanismo de Notificação Ativa
+
+O fechamento do ciclo de segurança ocorre através de notificação direta.
+
+1.  **Invocação Direta (Lambda-to-Lambda):**
+    * Ao detectar uma anomalia (`is_anomaly: true`), a `process_data` utiliza o `boto3` para invocar a função `send_email` em modo `Event` (assíncrono).
+2.  **Lambda `send_email`:**
+    * Recebe o payload já processado e formatado.
+    * Responsável por comunicar o PMO (via SMTP ou Mock de log) com os detalhes exatos da anomalia identificada pela IA (ex: "Usuário deletou tabela fora do horário comercial").
 
 ## 8.1 Testes e Validação dos Mecanismos
-_(Resuma os testes automatizados criados para validar os mecanismos implementados e indique onde estão localizados no repositório.)_
+### Teste 01
+
+&emsp;Os testes são executados como testes de integração (E2E) a partir de um script local (`pytest`) que interage com a infraestrutura AWS implantada.
+
+| ID | Cenário de Teste / tática arquitetural | Componente(s) Alvo | Parâmetros de Entrada (Input) | Critérios de Aceitação (Saída Esperada) |
+| :--- | :--- | :--- | :--- | :--- |
+| **T01** | **Caminho Feliz (Ingestão centralizada via API)** | API-GW, Lambda, DynamoDB | Um JSON válido (ex: `source: "test_miro"`), contendo `project_id` e `payload`. | 1. A API retorna **HTTP Status `201 Created`**.<br>2. O corpo da resposta contém um `log_id` válido.<br>3. O script de teste (`boto3`) **encontra** o item no DynamoDB usando esse `log_id`.<br>4. O item no DynamoDB tem `has_anomalies.value` definido como `False`. |
+| **T02** | **Validação de Schema (Log centralizado e consultável)** | API-GW, Lambda | Um JSON inválido, faltando a chave obrigatória `payload`. | 1. A API retorna **HTTP Status `400 Bad Request`**.<br>2. O corpo da resposta contém uma mensagem de erro.<br>3. Nenhum novo item é persistido no DynamoDB. |
+| **T03** | **Conversão de Tipo (Ingestão centralizada via API)** | Lambda, DynamoDB | Um JSON válido contendo números `float` (ex: `spi: 0.85`, `progress: 45.5`). | 1. A API retorna **HTTP Status `201 Created`**.<br>2. O item é persistido no DynamoDB com sucesso, provando que a Lambda converteu `float` para `Decimal` (um requisito do DynamoDB). |
+
+
+#### Componente 1: AWS Lambda (`ingest_pmo_logs_lambda`)
+
+* **Especificação:** Uma função Python 3.11 acionada pelo API Gateway.
+* **Codificação (Lógica):**
+    1.  Recebe o corpo (body) da requisição HTTP.
+    2.  **Validação (T02):** Verifica se as chaves `source` e `payload` existem. Se não, retorna um `statusCode 400`.
+    3.  **Transformação (T03):** Usa `json.loads(body, parse_float=Decimal)` para converter automaticamente todos os números `float` do JSON para o tipo `Decimal`, prevenindo o erro de "Float types not supported" do DynamoDB.
+    4.  **Enriquecimento (T01):** Gera um `log_id` (via `uuid.uuid4()`), captura o `timestamp`, e adiciona o objeto padrão `has_anomalies: { 'value': False, 'explanation': 'Não processado' }`.
+    5.  **Carregamento (T01):** Usa `boto3` para executar um `table.put_item()` no DynamoDB.
+    6.  Retorna `statusCode 201` com o `log_id` no corpo da resposta.
+* **Aderência:** Este componente cumpre perfeitamente o papel de "Middleware de Ingestão e Formatação" no diagrama de arquitetura.
+
+#### Componente 2: Amazon API Gateway
+
+* **Especificação:** Um endpoint de REST API.
+* **Codificação (Configuração):**
+    1.  Criação de um endpoint HTTP `POST`.
+    2.  Configuração da integração do tipo "Lambda Function".
+    3.  O "request" e "response" são mapeados como proxy, permitindo que a Lambda tenha controle total sobre os status de retorno (ex: 201, 400, 500).
+* **Aderência:** Atua como o "Portão de Entrada" (Front-Door) seguro para a arquitetura, conforme o diagrama.
+
+#### Componente 3: Amazon DynamoDB (`logs_pmo_metro`)
+
+* **Especificação:** Tabela NoSQL de alta performance para escrita.
+* **Codificação (Configuração):**
+    1.  **Chave de Partição:** `log_id` (Tipo: String).
+    2.  **Chave de Classificação:** `timestamp` (Tipo: String).
+* **Aderência:** Serve como o repositório de dados centralizado ("Single Source of Truth") para os logs, conforme especificado na arquitetura.
 
 ---
+
+#### Componentes Testados
+
+1.  **AWS API Gateway:** Endpoint REST para receber os logs.
+2.  **AWS Lambda (`ingest_pmo_logs_lambda`):** Função de validação, formatação (float $\to$ decimal) e ingestão.
+3.  **Amazon DynamoDB (`logs_pmo_metro`):** Banco de dados NoSQL de armazenamento.
+4.  **Boto3 (Local):** Usado pelo `pytest` para se conectar ao DynamoDB e verificar se os dados foram persistidos corretamente.
+
+### Pré-requisitos para Executar os Testes
+
+Antes de rodar `pytest`, seu ambiente local precisa estar configurado:
+
+1.  **Infraestrutura AWS Implantada:** A tabela DynamoDB, a função Lambda e o API Gateway devem estar criados e implantados na sua conta AWS.
+2.  **Bibliotecas Python:** Instale as dependências de teste:
+    ```bash
+    pip install pytest requests boto3
+    ```
+3.  **Credenciais AWS (Obrigatório):** Os testes falharão com `UnrecognizedClientException` se suas credenciais não estiverem configuradas.
+    * Execute `aws configure` no seu terminal.
+    * Forneça um `AWS Access Key ID` e `AWS Secret Access Key` válidos. Certifique-se de que o usuário IAM associado tenha permissão de `dynamodb:GetItem` para a tabela.
+
+### Como Executar os Testes
+
+1.  No arquivo `testes/teste-01.py`, atualize a variável global `API_URL` com o endpoint do seu API Gateway.
+
+2.  Execute o `pytest` a partir da raiz do projeto:
+
+    ```bash
+    pytest -v testes/
+    ```
+
+3.  **Saída Esperada:** Você deve ver 3 testes passando (`PASSED`), confirmando que a arquitetura de ingestão está 100% funcional.
+
+    ```
+    ============================= test session starts ==============================
+    testes/teste-01.py::test_t01_integridade_caminho_feliz PASSED
+    testes/teste-01.py::test_t02_validacao_schema PASSED
+    testes/teste-01.py::test_t03_tipagem_numerica PASSED
+    ============================== 3 passed in 3.50s ===============================
+    ```
+
 
 # 9. Revisão do Modelo de Simulação do Sistema Novo
 _(Apresente a revisão do modelo de simulação e a comparação entre os resultados do sistema atual e do novo, incluindo condições normais, de exceção e de limite.)_
@@ -614,8 +739,148 @@ _(Liste os ajustes realizados após os testes, indicando melhorias, critérios d
 
 ---
 
-# 11. Evidências de Testes Não Funcionais
-_(Apresente os resultados e análises dos testes automatizados não funcionais realizados após os ajustes de implementação.)_
+# 11. Mapa e Resultados de Testes Automatizados
+
+&emsp;Requisitos não funcionais são difíceis de serem testados manualmente. Com isso, não raro, esses testes automatizados implicam em sistemas/programas que testam sistemas. Neste artefato, são detalhadas as etapas de coleta, análise e avaliação dos resultados obtidos a partir dos testes automatizados realizados no contexto das táticas arquiteturais e dos Requisitos Não Funcionais (RNFs) selecionados. O objetivo é fornecer uma visão abrangente do desempenho das implementações, identificar possíveis problemas e oportunidades de melhoria, bem como avaliar os riscos resultantes.
+
+## 11.1 Mapa de Testes Automatizados
+&emsp;Nesta etapa, o foco está em apresentar um panorama completo dos testes automatizados realizados, alinhados de forma precisa com os cenários de simulação e considerando a automação e a massa de testes utilizada.
+
+### 11.1.1 RNF 1: Rastreabilidade (Ingestão e Persistência)
+**Contexto:** Validação do fluxo de entrada de logs do Miro/SharePoint até o armazenamento imutável.
+
+*   **Componente:** Lambda `receive_data` & DynamoDB
+    *   **Teste T-01: Ingestão de Carga Válida**
+        *   **Descrição:** Script automatizado enviando múltiplos payloads JSON corretos via API Gateway.
+        *   **Resultado Esperado:** Todos os itens persistidos no DynamoDB com `log_id` único e `timestamp`.
+        *   **Status:** [ ] Pendente [ ] Realizado
+    *   **Teste T-02: Validação de Integridade (Schema)**
+        *   **Descrição:** Envio de payloads malformados para testar rejeição.
+        *   **Resultado Esperado:** API retorna erro 4xx e dados não são salvos.
+        *   **Status:** [ ] Pendente [ ] Realizado
+
+### 11.1.2 RNF 2: Segurança (Detecção de Anomalias)
+**Contexto:** Validação da capacidade do sistema de identificar comportamentos suspeitos nos logs armazenados.
+
+*   **Componente:** Lambda `process_data` (Motor de Análise)
+    *   **Teste T-03: Simulação de Anomalia**
+        *   **Descrição:** Execução do processador sobre uma massa de dados contendo registros suspeitos (mockados ou reais).
+        *   **Resultado Esperado:** Sistema identifica registros anômalos e gera flag de alerta.
+        *   **Status:** [ ] Pendente [ ] Realizado
+
+*   **Componente:** Lambda `send_email` (Notificação)
+    *   **Teste T-04: Disparo de Alerta**
+        *   **Descrição:** Verificação se a detecção de anomalia aciona corretamente o serviço de notificação.
+        *   **Resultado Esperado:** Log de envio de e-mail registrado com sucesso (simulação).
+        *   **Status:** [ ] Pendente [ ] Realizado
+
+## 11.2 Registros de Testes Automatizados
+&emsp;Nesta seção, serão detalhados os resultados obtidos a partir dos testes automatizados, incluindo informações sobre sucessos, falhas e comportamentos inesperados. 
+
+### 11.2.1 Resultados: Front-End / Gerador de Logs
+
+> **Descrição do Teste:**
+> [Descreva o cenário de envio de logs simulados para o API Gateway]
+>
+> **Evidências:**
+> (Cole aqui prints do envio, console logs do navegador ou confirmação de resposta da API)
+>
+> **Análise:**
+> [Houve falha no envio? O payload foi construído corretamente?]
+
+### 11.2.2 Resultados: Componente ReceiveData (Ingestão)
+#### 1. Descrição do Teste
+O objetivo deste teste foi validar o fluxo completo de ingestão de dados de logs simulados (SharePoint e Miro). O teste consistiu em enviar requisições HTTP POST via script de simulação para o API Gateway, verificando se a função Lambda foi acionada corretamente e se os dados foram formatados e persistidos na tabela do DynamoDB sem perda de integridade ou erros de tipagem numérica.
+
+**Fluxo Executado:**
+`Simulador (JSON)` → `API Gateway (POST)` → `Lambda (Processamento)` → `DynamoDB (PutItem)`
+
+---
+
+#### 2. Evidências
+
+#### Evidência A: Integração da Arquitetura
+Confirmação de que a função Lambda `ingest-event` está corretamente configurada com o gatilho do API Gateway, servindo como porta de entrada para os dados.
+
+<br/>
+<div align="center">
+  <sub>Figura X - Lambda de ingestão de dados </sub>
+  <img src="img/lambda_ingest.png" width="100%" />
+  <sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
+<br/>
+*Figura 1: Console da AWS Lambda mostrando o vínculo ativo com o API Gateway na região us-east-2.*
+
+#### Evidência B: Persistência de Dados no DynamoDB
+Confirmação de que os itens foram salvos na tabela `logs_pmo_metro`. A imagem abaixo demonstra a inserção bem-sucedida de itens gerados pelo simulador.
+
+
+<br/>
+<div align="center">
+  <sub>Figura X - Logs no DynamoDB</sub>
+  <img src="img/logs_dynamodb.png" width="100%" />
+  <sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
+<br/>
+*Figura 2: Console do DynamoDB listando os logs ingeridos. Nota-se a presença dos campos `log_id`, `has_anomalies`, `log_data` e `timestamp`.*
+
+
+#### 3. Análise dos Resultados
+
+&emsp;Com base nas evidências coletadas e nos logs do sistema, a análise conclui que o teste foi **BEM-SUCEDIDO**.
+
+* **Geração de Identificadores:** Todos os registros apresentam um `log_id` único no formato UUID (ex: `6efb4077...`, `db79fba6...`), confirmando que a lógica de geração de chaves da Lambda está funcional.
+* **Integridade do Schema:** A estrutura do objeto JSON foi preservada. O campo `has_anomalies` foi criado corretamente com o estado inicial padrão:
+    * `explanation`: "Não processado"
+    * `value`: `False` (Booleano)
+* **Correção de Tipagem Numérica:** A presença dos registros confirma que a correção aplicada no código (`parse_float=Decimal`) funcionou. O DynamoDB aceitou os payloads contendo números decimais (provenientes dos dados de progresso e SPI do simulador) sem retornar o erro "Float types are not supported".
+* **Timestamp:** O campo `timestamp` foi registrado corretamente (ex: `2025-11-19...`), permitindo a ordenação temporal dos eventos.
+
+&emsp;**Conclusão:** A camada de ingestão está estável, resiliente a tipos numéricos e pronta para alimentar a próxima etapa da arquitetura.
+
+
+### 11.2.3 Resultados: Componente ProcessData (Análise e IA)
+>
+> **Descrição do Teste:**
+> [Teste da lógica de detecção de anomalias e integração com Gemini (mock ou real)]
+>
+> **Evidências:**
+> (Cole aqui prints dos Logs de execução mostrando a identificação de anomalias)
+>
+> **Análise:**
+> [A lógica de detecção funcionou como esperado? O gatilho para a notificação foi acionado?]
+
+### 11.2.4 Resultados: Componente Notification (Alertas)
+>
+> **Descrição do Teste:**
+> [Teste de recebimento do evento de anomalia e envio de notificação]
+>
+> **Evidências:**
+> (Cole aqui prints dos Logs de envio de e-mail/alerta ou print do e-mail recebido)
+>
+> **Análise:**
+> [O alerta chegou ao destinatário correto? O conteúdo estava correto?]
+
+## 11.3 Avaliação dos Resultados e Limites do Sistema
+&emsp;Aqui, será realizada uma análise profunda dos resultados obtidos a partir dos testes automatizados, comparando os cenários atuais com as metas e requisitos estabelecidos.
+
+*   **Pontos Fortes:**
+    *   [Espaço para preencher]
+*   **Áreas de Atenção / Limitações:**
+    *   [Espaço para preencher]
+*   **Ajustes Propostos:**
+    *   [Espaço para preencher]
+
+## 11.4 Avaliação dos Riscos Resultantes
+&emsp;Nesta etapa, será feita uma revisão minuciosa dos riscos inicialmente identificados, considerando os resultados dos testes e as implementações realizadas.
+
+*   **Risco: Falha na Integridade dos Logs**
+    *   **Impacto Observado:** [Alto/Médio/Baixo]
+    *   **Mitigação:** [Estratégia adotada]
+
+*   **Risco: Falha na Detecção de Anomalias**
+    *   **Impacto Observado:** [Alto/Médio/Baixo]
+    *   **Mitigação:** [Estratégia adotada]
 
 ---
 
@@ -634,6 +899,9 @@ _(As próximas seções serão adicionadas conforme os artefatos da Sprint 5 for
 
 
 # Referências 
+
+
+
 
 
 

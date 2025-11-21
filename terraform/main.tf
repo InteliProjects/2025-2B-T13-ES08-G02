@@ -25,7 +25,47 @@ resource "aws_iam_role_policy_attachment" "lambda_logs" {
   policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
 }
 
-# 3. Empacotamento (Zip) Automático
+# --- SOLUÇÃO BLINDADA: LAYER VIA S3 (Resolve o erro 413) ---
+
+# 3.1 Criar um Bucket S3 para guardar os zips (Nome único gerado automaticamente)
+resource "aws_s3_bucket" "lambda_layers_bucket" {
+  bucket_prefix = "projeto-layers-store-" 
+  force_destroy = true # Permite destruir o bucket mesmo com arquivos dentro (bom para dev)
+}
+
+# 3.2 Zipar a pasta 'minha-layer'
+data "archive_file" "layer_zip" {
+  type        = "zip"
+  source_dir  = "../infra/layers/minha-layer"
+  output_path = "zips/layer_pydantic.zip"
+}
+
+# 3.3 Subir o Zip para o S3
+resource "aws_s3_object" "layer_upload" {
+  bucket = aws_s3_bucket.lambda_layers_bucket.id
+  key    = "layer_pydantic.zip"
+  source = data.archive_file.layer_zip.output_path
+  
+  # Garante que o Terraform perceba se o arquivo mudar
+  etag   = data.archive_file.layer_zip.output_base64sha256
+}
+
+# 3.4 Criar a Layer puxando do S3 (Bypassa o limite de tamanho da API)
+resource "aws_lambda_layer_version" "ai_dependencies" {
+  s3_bucket  = aws_s3_bucket.lambda_layers_bucket.id
+  s3_key     = aws_s3_object.layer_upload.key
+  
+  layer_name = "dependencias-python-ia"
+  compatible_runtimes = ["python3.12"]
+  
+  source_code_hash = data.archive_file.layer_zip.output_base64sha256
+  
+  depends_on = [aws_s3_object.layer_upload]
+}
+
+# ---------------------------------------------------------------
+
+# 3.5 Empacotamento das Lambdas (Código Fonte)
 data "archive_file" "lambda_zip" {
   for_each    = local.lambdas
   
@@ -41,9 +81,14 @@ resource "aws_lambda_function" "minhas_lambdas" {
   filename      = data.archive_file.lambda_zip[each.key].output_path
   function_name = "projeto_${each.key}"
   role          = aws_iam_role.lambda_exec_role.arn
-  handler       = "index.handler"
-  runtime       = "nodejs20.x"
-  timeout       = 30 # Aumentei um pouco o timeout para segurança
+  
+  handler       = each.key == "process_data" ? "app.lambda_handler" : "index.handler"
+  runtime       = each.key == "process_data" ? "python3.12" : "nodejs20.x"
+  
+  # Aponta para a layer criada via S3
+  layers        = each.key == "process_data" ? [aws_lambda_layer_version.ai_dependencies.arn] : null
+  
+  timeout       = 30 
 
   source_code_hash = data.archive_file.lambda_zip[each.key].output_base64sha256
 
@@ -58,23 +103,23 @@ resource "aws_lambda_function" "minhas_lambdas" {
   }
 }
 
-# --- DAQUI PARA BAIXO SÃO OS NOVOS RECURSOS (FORA DAS CHAVES DA LAMBDA) ---
+# --- RECURSOS ADICIONAIS (Dynamo, API Gateway, etc...) ---
 
 # 5. Banco de Dados (DynamoDB)
 resource "aws_dynamodb_table" "logs_table" {
   name           = var.dynamo_table_name
   billing_mode   = "PAY_PER_REQUEST"
-  hash_key       = "id"
+  hash_key       = "log_id"
   range_key      = "timestamp"
 
   attribute {
-    name = "id"
+    name = "log_id"
     type = "S"
   }
 
   attribute {
     name = "timestamp"
-    type = "N"
+    type = "S"
   }
 }
 
@@ -105,6 +150,13 @@ resource "aws_iam_role_policy" "dynamo_access" {
 resource "aws_apigatewayv2_api" "http_api" {
   name          = "api-projeto-auditoria"
   protocol_type = "HTTP"
+
+  cors_configuration {
+    allow_headers = ["Content-Type", "Authorization"]
+    allow_methods = ["POST", "OPTIONS"]
+    allow_origins = ["*"]
+    max_age       = 300
+  }
 }
 
 resource "aws_apigatewayv2_stage" "default" {
@@ -113,21 +165,18 @@ resource "aws_apigatewayv2_stage" "default" {
   auto_deploy = true
 }
 
-# Integração: Conecta o Gateway na Lambda receive_data
 resource "aws_apigatewayv2_integration" "receive_data_integration" {
   api_id           = aws_apigatewayv2_api.http_api.id
   integration_type = "AWS_PROXY"
   integration_uri  = aws_lambda_function.minhas_lambdas["receive_data"].invoke_arn
 }
 
-# Rota: POST /logs -> receive_data
 resource "aws_apigatewayv2_route" "post_logs" {
   api_id    = aws_apigatewayv2_api.http_api.id
   route_key = "POST /logs"
   target    = "integrations/${aws_apigatewayv2_integration.receive_data_integration.id}"
 }
 
-# Permissão: Deixa o API Gateway invocar a Lambda receive_data
 resource "aws_lambda_permission" "api_gw" {
   statement_id  = "AllowAPIGatewayInvoke"
   action        = "lambda:InvokeFunction"
@@ -149,7 +198,6 @@ resource "aws_cloudwatch_event_target" "trigger_lambda" {
   arn       = aws_lambda_function.minhas_lambdas["process_data"].arn
 }
 
-# Permissão: Deixa o EventBridge invocar a Lambda process_data
 resource "aws_lambda_permission" "allow_eventbridge" {
   statement_id  = "AllowExecutionFromEventBridge"
   action        = "lambda:InvokeFunction"
@@ -175,7 +223,7 @@ resource "aws_iam_role_policy" "invoke_lambda_policy" {
   })
 }
 
-# 9. Output da URL (para você usar no Front)
+# 9. Output da URL
 output "url_api" {
   value = "${aws_apigatewayv2_api.http_api.api_endpoint}/logs"
 }

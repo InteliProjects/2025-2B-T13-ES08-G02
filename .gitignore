@@ -1,12 +1,16 @@
-# Ignorar arquivos do Terraform
+# Terraform
 **/.terraform/
 *.tfstate
 *.tfstate.backup
 *.lock.hcl
+*.tfvars
 
-# Ignorar arquivos zip gerados (nossos builds das lambdas)
+# Python / Layers
+**/__pycache__/
+**/venv/
+**/temp_build/
+**/*.pyc
+
+# Builds
 *.zip
 infra/terraform/zips/
-
-# Ignorar variáveis locais com senhas (segurança!)
-*.tfvars

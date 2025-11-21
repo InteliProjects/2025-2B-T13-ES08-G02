@@ -1,14 +1,14 @@
 <table>
   <tr>
     <td style="text-align: center;">
-        <a href= "https://www.metro.sp.gov.br/">
-            <img src="img/logo-metrosp.png" alt="Metrô São Paulo" width="150" border="0">
-        </a>
-    </td>
+        <a href= "https://www.metro.sp.gov.br/">
+            <img src="img/logo-metrosp.png" alt="Metrô São Paulo" width="150" border="0">
+        </a>
+    </td>
     <td style="text-align: center;">
-                <a href= "https://www.inteli.edu.br/">
-            <img src="img/logo-Inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" width="150" border="0">
-        </a>
+                <a href= "https://www.inteli.edu.br/">
+            <img src="img/logo-Inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" width="150" border="0">
+        </a>
     </td>
   </tr>
 </table>
@@ -35,7 +35,7 @@ Este documento registra a gestão evolutiva do projeto, servindo como um diário
 - [2. Avaliação das Sprints](#2-avaliação-das-sprints)
   - [2.1 Sprint 1](#21-sprint-1)
   - [2.2 Sprint 2](#22-sprint-2)
-  - [2.3 Planejamento Sprint 3](#23-planejamento-sprint-3)
+  - [2.3 Sprint 3](#23-sprint-3)
   - [2.4 Sprint 4](#24-sprint-4)
   - [2.5 Sprint 5](#25-sprint-5)
 - [3. Análise de Riscos](#3-análise-de-riscos)
@@ -93,32 +93,37 @@ Paralelamente, foi identificado no início desta Sprint um desalinhamento sobre 
 - **Formalizar a Validação:** Transformar a "validação com professores" de uma prática reativa para um rito proativo. Na Planning da S3, definir e agendar *checkpoints* de validação específicos no cronograma da Sprint.
 - **Gestão do Risco de Disponibilidade:** Continuar o monitoramento ativo do Risco R-01. Na Planning da S3, mapear explicitamente a disponibilidade de horas de cada membro e garantir que tarefas críticas tenham pelo menos dois responsáveis (pareamento).
 
-## 2.3 Planejamento Sprint 3
+## 2.3 Sprint 3
 
-### 2.3.1 Diretrizes Gerais
-- **Métrica t-shirt aplicada a todas as estimativas** (PP = ≤ 0,5 dia, P = até 1 dia, M = até 2 dias, G = até 4 dias). As estimativas foram validadas com o Escritório de Projetos para garantir comparabilidade com os demais grupos.
-- **Critérios do Escritório de Projetos** incorporados em cada card: descrição objetiva, vínculo com *epic* do módulo e evidenciação dos artefatos que comprovam o DoD.
-- **Acompanhamento contínuo**: cada card tem responsável primário e *buddy* para cobertura, permitindo monitoramento do risco R-01 (disponibilidade).
+A Sprint 3 foi focada na implementação dos Mecanismos Arquiteturais, na execução dos Testes Não Funcionais e na validação do Modelo de Simulação. O grupo demonstrou uma capacidade crescente de se adaptar a imprevistos, mas a centralização de conhecimento emergiu como um novo risco interno.
 
-### 2.3.2 Backlog Prioritário (Sprint 3)
+O grupo enfrentou um desafio de planejamento devido a um feriado prolongado, que reduziu o tempo efetivo disponível. No entanto, a organização e a disciplina em manter os rituais foram cruciais para o cumprimento do escopo principal.
 
-| ID | Descrição da Task | Tipo | Métrica T-shirt | Definition of Ready (DoR) | Definition of Done (DoD) |
-| :-- | :-- | :-- | :-- | :-- | :-- |
-| S3-01 | Refinar arquitetura de ingestão de dados de lotação e mapear integrações | Arquitetura | M | Card descreve fluxos alvo, dependências de APIs validadas e responsáveis definidos | Documento de arquitetura atualizado em `documentos/arquitetura_final.md`, revisado pelo time e anexado ao Trello |
-| S3-02 | Implementar serviço de coleta de dados em tempo real (linha piloto) | Desenvolvimento | G | Requisitos funcionais aprovados, mock de API disponível e ambiente configurado | Serviço rodando no ambiente local, testes unitários cobrindo 80% e PR aprovado |
-| S3-03 | Criar dashboard de monitoramento para a Squad Operações | UX/Frontend | M | Wireframe validado, fonte de dados conhecida, critérios de aceitação escritos | Dashboard publicado no Storybook, responsivo, com checklist de acessibilidade cumprido |
-| S3-04 | Desenhar plano de testes e fluxos de validação contínua | Qualidade/Teste | P | Lista de cenários priorizados, stakeholders de aprovação confirmados | Plano com matriz de testes anexada ao Trello e assinatura da PO |
-| S3-05 | Rodar workshop de alinhamento com Escritório de Projetos | Processo | PP | Agenda aprovada, participantes confirmados e objetivos escritos | Ata publicada no repositório (`docs/GestaoProjeto.md`), decisões convertidas em tarefas no Trello |
-| S3-06 | Atualizar matriz de riscos com aprendizados da Sprint 2 | Gestão | P | Dados de incidências coletados e probabilidade/impacto estimados | Tabela revisada neste documento com status e ações distribuídas |
+**Pontos Fortes:**
+- **Validação Proativa e Alinhamento:** A prática de validação contínua com os professores, já instituída na S2, foi reforçada. Isso garantiu que as implementações estivessem alinhadas com as expectativas do módulo (mitigando o risco R-04) e se consolidou como um ponto forte do grupo.
+- **Gestão do Tempo em Cenário Adverso:** O grupo demonstrou maturidade ao reorganizar o trabalho diante da Sprint com dias úteis reduzidos (feriado). Foi realizado um esforço de micropriorização nas Dailies para garantir que o caminho crítico fosse entregue.
+- **Processos Sólidos (Rastreabilidade):** O uso do Trello, as Políticas de Commit e o fluxo de Gitflow foram consolidados, aumentando a rastreabilidade do código e a eficiência nas revisões.
 
-### 2.3.3 DoR e DoD Globais para a Sprint 3
-- **DoR**: card com descrição SMART, dependências e critérios de aceite, responsável e *buddy* identificados, impactos em outras frentes avaliados.
-- **DoD**: entrega versionada no GitHub, revisão aprovada por outro integrante, evidências anexadas (prints, logs ou links), documentação mínima atualizada (README ou documento específico) e card movido para *Done* com registro da validação.
+**Pontos Fracos:**
+- **Centralização de Conhecimento (Caixa-Preta):** Em tarefas de alta complexidade técnica (implementação de táticas arquiteturais), houve a centralização excessiva em um ou dois membros. Isso criou dependências críticas e transformou componentes-chave em "caixas-pretas" para o restante do grupo, afetando a capacidade de dar suporte e mitigar falhas.
+- **Disponibilidade (Risco R-01 Persistente):** O risco de indisponibilidade de membros (R-01) continuou ativo, intensificado pelos processos seletivos e pelas demandas de membros já estagiando. Este fator exige um gerenciamento de recursos ainda mais rigoroso na próxima Sprint.
 
-### 2.3.4 Rotina de Acompanhamento
-- Checkpoints formais agendados nas semanas 1 e 2 com professores (cumprindo recomendação do Escritório de Projetos).
-- Uso de *burn-up* semanal extraído do Trello para avaliar capacidade x escopo.
-- Riscos R-01 e R-04 monitorados em cada Daily; se probabilidade subir um ponto, o time dispara plano de contingência registrado no Trello.
+**Ações de Melhoria (Para Sprint 4):**
+- **Mitigação da Centralização (Ação Verificável):** Implementar o Pareamento Obrigatório (Pair Programming) em todas as tarefas classificadas como G (2h) de codificação. Isso garante o compartilhamento de contexto e distribui o conhecimento técnico.
+- **Reforço da Gestão de Contexto (Ação Verificável):** Otimizar o campo de descrição dos cards Trello para que o responsável registre um "Briefing Técnico" (ex: Decisão de Design e Componentes Impactados) antes de iniciar a codificação, facilitando a transferência de contexto.
+- **Monitoramento do R-01 (Ação Verificável):** Formalizar o **"Alerta de Capacidade"** nas Dailies. Se um membro reportar sobrecarga devido a demandas externas (estágio/entrevistas), o *Scrum Master* deve acionar a redistribuição imediata de uma tarefa P ou PP para outro integrante, antes que o risco se materialize.
+
+### Rastreabilidade: Evolução dos Indicadores Processuais
+
+Para garantir o acompanhamento da evolução do processo, rastreamos a mudança de status dos nossos principais riscos e pontos de atenção:
+
+| Indicador Processual | Status S1 | Status S2 | Status S3 (Atual) | Ação Contínua |
+| :--- | :--- | :--- | :--- | :--- |
+| **Ferramenta de Gestão** (R-02) | Não adotada | Adotada e Funcional | Uso Consolidado e Otimizado | Nenhuma (Risco Resolvido) |
+| **Disponibilidade/Estágio** (R-01) | Alto Impacto/Ativo | Alto Impacto/Persistente | Crítico (Centralização) | Implementar Pareamento Obrigatório. |
+| **Alinhamento Escopo** (R-04) | Desalinhamento Crítico | Mitigado (Validação S2) | Resolvido (Validação Formalizada) | Rito formalizado. |
+| **Centralização de Contexto** | Não Aplicável | Identificado | Em Mitigação | Implementar Pareamento Obrigatório. |
+| **Gestão do Tempo** (Fer. Prolongado) | Crítico | Resolvido (Adaptação) | Rito formalizado. | Nenhuma (Ação de Adaptação Eficaz) |
 
 ## 2.4 Sprint 4
 *(A ser preenchido ao final da Sprint 4)*
@@ -132,19 +137,21 @@ Esta seção detalha os riscos identificados que podem impactar o cronograma, a 
 
 ## 3.1 Matriz de Riscos
 
-| ID | Risco | Categoria | Sprint Identificada | Status | Probabilidade (1-5) | Impacto (1-5) | Ação de Mitigação (Atualizada S2) |
+| ID | Risco | Categoria | Sprint Identificada | Status | Probabilidade (1-5) | Impacto (1-5) | Ação de Mitigação (Atualizada S3) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| R-01 | Indisponibilidade de membros devido a processos seletivos de estágio. | Externo/Recursos | Sprint 1 | Ativo (Materializado) | 4 (Alta) | 4 (Alta) | Monitoramento contínuo na S3 Planning. Mapear disponibilidade de horas e parear tarefas críticas. |
+| R-01 | Indisponibilidade de membros (processos seletivos, estágio). | Externo/Recursos | Sprint 1 | Ativo (Materializado) | 4 (Alta) | 4 (Alta) | Implementar o **"Alerta de Capacidade"** nas Dailies. Tarefas críticas com Pareamento Obrigatório. |
 | R-02 | **Ferramenta de Gestão (Trello)** | **Processo/Externo** | **Sprint 1** | **RESOLVIDO** | - | - | **Risco Fechado.** O Trello foi adotado com sucesso na Sprint 2, eliminando o problema processual. |
-| R-03 | Subestimação da complexidade do domínio (novos requisitos/arquitetura). | Técnico/Escopo | Sprint 1 | Em Monitoramento | 3 (Média) | 4 (Alta) | Adoção da mitigação "Validação Contínua com Professores" (novo ponto forte da S2). |
-| R-04 | Desalinhamento sobre as expectativas do módulo/entregas. | Processo/Escopo | Sprint 2 | Em Monitoramento | 3 (Média) | 5 (Alta) | Instituir validações com professores como um rito fixo e definir *checkpoints* na Planning S3. |
+| R-03 | Subestimação da complexidade do domínio. | Técnico/Escopo | Sprint 1 | Em Monitoramento | 3 (Média) | 4 (Alta) | Adoção da mitigação **"Validação Contínua com Professores"** (Rito formalizado na S3). |
+| R-04 | Desalinhamento sobre as expectativas do módulo/entregas. | Processo/Escopo | Sprint 2 | Resolvido | 1 (Baixa) | 5 (Alta) | Risco Mitigado: Validações com professores e definição de *checkpoints* formais. |
+| R-05 | Centralização de Conhecimento (Caixa-Preta). | Processo/Técnico | Sprint 3 | Ativo | 3 (Média) | 4 (Alta) | Implementar Pareamento Obrigatório (Pair Programming) em todas as tarefas **G** de codificação (Ação de Mitigação S3). |
 
 # 4. Gestão do Processo de Desenvolvimento
 
 ## 4.1 Dailies
 - Realizadas em dias letivos às 9h, com limite de 15 minutos.
 - Agenda fixa: (1) avanços desde a última Daily, (2) plano para o dia, (3) impedimentos e necessidade de ajuda.
-- *Scrum master* rotativo (responsável do dia) garante ata no Trello e checklist de riscos (R-01 a R-04) atualizado.
+-  Se um membro reportar sobrecarga devido a demandas externas (estágio/entrevistas), o *Scrum Master* aciona a redistribuição imediata de tarefas P ou PP para outro integrante, monitorando o Risco R-01.
+- *Scrum master* rotativo (responsável do dia) garante ata no Trello e checklist de riscos (R-01 a R-05) atualizado.
 - Ausência deve ser registrada até 8h30 no grupo do WhatsApp; quem faltar grava *async update* no Trello.
 
 ## 4.2 Uso do GitHub
@@ -160,8 +167,8 @@ Esta seção detalha os riscos identificados que podem impactar o cronograma, a 
 - Antes de cada commit: rodar testes locais e atualizar documentação se houver mudança de contrato.
 
 ## 4.4 Outras Políticas Relevantes
-- **Reunião de Planejamento** semanal com pauta fixa (review, capacity, priorização, riscos).
-- **Pareamento** obrigatório para tarefas classificadas como G (garante compartilhamento de contexto e reduz risco R-01).
+- **Rito de Validação:** A validação com professores foi formalizada, com *checkpoints* agendados na Planning.
+- **Pareamento Obrigatório:** Implementado para tarefas classificadas como G (garante compartilhamento de contexto e reduz o Risco R-05: Centralização).
 - **Checklist de qualidade**: antes do merge, conferir cobertura mínima, linters e atualizações de documentação.
 - **Comunicação externa**: decisões validadas com professores ou Escritório de Projetos são registradas na ata de workshop (task S3-05).
 
@@ -176,5 +183,3 @@ Esta seção detalha os riscos identificados que podem impactar o cronograma, a 
 
 ## 5.3 Lições Aprendidas
 *(A ser preenchido ao final do projeto)*
-
-
