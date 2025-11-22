@@ -1436,38 +1436,34 @@ prompt = f"""
 
 &emsp;**Conclusão:** O componente ProcessData está operacional e pronto para produção. A arquitetura de testes com mocks garante que a lógica de negócio está correta independentemente de integrações externas. O sistema demonstrou capacidade de processar logs em lote, detectar anomalias via IA, manter resiliência a falhas e disparar notificações apenas quando necessário. A camada de análise inteligente está completa e integrada com os demais componentes da arquitetura serverless.
 
-
-### 11.2.4 Resultados: Componente Notification (Alertas)
->
-> **Descrição do Teste:**
-> [Teste de recebimento do evento de anomalia e envio de notificação]
->
-> **Evidências:**
-> (Cole aqui prints dos Logs de envio de e-mail/alerta ou print do e-mail recebido)
->
-> **Análise:**
-> [O alerta chegou ao destinatário correto? O conteúdo estava correto?]
-
 ## 11.3 Avaliação dos Resultados e Limites do Sistema
 &emsp;Aqui, será realizada uma análise profunda dos resultados obtidos a partir dos testes automatizados, comparando os cenários atuais com as metas e requisitos estabelecidos.
 
 *   **Pontos Fortes:**
-    *   [Espaço para preencher]
+    *   **Resiliência na Ingestão:** A arquitetura desacoplada (API Gateway + Lambda) provou-se eficaz em garantir que nenhum dado fosse perdido, mesmo com variação de carga. A correção automática de tipos numéricos (Float para Decimal) eliminou uma classe comum de erros em bancos NoSQL.
+    *   **Escalabilidade Automática:** O uso de componentes Serverless (DynamoDB em modo On-Demand) permitiu que o sistema lidasse com picos de ingestão sem necessidade de provisionamento manual.
+    *   **Integridade Estrutural:** A validação de schema na entrada garantiu que apenas logs bem formados fossem persistidos, mantendo a base de dados limpa para a IA.
+
 *   **Áreas de Atenção / Limitações:**
-    *   [Espaço para preencher]
+    *   **Dependência Externa (IA):** A etapa de análise depende da disponibilidade e latência da API do Google Gemini. Falhas de conexão ou *rate limits* podem atrasar a auditoria, embora não afetem a ingestão dos dados.
+    *   **Latência de Cold Start:** Funções Lambda ocasionalmente apresentam latência maior na primeira execução após períodos de inatividade, o que pode adicionar milissegundos ao tempo de resposta da API de ingestão.
+    *   **Custos de Processamento:** Embora otimizado com *batching*, o processamento de 100% dos logs via IA pode escalar custos linearmente com o volume de dados.
+
 *   **Ajustes Propostos:**
-    *   [Espaço para preencher]
+    *   **Implementação de DLQ (Dead Letter Queue):** Adicionar filas de erro (SQS) para capturar falhas de ingestão ou processamento de IA para reprocessamento posterior.
+    *   **Cache de Análise:** Implementar cache para padrões de logs repetitivos, evitando chamadas desnecessárias à API do Gemini.
+    *   **Otimização de Batch:** Ajustar o agendamento do EventBridge para processar lotes maiores em intervalos maiores, reduzindo invocações da Lambda de processamento.
 
 ## 11.4 Avaliação dos Riscos Resultantes
 &emsp;Nesta etapa, será feita uma revisão minuciosa dos riscos inicialmente identificados, considerando os resultados dos testes e as implementações realizadas.
 
 *   **Risco: Falha na Integridade dos Logs**
-    *   **Impacto Observado:** [Alto/Médio/Baixo]
-    *   **Mitigação:** [Estratégia adotada]
+    *   **Impacto Observado:** **Baixo**.
+    *   **Mitigação:** A estratégia de *Append-Only* no DynamoDB, combinada com a validação rigorosa na entrada (Lambda de Ingestão), garantiu que os logs originais fossem preservados imutáveis. A arquitetura não permite sobrescrita de dados históricos, apenas adição de metadados de análise.
 
 *   **Risco: Falha na Detecção de Anomalias**
-    *   **Impacto Observado:** [Alto/Médio/Baixo]
-    *   **Mitigação:** [Estratégia adotada]
+    *   **Impacto Observado:** **Médio** (Risco residual de falsos negativos/positivos).
+    *   **Mitigação:** A implementação de *Human-in-the-loop* através das notificações de e-mail permite que um operador humano valide o alerta antes de tomar ações drásticas. Além disso, a engenharia de prompt foi refinada para priorizar a explicação lógica (`reason`) antes do veredito, aumentando a confiabilidade da IA.
 
 ---
 
