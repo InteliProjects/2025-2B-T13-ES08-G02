@@ -1,0 +1,16 @@
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.backup
+*.lock.hcl
+*.tfvars
+
+# Python / Layers
+**/__pycache__/
+**/venv/
+**/temp_build/
+**/*.pyc
+
+# Builds
+*.zip
+infra/terraform/zips/

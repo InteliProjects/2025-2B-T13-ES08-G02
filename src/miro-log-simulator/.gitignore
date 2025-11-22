@@ -1,0 +1,83 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Dependency directories for frontend / backend builds
+/dist
+/build
+/.turbo
+/.parcel-cache
+/.pnp*
+
+# Vite / React
+/.vite
+/.vitepress
+/.next
+/.expo
+/.vercel
+
+# Env files
+.env
+.env.local
+.env.*.local
+
+# Logs
+logs/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor / IDE
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# Python virtualenv
+.venv/
+venv/
+ENV/
+env/
+
+# Test / coverage
+coverage/
+.nyc_output/
+*.lcov
+
+# Misc
+*.tgz
+*.gz
+*.zip
+
+# Docker
+docker-compose.override.yml
+.env.docker
+
+# Mac / Linux ephemeral
+npm-debug.log*
+yarn-debug.log*
+
+# Build artifacts
+dist/
+build/
+
+# ESLint cache
+.eslintcache
+
+# Jest cache
+jest.cache/
+
+# Storybook build
+.out/
+
+# Optional: lockfile if you don't want to commit it (usually you DO commit this)
+# package-lock.json
+# yarn.lock
+
+# Local VS Code settings
+.vscode/
