@@ -759,19 +759,25 @@ _(Liste os ajustes realizados após os testes, indicando melhorias, critérios d
         *   **Resultado Esperado:** API retorna erro 4xx e dados não são salvos.
         *   **Status:** [ ] Pendente [ ] Realizado
 
-### 11.1.2 RNF 2: Segurança (Detecção de Anomalias)
-**Contexto:** Validação da capacidade do sistema de identificar comportamentos suspeitos nos logs armazenados.
+### 11.1.2 RNF 2: Seguranca (Deteccao de Anomalias)
+**Contexto:** Validacao da capacidade do sistema de identificar comportamentos suspeitos nos logs armazenados.
 
-*   **Componente:** Lambda `process_data` (Motor de Análise)
-    *   **Teste T-03: Simulação de Anomalia**
-        *   **Descrição:** Execução do processador sobre uma massa de dados contendo registros suspeitos (mockados ou reais).
-        *   **Resultado Esperado:** Sistema identifica registros anômalos e gera flag de alerta.
+*   **Componente:** Lambda `process_data` (Motor de Analise)
+    *   **Teste T-03: Simulacao de Anomalia**
+        *   **Descricao:** Execucao do processador sobre uma massa de dados contendo registros suspeitos (mockados ou reais).
+        *   **Resultado Esperado:** Sistema identifica registros anomalos e gera flag de alerta.
         *   **Status:** [ ] Pendente [ ] Realizado
 
-*   **Componente:** Lambda `send_email` (Notificação)
+*   **Componente:** Lambda `send_email` (Notificacao)
     *   **Teste T-04: Disparo de Alerta**
-        *   **Descrição:** Verificação se a detecção de anomalia aciona corretamente o serviço de notificação.
-        *   **Resultado Esperado:** Log de envio de e-mail registrado com sucesso (simulação).
+        *   **Descricao:** Verificacao se a deteccao de anomalia aciona corretamente o servico de notificacao.
+        *   **Parametros de Entrada:** Evento do DynamoDB Streams contendo `has_anomalies=true`, `id` e mensagem de log.
+        *   **Criterios de Aceitacao:** (1) validacao das variaveis `GEMINI_API_KEY`, `ALERT_EMAIL_TO`, `ALERT_EMAIL_FROM`; (2) chamada ao Gemini com o contexto do log; (3) envio de e-mail via SES com assunto `[ALERTA]` e corpos texto/HTML sanitizados.
+        *   **Status:** [ ] Pendente [ ] Realizado
+    *   **Teste T-05: Sanitizacao do corpo HTML**
+        *   **Descricao:** Garante que caracteres especiais (`<`, `>`, aspas) sejam escapados antes de compor o corpo HTML do e-mail.
+        *   **Parametros de Entrada:** Contexto de log com campos contendo tags HTML e aspas.
+        *   **Criterios de Aceitacao:** O HTML entregue pelo `send_email` deve substituir caracteres por entidades (`&lt;`, `&gt;`, `&quot;`, `&#39;`) prevenindo injecao e mantendo auditabilidade.
         *   **Status:** [ ] Pendente [ ] Realizado
 
 ## 11.2 Registros de Testes Automatizados
