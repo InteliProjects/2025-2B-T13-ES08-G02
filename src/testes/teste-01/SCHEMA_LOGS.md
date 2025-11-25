@@ -191,9 +191,7 @@ Tabela: `logs_pmo_metro`
 - `explanation` (String): Explicação da anomalia ou status de processamento
 
 Valores possíveis de `explanation`:
-- `"Não processado"`: Log ainda não foi analisado pela Lambda de processamento
-- `"Sem anomalias detectadas"`: Log foi analisado e não apresenta anomalias
-- `"[descrição]"`: Descrição específica da anomalia detectada pelo Gemini
+- `"Não processado"`: Valor padrão atribuído pela Lambda de ingestão
 
 #### `log_data` (Map)
 Campos de negócio relevantes para análise:
@@ -289,60 +287,7 @@ HTTP 201 com corpo:
 }
 ```
 
-## 6. Integração com Lambda de Processamento
-
-### 6.1 Consumo das Features
-
-A Lambda `process_data/app.py` consome os registros com `has_anomalies.explanation = "Não processado"`.
-
-O prompt enviado ao Gemini deve referenciar explicitamente as features calculadas:
-
-```python
-prompt = f"""
-Analise este log de auditoria do Metrô (Sistema PMO).
-
-DADOS DO LOG:
-{json.dumps(log_data, default=str)}
-
-FEATURES CALCULADAS:
-- Operação noturna: {features.get('is_night_operation', False)}
-- Variação de orçamento: {features.get('delta_budget_percent', 0)}%
-- Variação de prazo: {features.get('delta_days', 0)} dias
-- Variação de progresso: {features.get('delta_progress', 0)}%
-- Tamanho do lote (exclusão): {features.get('batch_size', 0)}
-
-REGRAS DE ANOMALIA:
-1. Alterações de orçamento > 50% são suspeitas
-2. Operações entre 00h-05h são suspeitas
-3. Exclusão em massa (> 20 itens) é suspeita
-4. Atraso > 90 dias ou regresso de progresso > 20% é suspeito
-
-Responda APENAS um JSON neste formato:
-{{
-    "is_anomaly": true/false,
-    "reason": "Explicação curta do motivo"
-}}
-"""
-```
-
-### 6.2 Atualização do Status
-
-Após análise, a Lambda de processamento atualiza:
-
-```python
-table.update_item(
-    Key={'log_id': log_id, 'timestamp': timestamp},
-    UpdateExpression="SET has_anomalies = :new_status",
-    ExpressionAttributeValues={
-        ':new_status': {
-            'value': is_anomaly,
-            'explanation': reason
-        }
-    }
-)
-```
-
-## 7. Exemplos Completos
+## 6. Exemplos Completos
 
 ### 7.1 Exemplo: Alteração de Orçamento Anômala + Horário Suspeito
 
@@ -380,14 +325,6 @@ table.update_item(
       "delta_budget_percent": 80.0
     }
   }
-}
-```
-
-**Análise Esperada do Gemini**:
-```json
-{
-  "is_anomaly": true,
-  "reason": "Alteração de orçamento de 80% realizada às 02h30 (horário suspeito)"
 }
 ```
 
@@ -432,15 +369,7 @@ table.update_item(
 }
 ```
 
-**Análise Esperada do Gemini**:
-```json
-{
-  "is_anomaly": true,
-  "reason": "Exclusão em massa de 45 cards detectada"
-}
-```
-
-## 8. Thresholds e Configurações Recomendadas
+## 7. Thresholds e Configurações Recomendadas
 
 | Anomalia | Threshold Recomendado | Justificativa |
 |----------|----------------------|---------------|
@@ -450,10 +379,9 @@ table.update_item(
 | Atraso de cronograma | > 90 dias | Impacto significativo no planejamento |
 | Regresso de progresso | < -20% | Indica possível erro ou problema grave |
 
-## 9. Próximos Passos
+## 8. Próximos Passos
 
 1. Implementar a Lambda Python de ingestão baseada neste schema
 2. Atualizar o gerador de logs para produzir eventos em todos os formatos especificados
 3. Atualizar os testes para validar todos os cenários
-4. Ajustar o prompt do Gemini na Lambda de processamento para consumir as features calculadas
 

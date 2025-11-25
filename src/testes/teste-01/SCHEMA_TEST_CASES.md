@@ -381,10 +381,6 @@
 - `log_data.features.is_night_operation` = true
 - `log_data.features.delta_budget_percent` = 100.0
 
-**Expectativa de Análise do Gemini**:
-- `is_anomaly` = true
-- `reason` deve mencionar ambas anomalias
-
 ### C02 - Cronograma + Progresso + Horário (Anomalia Tripla)
 **Input**:
 ```json
@@ -408,92 +404,16 @@
 - `log_data.features.delta_days` = 365
 - `log_data.features.delta_progress` = -30.0
 
-## Cenários de Teste de Integração (Lambda Process)
-
-### I01 - Processamento de Log Normal
-**Pré-condição**: Log inserido no DynamoDB via Lambda Ingest
-
-**DynamoDB Estado Inicial**:
-```json
-{
-  "log_id": "test-uuid-001",
-  "timestamp": "2025-11-25T10:00:00-03:00",
-  "has_anomalies": {
-    "value": false,
-    "explanation": "Não processado"
-  },
-  "log_data": {
-    "source": "sharepoint",
-    "event_type": "test",
-    "features": {
-      "is_night_operation": false
-    }
-  }
-}
-```
-
-**Ação**: Executar Lambda Process
-
-**DynamoDB Estado Final Esperado**:
-```json
-{
-  "log_id": "test-uuid-001",
-  "timestamp": "2025-11-25T10:00:00-03:00",
-  "has_anomalies": {
-    "value": false,
-    "explanation": "Sem anomalias detectadas"
-  },
-  "log_data": { ... }
-}
-```
-
-### I02 - Processamento de Anomalia
-**DynamoDB Estado Inicial**:
-```json
-{
-  "log_id": "test-uuid-002",
-  "timestamp": "2025-11-25T02:00:00-03:00",
-  "has_anomalies": {
-    "value": false,
-    "explanation": "Não processado"
-  },
-  "log_data": {
-    "source": "sharepoint",
-    "event_type": "budget_change",
-    "project_id": "PRJ-001",
-    "features": {
-      "is_night_operation": true,
-      "delta_budget_percent": 80.0
-    }
-  }
-}
-```
-
-**DynamoDB Estado Final Esperado**:
-```json
-{
-  "has_anomalies": {
-    "value": true,
-    "explanation": "[Descrição da anomalia gerada pelo Gemini]"
-  }
-}
-```
-
-**Verificações Adicionais**:
-- Email de alerta enviado
-- Lambda send_email invocada
-
 ## Matriz de Cobertura
 
-| Cenário | Validação | Feature | Integração | Prioridade |
-|---------|-----------|---------|------------|------------|
-| V01-V07 | ✓ | - | - | Alta |
-| F01-F02 | - | ✓ (horário) | - | Alta |
-| F03-F05 | - | ✓ (orçamento) | - | Alta |
-| F06-F09 | - | ✓ (cronograma) | - | Alta |
-| F10-F12 | - | ✓ (mass delete) | - | Alta |
-| C01-C02 | - | ✓ (combinado) | - | Média |
-| I01-I02 | - | - | ✓ | Alta |
+| Cenário | Validação | Feature | Prioridade |
+|---------|-----------|---------|------------|
+| V01-V07 | ✓ | - | Alta |
+| F01-F02 | - | ✓ (horário) | Alta |
+| F03-F05 | - | ✓ (orçamento) | Alta |
+| F06-F09 | - | ✓ (cronograma) | Alta |
+| F10-F12 | - | ✓ (mass delete) | Alta |
+| C01-C02 | - | ✓ (combinado) | Média |
 
 ## Implementação dos Testes
 
@@ -537,17 +457,6 @@ class TestFeatures:
         pass
     
     # ... outros testes de features
-
-class TestIntegration:
-    """Testes de integração end-to-end"""
-    
-    def test_i01_processamento_normal(self):
-        # Implementação
-        pass
-    
-    def test_i02_processamento_anomalia(self):
-        # Implementação
-        pass
 ```
 
 ## Critérios de Aceitação
@@ -563,9 +472,4 @@ Para cada cenário de teste, considerar aprovado quando:
    - Valores calculados com precisão
    - Campos corretos no DynamoDB
    - Tipos de dados adequados (Decimal para números)
-
-3. **Integração**:
-   - Fluxo completo funcional
-   - Estado final do DynamoDB correto
-   - Alertas disparados quando necessário
 
