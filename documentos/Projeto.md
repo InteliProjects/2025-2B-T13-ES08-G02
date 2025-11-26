@@ -609,11 +609,15 @@ O fluxo operacional da nova arquitetura implementa os RNFs da seguinte maneira:
 
 O ponto de entrada é gerenciado inteiramente via **Terraform**, garantindo que a infraestrutura seja reproduzível.
 
-1.  **API Gateway (HTTP):** Exposto publicamente, configurado com CORS para aceitar requisições do Front-end.
+1.  **API Gateway (HTTP):** Exposto publicamente, configurado com CORS para aceitar requisições do Front-end/Simulador.
 2.  **Lambda `receive_data` (Node.js):**
-    * Utiliza o SDK da AWS (`@aws-sdk/client-dynamodb`) para alta performance.
-    * Recebe o corpo da requisição e estrutura o item para o formato do DynamoDB.
-    * **Mecanismo de Estado:** Define o estado inicial do log, garantindo que ele entre na fila de processamento da próxima etapa.
+    * Utiliza o AWS SDK v3 (`@aws-sdk/client-dynamodb` e `@aws-sdk/lib-dynamodb`) para alta performance.
+    * **Validação de Schema:** Valida campos obrigatórios (`source`, `event_type`, `timestamp`, `payload`) e formato de timestamp (ISO 8601).
+    * **Normalização:** Normaliza o timestamp para formato ISO 8601 padronizado.
+    * **Cálculo de Features Derivadas:** Calcula features enriquecidas (`is_night_operation`, `delta_budget_percent`, `delta_days`, `delta_progress`, `batch_size`, `entity_type`) baseadas nos dados do payload.
+    * **Estruturação:** Monta o objeto `log_data` normalizado com campos relevantes e features derivadas.
+    * **Persistência:** Usa `DynamoDBDocumentClient` com `PutCommand` para persistir no DynamoDB.
+    * **Mecanismo de Estado:** Define o estado inicial do log (`has_anomalies: { value: false, explanation: "Não processado" }`), garantindo que ele entre na fila de processamento da próxima etapa.
 
 ### Etapa 2: Mecanismo de Processamento Inteligente (Python + Layers)
 
@@ -648,26 +652,40 @@ O fechamento do ciclo de segurança ocorre através de notificação direta.
 ## 8.1 Testes e Validação dos Mecanismos
 ### Teste 01
 
-&emsp;Os testes são executados como testes de integração (E2E) a partir de um script local (`pytest`) que interage com a infraestrutura AWS implantada.
+&emsp;Os testes são executados como testes de integração (E2E) a partir de um script local (`pytest` ou `node`) que interage com a infraestrutura AWS implantada.
 
 | ID | Cenário de Teste / tática arquitetural | Componente(s) Alvo | Parâmetros de Entrada (Input) | Critérios de Aceitação (Saída Esperada) |
 | :--- | :--- | :--- | :--- | :--- |
-| **T01** | **Caminho Feliz (Ingestão centralizada via API)** | API-GW, Lambda, DynamoDB | Um JSON válido (ex: `source: "test_miro"`), contendo `project_id` e `payload`. | 1. A API retorna **HTTP Status `201 Created`**.<br>2. O corpo da resposta contém um `log_id` válido.<br>3. O script de teste (`boto3`) **encontra** o item no DynamoDB usando esse `log_id`.<br>4. O item no DynamoDB tem `has_anomalies.value` definido como `False`. |
-| **T02** | **Validação de Schema (Log centralizado e consultável)** | API-GW, Lambda | Um JSON inválido, faltando a chave obrigatória `payload`. | 1. A API retorna **HTTP Status `400 Bad Request`**.<br>2. O corpo da resposta contém uma mensagem de erro.<br>3. Nenhum novo item é persistido no DynamoDB. |
-| **T03** | **Conversão de Tipo (Ingestão centralizada via API)** | Lambda, DynamoDB | Um JSON válido contendo números `float` (ex: `spi: 0.85`, `progress: 45.5`). | 1. A API retorna **HTTP Status `201 Created`**.<br>2. O item é persistido no DynamoDB com sucesso, provando que a Lambda converteu `float` para `Decimal` (um requisito do DynamoDB). |
+| **T01** | **Caminho Feliz (Ingestão centralizada via API)** | API-GW, Lambda, DynamoDB | Um JSON válido no formato canônico contendo `source: "miro"` ou `"sharepoint"`, `event_type`, `timestamp` (ISO 8601), `payload` (objeto), e opcionalmente `project_id` e `user_id`. | 1. A API retorna **HTTP Status `201 Created`**.<br>2. O corpo da resposta contém um `log_id` (UUID) e `timestamp` normalizado.<br>3. O script de teste (`boto3` ou AWS SDK) **encontra** o item no DynamoDB usando esse `log_id`.<br>4. O item no DynamoDB tem `has_anomalies.value` definido como `False` e `has_anomalies.explanation` como `"Não processado"`.<br>5. O campo `log_data` contém as features derivadas calculadas (ex: `is_night_operation`, `delta_budget_percent`, `delta_days`, `delta_progress`). |
+| **T02** | **Validação de Schema (Log centralizado e consultável)** | API-GW, Lambda | Um JSON inválido, faltando chaves obrigatórias (`source`, `event_type`, `timestamp` ou `payload`). | 1. A API retorna **HTTP Status `400 Bad Request`**.<br>2. O corpo da resposta contém uma mensagem de erro descritiva indicando qual campo está ausente ou inválido.<br>3. Nenhum novo item é persistido no DynamoDB. |
+| **T03** | **Validação de Source (Filtro de origem)** | API-GW, Lambda | Um JSON com `source` inválido (ex: `"outro_sistema"` ao invés de `"miro"` ou `"sharepoint"`). | 1. A API retorna **HTTP Status `400 Bad Request`**.<br>2. A mensagem de erro indica que `source` deve ser `"miro"` ou `"sharepoint"`.<br>3. Nenhum novo item é persistido no DynamoDB. |
+| **T04** | **Validação de Timestamp (Formato ISO 8601)** | API-GW, Lambda | Um JSON com `timestamp` em formato inválido (ex: `"19/11/2025"` ao invés de ISO 8601). | 1. A API retorna **HTTP Status `400 Bad Request`**.<br>2. A mensagem de erro indica que o `timestamp` deve estar no formato ISO 8601.<br>3. Nenhum novo item é persistido no DynamoDB. |
+| **T05** | **Cálculo de Features Derivadas (Normalização e Enriquecimento)** | Lambda, DynamoDB | Um JSON válido contendo dados que permitem cálculo de features (ex: `payload.budget_old` e `payload.budget_new`, `payload.deadline_old` e `payload.deadline_new`, `payload.progress_old` e `payload.progress_new`). | 1. A API retorna **HTTP Status `201 Created`**.<br>2. O item é persistido no DynamoDB com sucesso.<br>3. O campo `log_data` contém as features derivadas calculadas corretamente (ex: `delta_budget_percent`, `delta_days`, `delta_progress`).<br>4. O campo `is_night_operation` é calculado baseado no timestamp (00h-05h horário de São Paulo). |
 
 
-#### Componente 1: AWS Lambda (`ingest_pmo_logs_lambda`)
+#### Componente 1: AWS Lambda (`receive_data`)
 
-* **Especificação:** Uma função Python 3.11 acionada pelo API Gateway.
+* **Especificação:** Uma função Node.js (CommonJS) acionada pelo API Gateway, utilizando AWS SDK v3 (`@aws-sdk/client-dynamodb` e `@aws-sdk/lib-dynamodb`).
 * **Codificação (Lógica):**
-    1.  Recebe o corpo (body) da requisição HTTP.
-    2.  **Validação (T02):** Verifica se as chaves `source` e `payload` existem. Se não, retorna um `statusCode 400`.
-    3.  **Transformação (T03):** Usa `json.loads(body, parse_float=Decimal)` para converter automaticamente todos os números `float` do JSON para o tipo `Decimal`, prevenindo o erro de "Float types not supported" do DynamoDB.
-    4.  **Enriquecimento (T01):** Gera um `log_id` (via `uuid.uuid4()`), captura o `timestamp`, e adiciona o objeto padrão `has_anomalies: { 'value': False, 'explanation': 'Não processado' }`.
-    5.  **Carregamento (T01):** Usa `boto3` para executar um `table.put_item()` no DynamoDB.
-    6.  Retorna `statusCode 201` com o `log_id` no corpo da resposta.
-* **Aderência:** Este componente cumpre perfeitamente o papel de "Middleware de Ingestão e Formatação" no diagrama de arquitetura.
+    1.  Recebe o corpo (body) da requisição HTTP do API Gateway (string JSON ou objeto).
+    2.  **Validação de Schema (T02, T03, T04):** Valida campos obrigatórios:
+        * `source`: Deve ser string e estar entre `"miro"` ou `"sharepoint"` (case-insensitive).
+        * `event_type`: Deve ser string não vazia.
+        * `timestamp`: Deve ser string no formato ISO 8601 (validado via regex).
+        * `payload`: Deve ser um objeto.
+        * Campos opcionais: `project_id`, `user_id`.
+        * Retorna `statusCode 400` com mensagem de erro descritiva se validação falhar.
+    3.  **Normalização de Timestamp (T05):** Converte o timestamp para formato ISO 8601 padronizado usando `Date.toISOString()`, garantindo consistência temporal.
+    4.  **Cálculo de Features Derivadas (T05):** Calcula features enriquecidas para análise posterior:
+        * `is_night_operation`: Boolean indicando se a operação ocorreu entre 00h-05h (horário de São Paulo/UTC-3).
+        * `delta_budget_percent`: Variação percentual do orçamento (se `payload.budget_old` e `payload.budget_new` estiverem presentes).
+        * `delta_days`: Diferença em dias entre deadlines (se `payload.deadline_old` e `payload.deadline_new` estiverem presentes).
+        * `delta_progress`: Diferença de progresso (se `payload.progress_old` e `payload.progress_new` estiverem presentes).
+        * `batch_size` e `entity_type`: Para eventos de `mass_delete`.
+    5.  **Enriquecimento (T01):** Gera um `log_id` único via `randomUUID()` (crypto), normaliza o timestamp, e adiciona o objeto padrão `has_anomalies: { value: false, explanation: "Não processado" }`.
+    6.  **Carregamento (T01):** Usa `DynamoDBDocumentClient` com `PutCommand` para persistir o item no DynamoDB.
+    7.  Retorna `statusCode 201` com `log_id` e `timestamp` no corpo da resposta.
+* **Aderência:** Este componente cumpre perfeitamente o papel de "Middleware de Ingestão, Validação, Normalização e Enriquecimento" no diagrama de arquitetura, preparando os dados para análise posterior pela Lambda `process_data`.
 
 #### Componente 2: Amazon API Gateway
 
@@ -688,45 +706,51 @@ O fechamento do ciclo de segurança ocorre através de notificação direta.
 
 #### Componentes Testados
 
-1.  **AWS API Gateway:** Endpoint REST para receber os logs.
-2.  **AWS Lambda (`ingest_pmo_logs_lambda`):** Função de validação, formatação (float $\to$ decimal) e ingestão.
-3.  **Amazon DynamoDB (`logs_pmo_metro`):** Banco de dados NoSQL de armazenamento.
-4.  **Boto3 (Local):** Usado pelo `pytest` para se conectar ao DynamoDB e verificar se os dados foram persistidos corretamente.
+1.  **AWS API Gateway:** Endpoint REST HTTP para receber os logs no formato canônico.
+2.  **AWS Lambda (`receive_data`):** Função Node.js de validação de schema, normalização de timestamp, cálculo de features derivadas e ingestão no DynamoDB.
+3.  **Amazon DynamoDB (`logs_pmo_metro`):** Banco de dados NoSQL de armazenamento com schema flexível para `log_data`.
+4.  **AWS SDK v3 (Local):** Usado pelos testes para se conectar ao DynamoDB e verificar se os dados foram persistidos corretamente. Alternativamente, pode-se usar `boto3` (Python) ou `@aws-sdk/client-dynamodb` (Node.js).
 
 ---
 
 ### Pré-requisitos para Executar os Testes
 
-Antes de rodar `pytest`, seu ambiente local precisa estar configurado:
+Antes de rodar os testes, seu ambiente local precisa estar configurado:
 
-1.  **Infraestrutura AWS Implantada:** A tabela DynamoDB, a função Lambda e o API Gateway devem estar criados e implantados na sua conta AWS.
-2.  **Bibliotecas Python:** Instale as dependências de teste:
+1.  **Infraestrutura AWS Implantada:** A tabela DynamoDB (`logs_pmo_metro`), a função Lambda (`receive_data`) e o API Gateway devem estar criados e implantados na sua conta AWS.
+2.  **Bibliotecas de Teste:**
+    * **Para testes Python:** Instale as dependências:
     ```bash
     pip install pytest requests boto3
     ```
+    * **Para testes Node.js:** Instale as dependências:
+      ```bash
+      npm install --save-dev @aws-sdk/client-dynamodb @aws-sdk/lib-dynamodb axios
+      ```
 3.  **Credenciais AWS (Obrigatório):** Os testes falharão com `UnrecognizedClientException` se suas credenciais não estiverem configuradas.
     * Execute `aws configure` no seu terminal.
-    * Forneça um `AWS Access Key ID` e `AWS Secret Access Key` válidos. Certifique-se de que o usuário IAM associado tenha permissão de `dynamodb:GetItem` para a tabela.
+    * Forneça um `AWS Access Key ID` e `AWS Secret Access Key` válidos. Certifique-se de que o usuário IAM associado tenha permissões de `dynamodb:GetItem` e `dynamodb:PutItem` para a tabela `logs_pmo_metro`.
 
 ### Como Executar os Testes
 
-1.  No arquivo `testes/teste-01.py`, atualize a variável global `API_URL` com o endpoint do seu API Gateway.
+1.  No arquivo de teste (ex: `testes/teste-01.py` ou `src/testes/teste_logs_ingestion/teste-gerador-lambda.js`), atualize a variável global `API_URL` com o endpoint do seu API Gateway.
 
-2.  Execute o `pytest` a partir da raiz do projeto:
-
+2.  Execute os testes:
+    * **Python:**
     ```bash
     pytest -v testes/
     ```
+    * **Node.js:**
+      ```bash
+      node src/testes/teste_logs_ingestion/teste-gerador-lambda.js
+      ```
 
-3.  **Saída Esperada:** Você deve ver 3 testes passando (`PASSED`), confirmando que a arquitetura de ingestão está 100% funcional.
-
-    ```
-    ============================= test session starts ==============================
-    testes/teste-01.py::test_t01_integridade_caminho_feliz PASSED
-    testes/teste-01.py::test_t02_validacao_schema PASSED
-    testes/teste-01.py::test_t03_tipagem_numerica PASSED
-    ============================== 3 passed in 3.50s ===============================
-    ```
+3.  **Saída Esperada:** Você deve ver os testes passando (`PASSED`), confirmando que a arquitetura de ingestão está 100% funcional. Os testes validam:
+    * Ingestão bem-sucedida com geração de `log_id` e cálculo de features derivadas
+    * Validação de schema rejeitando payloads inválidos
+    * Validação de `source` aceitando apenas `"miro"` ou `"sharepoint"`
+    * Validação de formato de timestamp ISO 8601
+    * Cálculo correto de features derivadas (delta_budget_percent, delta_days, delta_progress, is_night_operation)
 
 ---
 
@@ -1071,198 +1095,233 @@ _(Liste os ajustes realizados após os testes, indicando melhorias, critérios d
 
 ### 11.2.1 Resultados: Front-End / Gerador de Logs
 
+#### Objetivo
 
-### Objetivo
+Este documento descreve o sistema de testes integrados que validam o gerador de logs (`MetroLogGenerator`), a função Lambda de ingestão (`receive_data`) e a persistência de dados no DynamoDB. O arquivo `teste-gerador-lambda.js` executa testes end-to-end que cobrem todo o fluxo desde a geração de logs até a persistência no banco de dados.
 
-Este documento descreve o sistema de testes do simulador de logs do Miro, focando na validação da geração correta dos logs que simulam eventos do Miro (criação, atualização, movimento e deleção de cards).
+#### Objetivos dos Testes
 
-### Objetivos dos Testes
+1. **Validar a geração de logs**: Garantir que o `MetroLogGenerator` gera logs válidos no formato canônico esperado pela Lambda
+2. **Validar envio para Lambda**: Verificar que os logs são enviados corretamente via API Gateway e processados pela Lambda `receive_data`
+3. **Validar validação de schema**: Testar que a Lambda rejeita payloads inválidos com mensagens de erro apropriadas
+4. **Validar persistência no DynamoDB**: Confirmar que os dados são persistidos corretamente na tabela `logs_pmo_metro`
+5. **Validar cálculo de features derivadas**: Verificar que features como `delta_budget_percent`, `is_night_operation`, `batch_size` são calculadas corretamente
 
-1. **Validar a geração de logs**: Garantir que todos os tipos de logs são gerados com estrutura e dados corretos
-2. **Verificar consistência de dados**: Assegurar que IDs, timestamps e estruturas seguem padrões esperados
-3. **Testar endpoints da API**: Validar que as rotas respondem corretamente e retornam erros apropriados
-4. **Validar serviços auxiliares**: Verificar funcionamento do serviço de webhook
+#### Estrutura de Testes
 
-### Estrutura de Testes
-
-Os testes estão organizados na pasta `backend/src/__tests__/`:
+Os testes estão organizados no arquivo `src/testes/teste_logs_ingestion/teste-gerador-lambda.js` e executam 7 testes sequenciais:
 
 ```
-backend/
-  src/
-    __tests__/
-      ├── MiroLogGenerator.test.js    # Testes do gerador de logs (FOCO PRINCIPAL)
-      ├── logRoutes.test.js           # Testes das rotas da API
-      └── WebhookService.test.js       # Testes do serviço de webhook
+src/testes/teste_logs_ingestion/
+  ├── teste-gerador-lambda.js    # Script principal de testes E2E
+  └── README_TESTE.md            # Documentação detalhada dos testes
 ```
 
-### Dependências de Teste
+#### Pré-requisitos
 
-- **Jest**: Framework de testes JavaScript
-- **Supertest**: Biblioteca para testar APIs HTTP
-- **axios** (mockado): Para testar chamadas HTTP sem fazer requisições reais
+**1. Infraestrutura AWS Implantada:**
 
-### Tipos de Testes
+Certifique-se de que a infraestrutura está implantada via Terraform:
+- ✅ Tabela DynamoDB (`logs_pmo_metro`)
+- ✅ Função Lambda (`projeto_receive_data`)
+- ✅ API Gateway HTTP com endpoint `/logs` (api-projeto-auditoria)
 
-#### 1. Testes do Gerador de Logs (`MiroLogGenerator.test.js`)
-
-**Foco**: Validação da criação de logs do Miro
-
-##### Testes de Funções Auxiliares
-
-- `generateId()`: Verifica geração de IDs no formato `3458764XXXXXXXXX`
-- `generateUserId()`: Verifica geração de User IDs no formato `3074457XXXXXXXXX`
-- `getTimestamp()`: Valida geração de timestamps ISO válidos
-
-##### Testes de Geração de Logs
-
-- **`generateCreatedLog()`**:
-
-  - Valida estrutura completa do log de criação
-  - Verifica propriedades obrigatórias (event, timestamp, board_id, user_id, item)
-  - Valida dados do item (id, type, data, position, geometry)
-  - Garante que cada log gerado é único
-
-- **`generateUpdatedLog()`**:
-
-  - Valida estrutura do log de atualização
-  - Verifica objeto `changes` com old/new values
-  - Valida campos de status e descrição
-
-- **`generateMovedLog()`**:
-
-  - Valida estrutura do log de movimento
-  - Verifica posições old e new
-  - Garante que as posições são números válidos
-
-- **`generateDeletedLog()`**:
-  - Valida estrutura do log de deleção
-  - Verifica campos deleted_at e deleted_by
-
-##### Testes de Consistência
-
-- Valida que todos os logs usam o mesmo `board_id` fixo
-- Verifica que todos os timestamps são válidos e parseáveis
-
-#### 2. Testes das Rotas da API (`logRoutes.test.js`)
-
-**Foco**: Validação dos endpoints HTTP
-
-##### Health Check
-
-- `GET /api/health`: Retorna status ok com timestamp
-
-##### Geração de Logs
-
-- `POST /api/generate-log`:
-  - Testa todos os tipos de eventos (created, updated, moved, deleted)
-  - Valida resposta de sucesso
-  - Testa erro para tipo inválido
-  - Testa erro quando eventType não é fornecido
-
-##### Envio de Logs
-
-- `POST /api/send-log`:
-  - Valida erro quando webhookUrl não é fornecido
-  - Valida erro para tipo de evento inválido
-
-##### Envio em Lote
-
-- `POST /api/send-batch`:
-  - Valida erro quando webhookUrl não é fornecido
-  - Valida erro quando logs não é um array
-  - Valida erro quando logs está vazio
-
-##### Workflow
-
-- `POST /api/simulate-workflow`:
-  - Valida erro quando webhookUrl não é fornecido
-
-#### 3. Testes do Serviço de Webhook (`WebhookService.test.js`)
-
-**Foco**: Validação do envio de logs para webhooks
-
-- Testa geração de assinatura
-- Testa envio bem-sucedido
-- Testa retry em caso de falha
-- Valida headers HTTP corretos
-
-### Como Executar os Testes
-
-#### Instalar Dependências
+**2. Obter a URL do API Gateway:**
 
 ```bash
-cd src/miro-log-simulator/backend
+cd terraform
+terraform output url_api
+```
+
+**Importante:** Existem dois API Gateways na conta AWS:
+- **`api-projeto-auditoria`** → Este é o correto para a Lambda `receive_data` (rota: `/logs`)
+- **`events-api`** → Outro API Gateway (rota: `/events`), usado para outras funcionalidades
+
+**3. Configurar Credenciais AWS:**
+
+```bash
+aws configure
+```
+
+O usuário IAM deve possuir permissões para:
+- `dynamodb:GetItem`
+- `dynamodb:PutItem`
+- `dynamodb:Query`
+- `dynamodb:Scan`
+
+**4. Instalar Dependências Node.js:**
+
+```bash
+cd lambdas/receive_data
 npm install
 ```
 
-#### Executar Todos os Testes
+Isso instalará:
+- `@aws-sdk/client-dynamodb`
+- `@aws-sdk/lib-dynamodb`
 
+#### Testes Executados
+
+O script executa os seguintes 7 testes na ordem:
+
+**Teste 1: Validação do Gerador de Logs ✅**
+- Verifica se o `MetroLogGenerator` gera logs válidos
+- Testa diferentes tipos de eventos (orçamento, cronograma, delete em massa)
+- Valida estrutura dos logs gerados
+
+**Teste 2: Envio para Lambda (Caminho Feliz) ✅**
+- Gera um log de orçamento normal
+- Envia para a Lambda via API Gateway
+- Verifica resposta HTTP 201 com `log_id` e `timestamp`
+
+**Teste 3: Validação de Schema (Payload Inválido) ✅**
+- Envia um payload sem campos obrigatórios
+- Verifica que a Lambda retorna HTTP 400 com mensagem de erro apropriada
+
+**Teste 4: Verificação de Persistência no DynamoDB ✅**
+- Envia um log e aguarda 2 segundos
+- Busca o item no DynamoDB usando `log_id` e `timestamp`
+- Valida estrutura do item (log_id, timestamp, log_data, has_anomalies)
+- Verifica que os campos normalizados correspondem ao payload original
+
+**Teste 5: Features Derivadas (Delta Budget) ✅**
+- Gera um log com alteração de orçamento
+- Verifica que `delta_budget_percent` foi calculado corretamente
+- Compara valor calculado com valor esperado (tolerância de 0.01%)
+
+**Teste 6: Operação Noturna (Horário Suspeito) ✅**
+- Gera um log em horário noturno (00h-05h)
+- Verifica que `is_night_operation` foi calculado como `true`
+- Valida detecção de horário suspeito
+
+**Teste 7: Delete em Massa (Batch Size) ✅**
+- Gera um log de exclusão em massa
+- Verifica que `batch_size` foi calculado corretamente
+- Valida campo `entity_type`
+
+#### Como Executar os Testes
+
+**Opção 1: Configurar Variáveis de Ambiente (Recomendado)**
+
+**Linux/Mac:**
 ```bash
-npm test
+# A partir da raiz do projeto
+export NODE_PATH="$(pwd)/lambdas/receive_data/node_modules:${NODE_PATH:-}"
+export API_GATEWAY_URL="https://xxxxx.execute-api.us-east-2.amazonaws.com/logs"
+export TABLE_NAME="logs_pmo_metro"
+export AWS_REGION="us-east-2"
+
+node src/testes/teste_logs_ingestion/teste-gerador-lambda.js
 ```
 
-#### Executar Testes em Modo Watch (desenvolvimento)
+**Windows (PowerShell):**
+```powershell
+# A partir da raiz do projeto
+$env:NODE_PATH="$PWD\lambdas\receive_data\node_modules;$env:NODE_PATH"
+$env:API_GATEWAY_URL="https://xxxxx.execute-api.us-east-2.amazonaws.com/logs"
+$env:TABLE_NAME="logs_pmo_metro"
+$env:AWS_REGION="us-east-2"
 
-```bash
-npm run test:watch
+node src/testes/teste_logs_ingestion/teste-gerador-lambda.js
 ```
 
-#### Executar Testes com Cobertura
+**Opção 2: Editar o Arquivo de Teste**
 
-```bash
-npm run test:coverage
+O arquivo já vem com a URL padrão configurada. Se precisar alterar, edite o arquivo `teste-gerador-lambda.js` e modifique as constantes no início:
+
+```javascript
+const API_GATEWAY_URL = process.env.API_GATEWAY_URL || 'https://m9o2lwkkx5.execute-api.us-east-2.amazonaws.com/logs';
+const TABLE_NAME = process.env.TABLE_NAME || 'logs_pmo_metro';
+const AWS_REGION = process.env.AWS_REGION || 'us-east-2';
 ```
 
-### Cobertura de Testes
+#### Saída Esperada
 
-Os testes cobrem:
+Ao executar com sucesso, você verá:
 
--  **100%** das funções do `MiroLogGenerator`
--  **100%** dos tipos de logs (created, updated, moved, deleted)
--  **Principais rotas** da API (health, generate-log, send-log, send-batch, simulate-workflow)
--  **Validações de erro** e casos de borda
--  **Serviço de webhook** (com mocks)
+```
+╔═══════════════════════════════════════════════════════════╗
+║                                                           ║
+║      TESTE INTEGRADO: GERADOR + LAMBDA + DYNAMODB        ║
+║                                                           ║
+╚═══════════════════════════════════════════════════════════╝
 
-### O que os Testes Validam
+📋 CONFIGURAÇÕES:
+  • API Gateway URL: https://xxxxx.execute-api.us-east-2.amazonaws.com/logs
+  • DynamoDB Table: logs_pmo_metro
+  • AWS Region: us-east-2
 
-#### Estrutura de Dados
+============================================================
+🧪 TESTE 1: Validação do Gerador de Logs
+============================================================
+  ✓ Log de orçamento gerado corretamente
+  ✓ Log de cronograma gerado corretamente
+  ✓ Log de delete em massa gerado corretamente
+  ✓ Log aleatório gerado corretamente
+✅ PASSOU: Validação do Gerador de Logs
 
-- Presença de todas as propriedades obrigatórias
-- Tipos corretos de dados (strings, números, objetos)
-- Formato de IDs e timestamps
+[... outros testes ...]
 
-#### Lógica de Negócio
+╔═══════════════════════════════════════════════════════════╗
+║                                                           ║
+║                      RESUMO DOS TESTES                    ║
+║                                                           ║
+╚═══════════════════════════════════════════════════════════╝
 
-- Geração de IDs únicos
-- Timestamps válidos e parseáveis
-- Board ID fixo em todos os logs
-- Estrutura específica para cada tipo de evento
+📊 Total de testes: 7
+✅ Testes que passaram: 7
+❌ Testes que falharam: 0
 
-#### API REST
+🎉 TODOS OS TESTES PASSARAM!
+```
 
-- Status codes corretos (200, 400, 500)
-- Mensagens de erro apropriadas
-- Validação de parâmetros obrigatórios
-- Estrutura de resposta consistente
+#### O que os Testes Validam
 
-### Foco Principal
+**1. Geração de Logs:**
+- Estrutura completa dos logs (source, event_type, timestamp, payload)
+- Tipos de eventos diferentes (orçamento, cronograma, delete em massa)
+- Consistência de dados e formatos
 
-O sistema de testes foi desenvolvido com **foco na geração de logs**, que é a funcionalidade core do simulador. Os testes garantem que:
+**2. Integração com Lambda:**
+- Envio via API Gateway HTTP POST
+- Resposta HTTP 201 com log_id e timestamp
+- Validação de schema rejeitando payloads inválidos
 
-1. Cada tipo de log é gerado corretamente
-2. Os dados são consistentes e válidos
-3. A estrutura corresponde ao formato esperado do Miro
-4. Os logs são únicos e não duplicados
+**3. Persistência no DynamoDB:**
+- Estrutura do item (log_id, timestamp, log_data, has_anomalies)
+- Campos normalizados correspondem ao payload original
+- Estado inicial correto (has_anomalies.value = false)
 
-#### Manutenção
+**4. Features Derivadas:**
+- `delta_budget_percent`: Cálculo correto da variação percentual de orçamento
+- `is_night_operation`: Detecção de operações em horário noturno (00h-05h)
+- `batch_size` e `entity_type`: Campos preenchidos para delete em massa
 
-Para adicionar novos testes:
+#### Troubleshooting
 
-1. Crie arquivo `*.test.js` na pasta `__tests__/`
-2. Use a estrutura `describe()` e `test()` do Jest
-3. Execute `npm test` para validar
-4. Atualize, em seguida, esta documentação caso necessário
+**Erro: "API_GATEWAY_URL não configurada"**
+- Solução: Configure a variável de ambiente conforme mostrado acima
+
+**Erro: "UnrecognizedClientException" ou "Access Denied"**
+- Solução: Verifique credenciais AWS: `aws sts get-caller-identity`
+
+**Erro: "Item não encontrado no DynamoDB"**
+- Causas: Tabela não existe, nome incorreto, atraso na propagação, região incorreta
+
+**Erro: "Status code esperado: 201, recebido: 500"**
+- Solução: Verifique logs da Lambda no CloudWatch, variável de ambiente `TABLE_NAME`, permissões IAM
+
+**Erro: "Cannot find module '@aws-sdk/client-dynamodb'"**
+- Solução: Instale dependências em `lambdas/receive_data` e configure `NODE_PATH`
+
+#### Foco Principal
+
+O sistema de testes foi desenvolvido com **foco na validação end-to-end** do fluxo completo de ingestão de logs. Os testes garantem que:
+
+1. O gerador de logs (`MetroLogGenerator`) produz logs válidos no formato canônico
+2. A Lambda `receive_data` valida, normaliza e enriquece os dados corretamente
+3. Os dados são persistidos no DynamoDB com estrutura e features derivadas corretas
+4. A integração entre componentes funciona de forma confiável e resiliente
 
 
 ### 11.2.2 Resultados: Componente ReceiveData (Ingestão)
