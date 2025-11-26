@@ -84,7 +84,7 @@ Isso instalará:
 - `@aws-sdk/client-dynamodb`
 - `@aws-sdk/lib-dynamodb`
 
-**Importante:** O teste precisa ser executado a partir da raiz do projeto ou da pasta `src/testes/teste-01` para que os caminhos relativos funcionem corretamente.
+**Importante:** O teste precisa ser executado a partir da raiz do projeto ou da pasta `src/testes/teste_logs_ingestion` para que os caminhos relativos funcionem corretamente.
 
 ## 🚀 Como Executar os Testes
 
@@ -100,13 +100,13 @@ export API_GATEWAY_URL="https://m9o2lwkkx5.execute-api.us-east-2.amazonaws.com/l
 export TABLE_NAME="logs_pmo_metro"
 export AWS_REGION="us-east-2"
 
-node src/testes/teste-01/teste-gerador-lambda.js
+node src/testes/teste_logs_ingestion/teste-gerador-lambda.js
 ```
 
 Ou:
 
 ```bash
-cd src/testes/teste-01
+cd src/testes/teste_logs_ingestion
 export API_GATEWAY_URL="https://xxxxx.execute-api.us-east-2.amazonaws.com/logs"
 export TABLE_NAME="logs_pmo_metro"
 export AWS_REGION="us-east-2"
@@ -122,13 +122,13 @@ $env:API_GATEWAY_URL="https://xxxxx.execute-api.us-east-2.amazonaws.com/logs"
 $env:TABLE_NAME="logs_pmo_metro"
 $env:AWS_REGION="us-east-2"
 
-node src/testes/teste-01/teste-gerador-lambda.js
+node src/testes/teste_logs_ingestion/teste-gerador-lambda.js
 ```
 
 Ou:
 
 ```powershell
-cd src/testes/teste-01
+cd src/testes/teste_logs_ingestion
 $env:NODE_PATH="$PSScriptRoot\..\..\..\lambdas\receive_data\node_modules;$env:NODE_PATH"
 $env:API_GATEWAY_URL="https://xxxxx.execute-api.us-east-2.amazonaws.com/logs"
 $env:TABLE_NAME="logs_pmo_metro"
@@ -145,13 +145,13 @@ set API_GATEWAY_URL=https://m9o2lwkkx5.execute-api.us-east-2.amazonaws.com/logs
 set TABLE_NAME=logs_pmo_metro
 set AWS_REGION=us-east-2
 
-node src\testes\teste-01\teste-gerador-lambda.js
+node src\testes\teste_logs_ingestion\teste-gerador-lambda.js
 ```
 
 Ou:
 
 ```cmd
-cd src\testes\teste-01
+cd src\testes\teste_logs_ingestion
 set API_GATEWAY_URL=https://xxxxx.execute-api.us-east-2.amazonaws.com/logs
 set TABLE_NAME=logs_pmo_metro
 set AWS_REGION=us-east-2
@@ -299,14 +299,14 @@ npm install
 ```bash
 export NODE_PATH=$NODE_PATH:$(pwd)/lambdas/receive_data/node_modules
 export API_GATEWAY_URL="https://xxxxx.execute-api.us-east-2.amazonaws.com/logs"
-node src/testes/teste-01/teste-gerador-lambda.js
+node src/testes/teste_logs_ingestion/teste-gerador-lambda.js
 ```
 
 **Windows (PowerShell):**
 ```powershell
 $env:NODE_PATH="$PWD\lambdas\receive_data\node_modules"
 $env:API_GATEWAY_URL="https://xxxxx.execute-api.us-east-2.amazonaws.com/logs"
-node src\testes\teste-01\teste-gerador-lambda.js
+node src\testes\teste_logs_ingestion\teste-gerador-lambda.js
 ```
 
 **Alternativa:** Você também pode criar um link simbólico ou copiar `node_modules` para a pasta de testes, mas a solução acima é mais limpa.
