@@ -81,15 +81,16 @@ def lambda_handler(event, context):
             {json.dumps(log_data, default=str)}
 
             REGRAS DE ANOMALIA:
-            1. Alterações em 'target_value' > 50% são suspeitas.
-            2. Mudanças de cronograma ('deadline') para datas passadas.
-            3. Exclusão de tabelas ou dados estratégicos.
-            4. Textos sem sentido ou corrompidos.
+            - Alterações realizadas de madrugada ("is_night_operation" igual a "true")
+            - Alteração no campo de orçamento (budget) para um valor 50% maior ou menor
+            - Mudanças no prazo de um projeto (deadline) para datas passadas
+            - Delete em massa de cards por um usuário
+            - Delete em massa de files por um usuário
 
             Responda APENAS um JSON neste formato:
             {{
-                "is_anomaly": true/false,
-                "reason": "Explicação curta do motivo"
+                "value": true/false,
+                "explanation": "Explicação curta do motivo"
             }}
             """
 
