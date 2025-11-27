@@ -1,0 +1,15 @@
+{
+  "name": "lambda-receive-data",
+  "version": "1.0.0",
+  "description": "Lambda de ingestão de logs do PMO Metrô - filtra campos relevantes, calcula features derivadas e grava no DynamoDB",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.654.0",
+    "@aws-sdk/lib-dynamodb": "^3.654.0"
+  }
+}
+
