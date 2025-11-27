@@ -14,3 +14,5 @@
 # Builds
 *.zip
 infra/terraform/zips/
+
+**/node_modules/
