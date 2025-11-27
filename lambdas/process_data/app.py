@@ -53,6 +53,26 @@ def _scan_pending_logs(table):
 
     return items
 
+def _get_last_5_logs(table):
+    """
+    Busca os últimos 5 logs registrados no banco, ordenados por timestamp (descendente).
+    """
+    try:
+        response = table.scan(
+            Limit=1000  # Busca mais registros para garantir que temos dados suficientes
+        )
+        items = response.get('Items', [])
+        
+        # Ordena por timestamp decrescente e pega os 5 mais recentes
+        sorted_items = sorted(items, key=lambda x: x.get('timestamp', ''), reverse=True)
+        last_5 = sorted_items[:5]
+        
+        logger.info(f"Recuperados {len(last_5)} logs recentes para contexto.")
+        return last_5
+    except Exception as e:
+        logger.error(f"Erro ao buscar últimos logs: {str(e)}")
+        return []
+
 def lambda_handler(event, context):
     logger.info(f"Iniciando processamento na tabela: {TABLE_NAME}")
     
@@ -62,7 +82,10 @@ def lambda_handler(event, context):
     table = dynamodb.Table(TABLE_NAME)
 
     try:
-        # 1. Busca apenas logs pendentes
+        # 1. Busca os últimos 5 logs para contexto
+        last_5_logs = _get_last_5_logs(table)
+        
+        # 2. Busca apenas logs pendentes
         items = _scan_pending_logs(table)
         logger.info(f"Encontrados {len(items)} logs pendentes para análise.")
 
@@ -73,12 +96,25 @@ def lambda_handler(event, context):
             timestamp = item.get('timestamp')
             log_data = item.get('log_data', {})
 
-            # 2. Monta o Prompt para o Gemini
+            # 3. Formata os últimos 5 logs para contexto
+            contexto_logs = []
+            for hist_log in last_5_logs:
+                contexto_logs.append({
+                    "log_id": hist_log.get('log_id'),
+                    "timestamp": hist_log.get('timestamp'),
+                    "log_data": hist_log.get('log_data', {}),
+                    "has_anomalies": hist_log.get('has_anomalies', {})
+                })
+
+            # 4. Monta o Prompt para o Gemini
             prompt = f"""
             Analise este log de auditoria do Metrô (Sistema PMO).
             
-            DADOS DO LOG:
+            DADOS DO LOG ATUAL:
             {json.dumps(log_data, default=str)}
+
+            CONTEXTO - ÚLTIMOS 5 LOGS REGISTRADOS:
+            {json.dumps(contexto_logs, default=str, indent=2)}
 
             REGRAS DE ANOMALIA:
             - Alterações realizadas de madrugada ("is_night_operation" igual a "true")
@@ -87,6 +123,8 @@ def lambda_handler(event, context):
             - Delete em massa de cards por um usuário
             - Delete em massa de files por um usuário
 
+            Considere os logs anteriores para identificar padrões anômalos ou comportamentos suspeitos repetidos.
+            
             Responda APENAS um JSON neste formato:
             {{
                 "value": true/false,
@@ -94,7 +132,7 @@ def lambda_handler(event, context):
             }}
             """
 
-            # 3. Chama o Gemini
+            # 5. Chama o Gemini
             response = client.models.generate_content(
                 model="gemini-2.0-flash", # Ou gemini-1.5-flash
                 contents=prompt,
@@ -106,21 +144,21 @@ def lambda_handler(event, context):
             # Parse da resposta
             try:
                 result = json.loads(response.text)
-                is_anomaly = result.get("is_anomaly", False)
-                reason = result.get("reason", "Análise concluída.")
+                value = result.get("value", False)
+                explanation = result.get("explanation", "Análise concluída.")
             except json.JSONDecodeError:
                 logger.error(f"Erro ao decodificar JSON do Gemini para log {log_id}")
                 continue
 
-            logger.info(f"Log {log_id}: Anomalia? {is_anomaly}. Motivo: {reason}")
+            logger.info(f"Log {log_id}: Anomalia? {value}. Motivo: {explanation}")
 
-            # 4. Se for anomalia (ou se quisermos atualizar que foi processado mesmo sendo false)
+            # 6. Se for anomalia (ou se quisermos atualizar que foi processado mesmo sendo false)
             # Aqui vamos atualizar o status no DynamoDB
             
             # Definimos o novo estado
             new_has_anomalies = {
-                "value": is_anomaly,
-                "explanation": reason
+                "value": value,
+                "explanation": explanation
             }
 
             # Atualiza no Banco
@@ -135,13 +173,13 @@ def lambda_handler(event, context):
                 }
             )
 
-            if is_anomaly:
+            if value:
                 anomalias_detectadas += 1
                 
                 # Dispara e-mail apenas se for anomalia (opcional)
                 email_payload = {
                     "assunto": f"🚨 Anomalia Detectada no Log {log_id}",
-                    "mensagem": f"O sistema detectou: {reason}\nDados: {str(log_data)}",
+                    "mensagem": f"O sistema detectou: {explanation}\nDados: {str(log_data)}",
                     "destinatario": "pmo@empresa.com"
                 }
                 lambda_client.invoke(
