@@ -16,3 +16,4 @@
 infra/terraform/zips/
 
 **/node_modules/
+lambdas/receive_data/node_modules/
