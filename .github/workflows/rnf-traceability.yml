@@ -2,7 +2,7 @@ name: RNF Traceability Test
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "develop", "feat/automated-rnf1-tests" ]
   schedule:
     - cron: '0 */6 * * *'
   workflow_dispatch:
