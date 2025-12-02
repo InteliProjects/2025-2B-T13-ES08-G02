@@ -1527,7 +1527,49 @@ prompt = f"""
 ---
 
 # 12. Medição e Avaliação do Sistema Novo
-_(Descreva como as medições estruturais e comportamentais comprovam o aprimoramento arquitetural obtido.)_
+## 1. Medições Comportamentais (Dinâmicas)
+&emsp;Estas métricas avaliam o comportamento do sistema em tempo de execução, focando na performance de ingestão e na precisão da análise de IA.
+
+| Componente | Métrica (Indicador) | Descrição | Meta (SLO) | Ferramenta |
+| :--- | :--- | :--- | :--- | :--- |
+| **API Gateway + Lambda** | **Latência E2E (p95)** | Tempo total entre o envio do JSON e a confirmação de recebimento (HTTP 201), garantindo agilidade para o usuário final. | < 200ms | k6 / Postman |
+| **DynamoDB** | **Integridade de Escrita** | Validação binária se o payload persistido no banco é idêntico ao enviado, garantindo zero perda de dados na ingestão. | 100% Match | Script Pytest (Boto3) |
+| **IA (Gemini)** | **Acurácia de Detecção** | Capacidade do modelo em classificar corretamente logs normais versus anomalias (Precisão e Recall), minimizando falsos positivos. | > 90% | Matriz de Confusão (Pytest) |
+
+## 2. Medições Estruturais (Estáticas)
+&emsp;Estas métricas avaliam a saúde interna do projeto e a qualidade da implementação, utilizando métodos de coleta simplificados e diretos.
+
+### A. Qualidade e Padronização de Código (Linting)
+&emsp;Garante que o código fonte segue padrões rigorosos de desenvolvimento (PEP 8), facilitando a manutenção futura e reduzindo erros de sintaxe.
+* **Meta:** Nota > 8.0/10.
+* **Procedimento de Coleta:** Execução de analisador estático no código das Lambdas.
+```bash
+pylint lambdas/process_data/app.py
+```
+### B. Tamanho de Implantação (Deployability)
+&emsp;Avalia a eficiência do empacotamento. Em arquiteturas Serverless, funções menores iniciam mais rápido (Cold Start reduzido). Valida a estratégia de separar bibliotecas pesadas em Layers.
+
+- Meta: Pacote da função < 10 MB (garantindo agilidade no deploy e start).
+- Procedimento de Coleta: Verificação do tamanho do artefato gerado.
+
+```bash
+ls -lh lambdas/process_data/package.zip
+```
+
+### C. Nível de Automação da Infraestrutura (IaC)
+&emsp;Quantifica a maturidade da automação, comprovando que a infraestrutura é reprodutível e auditável, eliminando configurações manuais propensas a erro.
+
+- Meta: 100% dos recursos críticos definidos via código.
+- Procedimento de Coleta: Contagem de recursos gerenciados no estado do Terraform.
+
+```bash
+terraform state list | wc -l
+```
+
+## Estratégia de Execução
+- Testes Estáticos (CI): As métricas estruturais devem ser validadas a cada Pull Request ou commit na branch principal, garantindo que "código sujo" ou infraestrutura manual não sejam integrados. 
+- Testes de Integração (CD): As métricas de Integridade do DynamoDB e Acurácia da IA são validadas via bateria de testes automatizados (pytest) após o deploy em ambiente de staging.
+- Testes de Carga (On-Demand): A métrica de Latência E2E é medida pontualmente via k6 para validar a escalabilidade do API Gateway antes de grandes releases.
 
 ---
 
@@ -1543,6 +1585,7 @@ _(As próximas seções serão adicionadas conforme os artefatos da Sprint 5 for
 # Referências 
 - [Jest Documentation](https://jestjs.io/docs/getting-started)
 - [Supertest Documentation](https://github.com/visionmedia/supertest)
+
 
 
 
