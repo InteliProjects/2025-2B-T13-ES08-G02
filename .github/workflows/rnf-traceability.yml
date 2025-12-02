@@ -1,0 +1,38 @@
+name: RNF Traceability Test
+
+on:
+  push:
+    branches: [ "main", "develop", "feat/automated-rnf1-tests" ]
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  test-traceability:
+    runs-on: ubuntu-latest
+
+    # Define que os comandos rodam dentro da pasta 'automated_tests'
+    defaults:
+      run:
+        working-directory: ./automated_tests
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+
+    - name: Install dependencies
+      # Vai procurar o package.json em ./automated_tests
+      run: npm install
+
+    - name: Run Traceability Script
+      env:
+        AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+        AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        AWS_REGION: 'us-east-2' 
+        API_BASE_URL: ${{ secrets.API_BASE_URL }}
+      run: node integration/traceability.test.js
