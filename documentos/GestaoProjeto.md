@@ -126,7 +126,36 @@ Para garantir o acompanhamento da evolução do processo, rastreamos a mudança 
 | **Gestão do Tempo** (Fer. Prolongado) | Crítico | Resolvido (Adaptação) | Rito formalizado. | Nenhuma (Ação de Adaptação Eficaz) |
 
 ## 2.4 Sprint 4
-*(A ser preenchido ao final da Sprint 4)*
+
+A Sprint 4 foi marcada pelo sucesso na implementação da principal ação de melhoria da Sprint anterior, visando maior estabilidade e qualidade do código. O grupo conseguiu avançar  nas entregas, mas a proximidade do final do módulo trouxe novos desafios de gestão.
+
+**Pontos Fortes:**
+- **Mitigação da Centralização (R-05):** O Pareamento Obrigatório foi implementado em todas as tarefas de codificação **G** e **M**, resultando na distribuição bem-sucedida do conhecimento técnico. Mais membros estão agora aptos a dar suporte e opinar sobre a arquitetura central, eliminando a dependência e o risco de "caixa-preta".
+- **Qualidade do Código e Estabilidade:** O refinamento de testes e código implementado na S3 melhorou a qualidade percebida da entrega, resultando em menos *bugs* reportados e entregas mais estáveis.
+- **Rituais Consolidados:** As Dailies se mantiveram produtivas e ativas, com o grupo demonstrando alta proatividade e senso de responsabilidade, independentemente da supervisão do Scrum Master.
+
+**Pontos Fracos:**
+- **Uso Regredido do Trello (Novo R-06):** Apesar da consolidação do Trello nas S2/S3, houve uma queda no uso efetivo da ferramenta por parte de alguns membros. Isso prejudicou a gestão visual e a transparência do progresso, embora o risco de duplicação não tenha ocorrido devido à comunicação síncrona.
+- **Disponibilidade Crítica (R-01 Persistente):** A pressão de processos seletivos e demandas externas (membros estagiando) continuou ativa, mantendo o Risco R-01 como o principal desafio de recursos.
+- **Risco Iminente S5 (Novo R-07):** A prova do módulo e a proximidade das férias/fim de ano representam um risco significativo de desengajamento e redução de capacidade para a Sprint 5.
+
+**Ações de Melhoria (Para Sprint 5):**
+- **Alinhamento de Capacidade S5 (Ação Verificável - Mitiga R-07):** Realizar um alinhamento de expectativas em grupo, definindo o escopo com base no compromisso de todos. A decisão final será: **Redução de escopo** e **foco exclusivo em tarefas críticas (P/PP)**, ou **Compromisso de horas** (se for o caso), monitorado diariamente.
+- **Auditoria de Trello (Ação Verificável - Mitiga R-06):** Implementar um rito de Auditoria Semanal no Trello pelo Scrum Master, verificando a atualização do status dos cards e o preenchimento dos DoDs.
+- **Monitoramento e Pareamento (Ação Verificável - Mitiga R-01):** Manter o "Alerta de Capacidade" nas Dailies e garantir o Pareamento Obrigatório em qualquer tarefa **M** ou **G** remanescente na S5.
+
+### Rastreabilidade: Evolução dos Indicadores Processuais
+
+Para garantir o acompanhamento da evolução do processo, rastreamos a mudança de status dos nossos principais riscos e pontos de atenção:
+
+| Indicador Processual | Status S1 | Status S2 | Status S3 | **Status S4 (Atual)** | Ação Contínua |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Ferramenta de Gestão** (R-02) | Não adotada | Adotada e Funcional | Uso Consolidado e Otimizado | Resolvido | Nenhuma (Risco Fechado) |
+| **Disponibilidade/Estágio** (R-01) | Alto Impacto/Ativo | Alto Impacto/Persistente | Crítico | Crítico/Persistente | Implementar Alerta de Capacidade S5. |
+| **Alinhamento Escopo** (R-04) | Desalinhamento Crítico | Mitigado (Validação S2) | Resolvido (Validação Formalizada) | Resolvido | Rito formalizado. |
+| **Centralização de Contexto** (R-05) | N/A | Identificado | Em Mitigação | **RESOLVIDO** | Nenhuma (Pareamento eficaz). |
+| **Uso Efetivo do Trello** (R-06) | N/A | Alto | Crítico | **REGREDIU** | Implementar Auditoria Semanal de Trello. |
+| **Impacto Prova/Férias** (R-07) | N/A | N/A | N/A | **ATIVO** | Alinhamento de Expectativas S5 (Redução de Escopo). |
 
 ## 2.5 Sprint 5
 *(A ser preenchido ao final da Sprint 5)*
@@ -137,32 +166,34 @@ Esta seção detalha os riscos identificados que podem impactar o cronograma, a 
 
 ## 3.1 Matriz de Riscos
 
-| ID | Risco | Categoria | Sprint Identificada | Status | Probabilidade (1-5) | Impacto (1-5) | Ação de Mitigação (Atualizada S3) |
+| ID | Risco | Categoria | Sprint Identificada | Status | Probabilidade (1-5) | Impacto (1-5) | Ação de Mitigação (Atualizada S4) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| R-01 | Indisponibilidade de membros (processos seletivos, estágio). | Externo/Recursos | Sprint 1 | Ativo (Materializado) | 4 (Alta) | 4 (Alta) | Implementar o **"Alerta de Capacidade"** nas Dailies. Tarefas críticas com Pareamento Obrigatório. |
-| R-02 | **Ferramenta de Gestão (Trello)** | **Processo/Externo** | **Sprint 1** | **RESOLVIDO** | - | - | **Risco Fechado.** O Trello foi adotado com sucesso na Sprint 2, eliminando o problema processual. |
-| R-03 | Subestimação da complexidade do domínio. | Técnico/Escopo | Sprint 1 | Em Monitoramento | 3 (Média) | 4 (Alta) | Adoção da mitigação **"Validação Contínua com Professores"** (Rito formalizado na S3). |
-| R-04 | Desalinhamento sobre as expectativas do módulo/entregas. | Processo/Escopo | Sprint 2 | Resolvido | 1 (Baixa) | 5 (Alta) | Risco Mitigado: Validações com professores e definição de *checkpoints* formais. |
-| R-05 | Centralização de Conhecimento (Caixa-Preta). | Processo/Técnico | Sprint 3 | Ativo | 3 (Média) | 4 (Alta) | Implementar Pareamento Obrigatório (Pair Programming) em todas as tarefas **G** de codificação (Ação de Mitigação S3). |
+| R-01 | Indisponibilidade de membros (processos seletivos, estágio). | Externo/Recursos | Sprint 1 | Ativo | 4 (Alta) | 4 (Alta) | Monitoramento contínuo. Alerta de Capacidade nas Dailies para redistribuição imediata de tarefas P/PP. |
+| R-02 | **Ferramenta de Gestão (Trello)** | **Processo/Externo** | **Sprint 1** | **RESOLVIDO** | - | - | **Risco Fechado.** Trello consolidado com sucesso. |
+| R-03 | Subestimação da complexidade do domínio. | Técnico/Escopo | Sprint 1 | Em Monitoramento | 3 (Média) | 4 (Alta) | Mitigado pela **Validação Contínua com Professores** (Rito formalizado). |
+| R-04 | Desalinhamento sobre as expectativas do módulo/entregas. | Processo/Escopo | Sprint 2 | Resolvido | 1 (Baixa) | 5 (Alta) | Risco Mitigado: Validações e *checkpoints* formais. |
+| R-05 | Centralização de Conhecimento (Caixa-Preta). | Processo/Técnico | Sprint 3 | **RESOLVIDO** | - | - | **Risco Fechado.** Mitigação por Pareamento Obrigatório S3 foi eficaz na distribuição de contexto. |
+| R-06 | Baixo uso efetivo/atualização do Trello. | Processo | Sprint 4 | Ativo | 3 (Média) | 3 (Média) | Implementar **Auditoria Semanal de Trello** pelo SM para verificar atualização e *DoD* dos cards. |
+| R-07 | Redução de Capacidade/Desengajamento (Prova, Férias/Fim de Módulo). | Externo/Recursos | Sprint 4 | Ativo | 5 (Certeza) | 5 (Crítico) | **Alinhamento de Expectativas S5:** Grupo definirá a redução de escopo e o foco em tarefas críticas na Planning S5. |
 
 # 4. Gestão do Processo de Desenvolvimento
 
 ## 4.1 Dailies
 - Realizadas em dias letivos às 9h, com limite de 15 minutos.
 - Agenda fixa: (1) avanços desde a última Daily, (2) plano para o dia, (3) impedimentos e necessidade de ajuda.
--  Se um membro reportar sobrecarga devido a demandas externas (estágio/entrevistas), o *Scrum Master* aciona a redistribuição imediata de tarefas P ou PP para outro integrante, monitorando o Risco R-01.
-- *Scrum master* rotativo (responsável do dia) garante ata no Trello e checklist de riscos (R-01 a R-05) atualizado.
+- **[NOVA POLÍTICA: ALERTA DE CAPACIDADE]** Se um membro reportar sobrecarga devido a demandas externas (estágio/entrevistas), o *Scrum Master* aciona a redistribuição imediata de tarefas **P** ou **PP** para outro integrante, monitorando o Risco R-01.
+- *Scrum master* rotativo (responsável do dia) garante ata no Trello e checklist de riscos (R-01 a R-07) atualizado.
 - Ausência deve ser registrada até 8h30 no grupo do WhatsApp; quem faltar grava *async update* no Trello.
 
 ## 4.2 Uso do GitHub
-- Todo card do Trello deve estar ligado a uma issue GitHub com prefixo `S3-XX`.
+- Todo card do Trello deve estar ligado a uma issue GitHub com prefixo `S4-XX`.
 - Branches seguem política descrita em [`documentos/GestaoConfiguracao.md`](./GestaoConfiguracao.md); criação de PR é obrigatória mesmo para tarefas pequenas.
 - Revisões cruzadas: ninguém aprova o próprio PR; responsáveis registram validação no card antes de mover para *Done*.
-- Releases parciais da Sprint são tagueadas (`sprint3-preview-<data>`), facilitando demonstrações intermediárias.
+- Releases parciais da Sprint são tagueadas (`sprint4-preview-<data>`), facilitando demonstrações intermediárias.
 
 ## 4.3 Commits
 - Mensagens no formato `<tipo>(<escopo>): <resumo>` alinhado ao Conventional Commits (`feat`, `fix`, `chore`, etc.).
-- Descrições devem citar o ID do card (ex.: `feat: adiciona coleta s3-02`), tornando rastreável no Trello.
+- Descrições devem citar o ID do card (ex.: `feat: adiciona coleta s4-02`), tornando rastreável no Trello.
 - Commits pequenos e frequentes (máx. 4h de trabalho); caso ultrapasse, dividir em commits lógicos.
 - Antes de cada commit: rodar testes locais e atualizar documentação se houver mudança de contrato.
 
@@ -170,7 +201,7 @@ Esta seção detalha os riscos identificados que podem impactar o cronograma, a 
 - **Rito de Validação:** A validação com professores foi formalizada, com *checkpoints* agendados na Planning.
 - **Pareamento Obrigatório:** Implementado para tarefas classificadas como G (garante compartilhamento de contexto e reduz o Risco R-05: Centralização).
 - **Checklist de qualidade**: antes do merge, conferir cobertura mínima, linters e atualizações de documentação.
-- **Comunicação externa**: decisões validadas com professores ou Escritório de Projetos são registradas na ata de workshop (task S3-05).
+- **Comunicação externa**: decisões validadas com professores ou Escritório de Projetos são registradas na ata de workshop (task S4-05).
 
 # 5. Análise Post Mortem
 *(Esta seção será preenchida consolidando todos os aprendizados ao final do projeto)*
