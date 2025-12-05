@@ -1803,7 +1803,7 @@ _(Descreva como as medições estruturais e comportamentais comprovam o aprimora
 
 ### A. Análise de Conflitos Custo-Benefício
 
-&emsp;O principal conflito arquitetural identificado reside na tensão entre Inteligência/Segurança *versus* Desempenho (Latência). A decisão de implementar uma camada de análise com IA (Google Gemini) e um log imutável para cada transação trouxe um ganho expressivo na integridade dos dados, mas introduziu uma latência inerente ao processamento externo. Enquanto o sistema antigo permitia edições diretas e instantâneas (embora inseguras), o novo sistema exige que cada interação passe por um pipeline de validação e ingestão.
+&emsp;O principal conflito arquitetural identificado reside na tensão entre Inteligência/Segurança *versus* Desempenho (Latência). A decisão de implementar uma camada de análise com IA (Google Gemini) e um log para cada transação trouxe um ganho expressivo na integridade dos dados, mas introduziu uma latência inerente ao processamento externo.
 
 &emsp;Outro tradeoff relevante é "padronização" *versus* "flexibilidade local": a nova arquitetura bloqueia o uso de cronogramas não padronizados ("criatividade" em planilhas isoladas) para garantir a interoperabilidade e leitura automática, sacrificando a liberdade individual dos gestores em prol da governança corporativa.
 
