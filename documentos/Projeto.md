@@ -1527,6 +1527,10 @@ prompt = f"""
 ---
 
 # 12. Medição e Avaliação do Sistema Novo
+
+&emsp;O modelo de medição foi projetado para avaliar exatamente os mecanismos utilizados na arquitetura: ingestão assíncrona (medida por latência), persistência idempotente e confiável (medida por integridade do DynamoDB), e inteligência aplicada (medida por acurácia da IA).
+&emsp;Cada métrica está diretamente associada a um componente arquitetural crítico, garantindo que o modelo não mede “coisas aleatórias”, mas sim aquilo que a arquitetura realmente promete entregar.
+
 ## 12.1 Medições Comportamentais (Dinâmicas)
 &emsp;Estas métricas avaliam o comportamento do sistema em tempo de execução, focando na performance de ingestão e na precisão da análise de IA.
 
