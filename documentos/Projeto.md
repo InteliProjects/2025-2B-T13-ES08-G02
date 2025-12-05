@@ -1753,6 +1753,155 @@ node integration/traceability.test.js
 
 &emsp;Os resultados demonstram que a nova arquitetura serverless elimina completamente o risco de perda de dados identificado no sistema AS-IS, onde logs eram descentralizados e estáticos. Com **100% de taxa de rastreabilidade** validada sob carga de estresse, o sistema TO-BE cumpre a diretriz de "fonte única da verdade" para auditoria do PMO do Metrô.
 
+### 11.2.5 Resultados: Lambda de Alerta de Anomalias / Envio de E-mail (`send_email`)
+
+#### Objetivo
+
+Esta subseção documenta os testes automatizados da Lambda de alerta de anomalias (`send_email`), responsável por:
+
+- **Ler eventos do DynamoDB Streams** contendo registros com `has_anomalies == true`.
+- **Montar o contexto de log** a partir do item do DynamoDB.
+- **Chamar o serviço de IA (Gemini)** para gerar um resumo da anomalia.
+- **Enviar um e-mail de alerta via Amazon SES**, contendo o resumo e o contexto do log em formato seguro (HTML escapado).
+
+Os testes validam tanto a lógica de filtragem e montagem de contexto quanto a geração do corpo do e-mail, garantindo que a Lambda possa ser executada em produção com comportamento previsível e auditável.
+
+#### Estrutura de Testes
+
+Os testes da Lambda `send_email` estão organizados em um único arquivo de testes unitários, utilizando o runner nativo `node --test`:
+
+```text
+lambdas/send_email/
+  ├── src/
+  │   ├── handlers/
+  │   │   └── anomalyAlertHandler.js
+  │   └── ...               # utils, services e config
+  └── test/
+      └── anomalyAlertHandler.test.js   # Testes da Lambda de alerta de anomalias
+```
+
+O handler principal (`handleDynamoStream`) é construído por meio de uma função fábrica (`createHandleDynamoStream`), que permite **injeção de dependências** (validação de ambiente, análise Gemini, envio de e-mail e logger). Isso possibilita isolar a lógica da Lambda sem acionar serviços externos reais (como SES ou Gemini) durante os testes.
+
+#### Pré-requisitos
+
+Para executar os testes automatizados desta Lambda, foram utilizados os seguintes pré-requisitos:
+
+- **Node.js instalado** (versão compatível com `node --test`).
+- **Dependências do projeto instaladas**, a partir da pasta `lambdas/send_email`:
+
+```bash
+cd lambdas/send_email
+npm install
+```
+
+O comando acima instala, entre outras, as bibliotecas:
+
+- `@aws-sdk/client-ses`
+- `@aws-sdk/util-dynamodb`
+
+Não é necessário ter AWS configurado nem SES/DynamoDB reais para rodar estes testes, pois todas as dependências externas são **mockadas ou injetadas**.
+
+#### Testes Executados
+
+O arquivo `test/anomalyAlertHandler.test.js` cobre cinco aspectos principais da Lambda:
+
+1. **Filtragem de Registros com Anomalias (`recordHasAnomaly`) ✅**
+
+   - **Objetivo:** Garantir que apenas eventos do DynamoDB com `has_anomalies == true` sejam processados.
+   - **Cenários testados:**
+     - Registro válido com `eventSource = 'aws:dynamodb'`, `eventName = 'INSERT'` e `has_anomalies: true`.
+     - Registro com `eventSource` incorreta (`aws:sqs`).
+     - Registro sem flag de anomalia (`has_anomalies: false`).
+   - **Critério de aceitação:**
+     - Apenas o registro com `has_anomalies: true` é aceito como anômalo; os demais são descartados.
+
+2. **Construção do Contexto de Log (`buildLogContext`) ✅**
+
+   - **Objetivo:** Verificar que o contexto de log é montado corretamente a partir do item bruto do DynamoDB.
+   - **Entradas:**
+     - Item com campos básicos (`id`, `timestamp`, `level`, `message`) e campos adicionais (`custom`).
+   - **Validações realizadas:**
+     - Os campos principais (`id`, `timestamp`, `level`, `message`) são preservados.
+     - Campos extras são agrupados em `extraFields`.
+     - A versão “crua” do item é preservada em `rawItem`.
+   - **Critério de aceitação:**
+     - O contexto retorna os campos esperados e concentra dados adicionais sem perda de informação.
+
+3. **Escapamento de HTML no Corpo do E-mail (`escapeHtml`) ✅**
+
+   - **Objetivo:** Garantir que caracteres especiais (`<`, `>`, aspas simples e duplas, `&`) sejam escapados antes de compor o corpo HTML do e-mail.
+   - **Entrada de teste:**
+     - String com tags HTML simuladas e aspas: `'<tag attr="1">& " \' </tag>'`.
+   - **Validação:**
+     - Verifica se a saída substitui os caracteres por entidades HTML (`&lt;`, `&gt;`, `&quot;`, `&#39;`, `&amp;`).
+   - **Critério de aceitação:**
+     - O resultado é seguro para ser incluído dentro de um `<pre>` em HTML, prevenindo injeção e mantendo a auditabilidade.
+
+4. **Comportamento com Batch sem Anomalias ✅**
+
+   - **Objetivo:** Confirmar que, mesmo quando não há registros com anomalia, a Lambda valida a configuração e **não envia e-mails desnecessários**.
+   - **Estratégia de teste:**
+     - Injeção de dependências “fake” na `createHandleDynamoStream`, rastreando:
+       - Se a função de validação (`validate`) foi chamada.
+       - Se alguma tentativa de envio de e-mail ocorreu (`sendEmail`).
+   - **Critério de aceitação:**
+     - `validate` é chamado ao receber o evento.
+     - `sendEmail` **não** é chamado quando `hasAnomaly` retorna sempre `false`.
+
+5. **Envio de E-mail para Registros com Anomalia ✅**
+
+   - **Objetivo:** Verificar o fluxo completo quando existe pelo menos um registro com `has_anomalies == true`.
+   - **Cenário testado:**
+     - Criação de um registro de evento DynamoDB (`INSERT`) com `id = 'log-1'`, `has_anomalies: true` e `message: 'alerta de teste'`.
+     - Uso de `recordHasAnomaly`, `unmarshallNewImage` e `buildLogContext` reais.
+     - Injeção de uma função `analyze` fake que retorna `analise para log-1`.
+     - Injeção de `sendEmail` fake para capturar o payload enviado.
+   - **Validações realizadas:**
+     - O payload de e-mail (`sentPayload`) é efetivamente gerado.
+     - O assunto (`subject`) contém o prefixo `[ALERTA]`.
+     - O corpo de texto (`textBody`) inclui a mensagem de análise gerada para o ID do log.
+     - O corpo HTML (`htmlBody`) contém o texto original da mensagem (`alerta de teste`).
+   - **Critério de aceitação:**
+     - A Lambda monta corretamente o contexto, chama o analisador de anomalias e gera um e-mail coerente com o log processado.
+
+#### Como Executar os Testes
+
+Os testes podem ser executados localmente a partir da pasta da Lambda `send_email`:
+
+```bash
+cd lambdas/send_email
+npm test
+```
+
+O comando `npm test` está configurado em `package.json` para rodar:
+
+```json
+"scripts": {
+  "test": "node --test"
+}
+```
+
+#### Resultados da Execução
+
+A última execução dos testes retornou o seguinte resumo:
+
+- **Total de testes:** 5
+- **Suites:** 0 (agrupamento não utilizado, pois o arquivo usa `node:test` direto)
+- **Passaram:** 5
+- **Falharam:** 0
+- **Cancelados/Skip/Todo:** 0
+- **Duração total:** ~207 ms
+
+Os testes cobrem os principais comportamentos esperados da Lambda `send_email`:
+
+- Filtragem correta de eventos com anomalias.
+- Montagem consistente do contexto de log.
+- Proteção do HTML enviado por e-mail contra caracteres perigosos.
+- Tratamento adequado de batches sem anomalias (sem alertas indevidos).
+- Geração de e-mail de alerta coerente quando uma anomalia é detectada.
+
+Esses resultados fornecem **evidência objetiva** de que a Lambda de envio de e-mails de alerta está se comportando conforme o especificado, com foco em segurança (escapamento de HTML) e confiabilidade (injeção de dependências e testes sem acoplamento a serviços externos).
+
 ## 11.3 Avaliação dos Resultados e Limites do Sistema
 
 &emsp;Aqui, será realizada uma análise profunda dos resultados obtidos a partir dos testes automatizados, comparando os cenários atuais com as metas e requisitos estabelecidos.
