@@ -1797,7 +1797,31 @@ _(Descreva como as medições estruturais e comportamentais comprovam o aprimora
 
 # 13. Tradeoffs Arquiteturais
 
-_(Analise os ganhos e perdas resultantes das decisões arquiteturais e o impacto sobre os requisitos não funcionais e o negócio.)_
+&emsp;A transição da arquitetura descentralizada (SharePoint + Miro + Processos Manuais) para a nova arquitetura centralizada e automatizada (GitHub + AWS Serverless + IA) introduziu mudanças significativas. Abaixo, detalham-se os tradeoffs (relações de compromisso) identificados, onde o ganho em requisitos críticos exigiu concessões em outros aspectos.
+
+## 13.1 Mapeamento de Tradeoffs de Arquitetura de Acordo com Requisitos Conflitantes
+
+### A. Análise de Conflitos Custo-Benefício
+
+&emsp;O principal conflito arquitetural identificado reside na tensão entre Inteligência/Segurança *versus* Desempenho (Latência). A decisão de implementar uma camada de análise com IA (Google Gemini) e um log para cada transação trouxe um ganho expressivo na integridade dos dados, mas introduziu uma latência inerente ao processamento externo.
+
+&emsp;Outro tradeoff relevante é "padronização" *versus* "flexibilidade local": a nova arquitetura bloqueia o uso de cronogramas não padronizados ("criatividade" em planilhas isoladas) para garantir a interoperabilidade e leitura automática, sacrificando a liberdade individual dos gestores em prol da governança corporativa.
+
+### B. Destaque dos Impactos nos Negócios
+
+- **Financeiro e Operacional**: A arquitetura Serverless e o uso de IA transformaram o custo operacional. Houve uma redução drástica no custo de horas-homem desperdiçadas em tarefas manuais (redução da dependência de processos manuais de 80% para menos de 20%), permitindo que a equipe de PMO migrasse de funções de "digitação" para "análise estratégica". Contudo, isso introduziu novos custos variáveis de nuvem (AWS/Google) que não existiam no cenário on-premise ou licenciado anteriormente.
+
+- **Estratégico**: A dependência de serviços externos (API do Google Gemini) cria um risco de continuidade que não existia no modelo de arquivos locais. No entanto, o ganho estratégico é a eliminação da "cegueira operacional", permitindo decisões baseadas em dados auditados e não em relatórios manuais sujeitos a erros.
+
+## 13.2 Evidência dos Tradeoffs com Base em Medidas Realizadas
+
+### A. Apresentação de Evidências dos Tradeoffs
+
+&emsp;As simulações baseadas em Cadeias de Markov fornecem evidências quantitativas claras da troca entre "risco" e "controle". No cenário proposto, a precisão da detecção de anomalias subiu para 39,4% e o monitoramento ativo pela IA atingiu 76,2% do tempo de operação, resultando em uma queda de 94,1% nos incidentes confirmados. Em contrapartida, a avaliação dos limites do sistema evidenciou o custo desse controle: a dependência da latência e disponibilidade da API externa da IA, que pode atrasar a auditoria em comparação à gravação direta. O sistema aceitou pagar o preço da dependência externa para obter uma taxa de sucesso de rastreabilidade de 82,0% (contra 0% no cenário anterior).
+
+### B. Discussão sobre Impactos no Sistema Antigo
+
+&emsp;No sistema antigo (AS-IS), a ausência desses controles arquiteturais priorizava a disponibilidade imediata e a facilidade de uso local em detrimento da segurança. As medições mostram que essa escolha arquitetural resultava em um custo oculto severo: uma taxa de 27,3% de incidentes de segurança confirmados e uma operação que passava 48,2% do tempo em "operação normal cega" (sem detecção de falhas). A falta de mecanismos de validação na entrada gerava uma vulnerabilidade crítica onde dados corrompidos ou maliciosos eram aceitos como verdadeiros, exigindo esforço humano manual exaustivo para correção posterior.
 
 ---
 
