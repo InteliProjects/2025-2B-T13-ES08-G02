@@ -1527,7 +1527,7 @@ prompt = f"""
 ---
 
 # 12. Medição e Avaliação do Sistema Novo
-## 1. Medições Comportamentais (Dinâmicas)
+## 12.1 Medições Comportamentais (Dinâmicas)
 &emsp;Estas métricas avaliam o comportamento do sistema em tempo de execução, focando na performance de ingestão e na precisão da análise de IA.
 
 | Componente | Métrica (Indicador) | Descrição | Meta (SLO) | Ferramenta |
@@ -1536,7 +1536,7 @@ prompt = f"""
 | **DynamoDB** | **Integridade de Escrita** | Validação binária se o payload persistido no banco é idêntico ao enviado, garantindo zero perda de dados na ingestão. | 100% Match | Script Pytest (Boto3) |
 | **IA (Gemini)** | **Acurácia de Detecção** | Capacidade do modelo em classificar corretamente logs normais versus anomalias (Precisão e Recall), minimizando falsos positivos. | > 90% | Matriz de Confusão (Pytest) |
 
-## 2. Medições Estruturais (Estáticas)
+## 12.2 Medições Estruturais (Estáticas)
 &emsp;Estas métricas avaliam a saúde interna do projeto e a qualidade da implementação, utilizando métodos de coleta simplificados e diretos.
 
 ### A. Qualidade e Padronização de Código (Linting)
@@ -1571,7 +1571,61 @@ terraform state list | wc -l
 - Testes de Integração (CD): As métricas de Integridade do DynamoDB e Acurácia da IA são validadas via bateria de testes automatizados (pytest) após o deploy em ambiente de staging.
 - Testes de Carga (On-Demand): A métrica de Latência E2E é medida pontualmente via k6 para validar a escalabilidade do API Gateway antes de grandes releases.
 
+## 12.3 Análise Integrada e Storytelling de Dados
+
+Esta seção apresenta a interpretação holística das métricas coletadas, estabelecendo uma relação de causalidade entre a qualidade estrutural do código, a eficiência operacional e a confiabilidade das análises preditivas. A avaliação segue uma abordagem em camadas, onde a validação de cada estrato é pré-requisito para a confiabilidade do subsequente.
+
+### A. Validação Estrutural como Pré-requisito de Auditabilidade
+A análise inicia-se pelas métricas estáticas (**Linting e IaC**). A conformidade com o padrão PEP 8 e a cobertura de 100% dos recursos via Terraform não são apenas indicadores de organização, mas garantidores de **Manutenibilidade** e **Reprodutibilidade**.
+* **Interpretação:** Uma baixa pontuação nestas métricas indicaria instabilidade no ambiente de produção e dificuldade de rastreamento de erros. A garantia de que a infraestrutura é imutável e versionada fundamenta a validade dos testes dinâmicos subsequentes.
+
+### B. Eficiência de Ingestão e Experiência do Usuário
+Com a estrutura validada, analisa-se a métrica de **Latência E2E (< 200ms)** no API Gateway.
+* **Interpretação:** Este indicador valida a eficiência da arquitetura Serverless na camada de ingestão. O cumprimento do SLO (Service Level Objective) evidencia que a introdução da camada de auditoria ocorre de forma transparente, sem degradar a performance percebida pelo usuário final do sistema PMO. O controle do tamanho dos pacotes de implantação (*Deployability*) atua diretamente na mitigação de *Cold Starts*, assegurando a consistência desta latência.
+
+### C. Integridade Referencial e Confiabilidade
+A métrica de **Integridade de Escrita** no DynamoDB atua como o validador crítico do sistema.
+* **Interpretação:** Dado que o sistema opera como uma ferramenta de auditoria financeira e estratégica, a tolerância para perda de dados é nula. A confirmação binária (100% match) entre o payload enviado e o persistido assegura a propriedade de **Confiabilidade (Reliability)**. Qualquer desvio nesta métrica invalidaria a utilidade do sistema como "Fonte da Verdade".
+
+### D. Eficácia do Modelo Preditivo
+Finalmente, a métrica de **Acurácia de Detecção (> 90%)** avalia a inteligência do sistema.
+* **Interpretação:**
+    * A alta precisão é necessária para evitar a fadiga de alertas (falsos positivos), que levaria à descredibilização da ferramenta pelos gestores.
+    * O alto *recall* é mandatório para garantir que anomalias críticas de segurança não sejam ignoradas (falsos negativos).
+    A correlação entre a integridade dos dados (item C) e a acurácia da IA (item D) demonstra que o sistema é capaz de transformar dados brutos em inteligência de segurança acionável.
+
+
+## 12.4 Justificativa da Estratégia de Testes e Relação com RNFs
+
+A definição da estratégia de medição fundamenta-se no mapeamento direto entre os testes executados e os Requisitos Não Funcionais (RNFs) críticos do sistema, conforme preconizado pela norma ISO/IEC 25010.
+
+| Teste Escolhido | RNF Relacionado | Fundamentação Técnica |
+| :--- | :--- | :--- |
+| **Integridade de Escrita (DynamoDB)** | **Rastreabilidade / Confiabilidade** | O objetivo primário é a constituição de um log de auditoria imutável. A validação de integridade binária assegura que os dados provenientes de fontes heterogêneas (Miro, SharePoint) sejam persistidos sem corrupção ou perda, garantindo a fidelidade histórica do projeto. |
+| **Acurácia de Detecção (IA)** | **Segurança (Detecção de Anomalias)** | A mera persistência de logs é insuficiente para a segurança ativa. A medição de Precisão e Recall do modelo Google Gemini valida a capacidade do sistema de identificar vetores de ataque e erros operacionais de forma autônoma, diferenciando comportamentos legítimos de maliciosos. |
+| **Latência E2E (p95)** | **Eficiência de Desempenho** | A auditoria é um processo contínuo e integrado ao fluxo de trabalho. A medição do percentil 95 (p95) da latência garante que a arquitetura assíncrona não introduza gargalos operacionais, mantendo a responsividade do sistema sob carga. |
+| **Nível de Automação (IaC)** | **Manutenibilidade / Portabilidade** | Visando a transferência de tecnologia para o Metrô-SP, a verificação da cobertura do Terraform assegura que o ambiente é agnóstico e replicável, mitigando riscos de *Vendor Lock-in* configuracional e dependência de conhecimento tácito. |
+
 ---
+
+## 12.5 Trade-offs e Teorema CAP
+
+A arquitetura do sistema Metro, baseada em microsserviços *Serverless* e banco de dados NoSQL distribuído, foi projetada considerando as limitações impostas pelo Teorema CAP (Consistency, Availability, Partition Tolerance). Esta seção analisa as decisões de projeto frente à impossibilidade de garantir simultaneamente as três propriedades em um sistema distribuído.
+
+### Análise de Particionamento e Disponibilidade
+Em uma arquitetura baseada em nuvem (AWS), a **Tolerância ao Particionamento (P)** é um requisito mandatório, visto que falhas de comunicação entre zonas de disponibilidade ou serviços são inevitáveis. Dessa forma, a decisão arquitetural restringiu-se ao balanço entre Consistência (C) e Disponibilidade (A).
+
+### Decisão Arquitetural: Modelo AP (Availability & Partition Tolerance)
+O sistema foi projetado priorizando a **Disponibilidade (A)** na camada de ingestão de dados.
+
+* **Racional:** O sistema de auditoria não deve, em nenhuma hipótese, interromper o fluxo operacional das ferramentas de origem (Miro/SharePoint). Se o sistema priorizasse a Consistência forte (CP) — bloqueando a resposta até que a IA finalizasse a análise — qualquer latência no modelo de IA causaria indisponibilidade no *front-end* do usuário.
+* **Evidência Empírica:** Os testes de **Latência E2E** corroboram essa decisão, demonstrando tempos de resposta determinísticos (< 200ms) independentemente da complexidade da análise posterior.
+
+### Gestão da Consistência Eventual
+Como consequência da escolha pelo modelo AP, o sistema adota o padrão de **Consistência Eventual** para o estado de "análise de segurança".
+
+* **Janela de Inconsistência:** Existe um intervalo temporal (estimado em segundos) entre a persistência do dado bruto e a atualização do seu estado com o veredito da IA.
+* **Mitigação de Riscos:** Para garantir que a consistência seja eventualmente atingida, utiliza-se o **Amazon EventBridge** e mecanismos de reprocessamento (Dead Letter Queues). Isso assegura que, embora a análise não seja síncrona, a garantia de entrega e processamento é mantida, alinhando a arquitetura aos requisitos de negócio sem comprometer a performance.
 
 # 13. Tradeoffs Arquiteturais
 _(Analise os ganhos e perdas resultantes das decisões arquiteturais e o impacto sobre os requisitos não funcionais e o negócio.)_
