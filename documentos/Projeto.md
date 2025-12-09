@@ -2565,9 +2565,82 @@ Como consequência da escolha pelo modelo AP, o sistema adota o padrão de **Con
 
 ---
 
-# 14. [A construir]
+# 14. Evolução Arquitetural
+## 14.1. Business Drivers e Desafios de Evolução: Diagnóstico do Sistema Atual (AS-IS)
 
-_(As próximas seções serão adicionadas conforme os artefatos da Sprint 5 forem definidos.)_
+&emsp;O sistema atual do Metrô de São Paulo opera como um **Escritório de Gestão de Portfólio (PMO)**, responsável por centralizar, monitorar e auditar projetos estratégicos de infraestrutura e transporte.
+
+### Business Drivers do sistema atual
+&emsp;A arquitetura vigente (AS-IS) foi concebida com focos específicos que, embora funcionais no passado, hoje representam limitadores severos:
+
+1.  **Centralização Documental (SharePoint):** O principal driver é o registro formal. O sistema atua como um repositório passivo para centralizar os Termos de Abertura de Projeto (TAP).
+2.  **Monitoramento Visual (Power BI):** A agregação de valor ocorre através de dashboards que exibem a evolução física e financeira.
+3.  **Colaboração Visual (Miro):** Foco na ideação e planejamento estratégico inicial através de Mapas de Benefício.
+
+**Status:** O sistema suporta o ciclo de vida básico, mas opera como um ecossistema híbrido e fragmentado, dependendo de processos manuais para integrar ferramentas Microsoft (SharePoint, Excel, Power BI) e ferramentas de colaboração (Miro).
+
+---
+
+&emsp;O diagnóstico da arquitetura atual revela que o PMO opera sob certa ineficiência operacional. A gestão é reativa, dependendo que um humano encontre um erro para que ele seja corrigido.
+
+### Os "Pontos de Quebra" (Vulnerabilidades Críticas)
+
+Identificamos três gargalos estruturais que impedem a evolução do negócio:
+
+1.  **A Quebra da Integridade (Miro → SharePoint):**
+    * **O Problema:** O planejamento estratégico (Mapa de Benefícios) é exportado como um PDF estático ("uma foto").
+    * **O Impacto:** Dados estratégicos precisam ser redigitados manualmente no SharePoint. Não há vínculo digital entre o planejado e o executado.
+    * **Consequência:** Risco altíssimo de inconsistência de dados na criação do TAP.
+
+2.  **A Quebra de Interoperabilidade (Cronogramas):**
+    * **O Problema:** O sistema é incapaz de ler cronogramas não padronizados (Excel, Project).
+    * **O Impacto:** O reporte de avanço (Previsto vs. Realizado) é feito manualmente pelos líderes de projeto.
+    * **Consequência:** Decisões estratégicas são tomadas com base em dados inseridos manualmente, frequentemente defasados ou errados.
+
+3.  **A Quebra de Segurança (Ausência de Detecção):**
+    * **O Problema:** O sistema confia cegamente no input. Se um dado anômalo é inserido (ex: regressão de progresso de 90% para 50%), ele é aceito.
+    * **O Impacto:** 48.2% do tempo o sistema opera em "normalidade cega", sem monitoramento ativo.
+    * **Consequência:** Vulnerabilidade a manipulação de dados e erros operacionais não detectados.
+
+---
+
+### Evidências Quantitativas (Baseado em Simulações e Dados Reais)
+
+A análise do cenário AS-IS, suportada por simulações de Cadeia de Markov e volumetria atual, apresenta os seguintes dados:
+
+| Indicador | Dado (AS-IS) | Interpretação |
+| :--- | :--- | :--- |
+| **Volume Documental** | **15.000+** docs/projeto | Carga massiva de dados não estruturados (PDFs, Excel) impossíveis de auditar manualmente. |
+| **Taxa de Falha de Integridade** | **100%** | Em simulações de longo prazo, a probabilidade de um documento manter sua integridade sem log imutável tende a zero. |
+| **Incidentes Confirmados** | **27.3%** | Quase um terço das operações resulta em incidentes de segurança ou dados devido à falta de prevenção. |
+| **Precisão de Detecção** | **12.6%** | A triagem manual gera alta taxa de falsos positivos e fadiga de alertas. |
+| **Custo de Processo** | **80% Manual** | A maior parte do tempo da equipe é gasta em tarefas repetitivas (redigitação), não em análise. |
+
+---
+
+### Desafios de Crescimento e Evolução de Negócio
+
+&emsp;Para que o Metrô de São Paulo possa escalar sua gestão de portfólio e adotar tecnologias emergentes (IA), o sistema atual apresenta os seguintes desafios:
+
+### 1. Incapacidade de Escala Linear
+O modelo atual escala custos linearmente com o volume de projetos.
+* **Desafio:** Para dobrar o número de projetos monitorados, seria necessário dobrar o número de analistas de PMO para realizar a conferência manual de dados entre Miro, Excel e SharePoint.
+
+### 2. Transformação do Papel do Gestor
+O negócio exige uma mudança no perfil dos colaboradores.
+* **Desafio:** Atualmente, líderes de projeto atuam como "digitadores de relatórios". O negócio precisa evoluir para que atuem como "validadores de estratégia", mas a arquitetura atual prende o capital humano em tarefas de baixo valor agregado.
+
+### 3. Risco de Compliance (LGPD e Auditoria)
+A gestão pública exige rastreabilidade total.
+* **Desafio:** Com logs descentralizados e parciais, o sistema atual não consegue responder de forma confiável à pergunta "Quem alterou este dado e quando?", expondo a organização a riscos legais e administrativos.
+
+---
+
+### Conclusão
+
+&emsp;O sistema atual cumpriu seu papel de digitalizar processos básicos, mas atingiu seu teto evolutivo. Ele é caracterizado por **alta fricção operacional, baixa confiabilidade de dados e segurança reativa**. A evolução para uma arquitetura baseada em eventos, logs imutáveis e análise ativa por IA não é apenas uma melhoria técnica, mas um imperativo de negócio para garantir a sustentabilidade e a governança do portfólio do Metrô.
+
+
 
 # Referências
 
