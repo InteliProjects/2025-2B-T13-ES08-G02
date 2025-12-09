@@ -2577,7 +2577,7 @@ Como consequência da escolha pelo modelo AP, o sistema adota o padrão de **Con
 2.  **Monitoramento Visual (Power BI):** A agregação de valor ocorre através de dashboards que exibem a evolução física e financeira.
 3.  **Colaboração Visual (Miro):** Foco na ideação e planejamento estratégico inicial através de Mapas de Benefício.
 
-**Status:** O sistema suporta o ciclo de vida básico, mas opera como um ecossistema híbrido e fragmentado, dependendo de processor manuais para integrar ferramentas Microsoft (SharePoint, Excel, Power BI) e ferramentas de colaboração (Miro).
+**Status:** O sistema suporta o ciclo de vida básico, mas opera como um ecossistema híbrido e fragmentado, dependendo de processos manuais para integrar ferramentas Microsoft (SharePoint, Excel, Power BI) e ferramentas de colaboração (Miro).
 
 ---
 
