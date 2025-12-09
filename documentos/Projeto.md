@@ -2641,6 +2641,164 @@ A gestão pública exige rastreabilidade total.
 &emsp;O sistema atual cumpriu seu papel de digitalizar processos básicos, mas atingiu seu teto evolutivo. Ele é caracterizado por **alta fricção operacional, baixa confiabilidade de dados e segurança reativa**. A evolução para uma arquitetura baseada em eventos, logs imutáveis e análise ativa por IA não é apenas uma melhoria técnica, mas um imperativo de negócio para garantir a sustentabilidade e a governança do portfólio do Metrô.
 
 
+## 14.2 Riscos e Oportunidades como Requisitos Não Funcionais  
+
+### **RNF 1 — Segurança**
+**Riscos associados:**
+- Exposição de dados sensíveis (R1)  
+- Vazamento via Copilots (R2)  
+- Segredos expostos em repositórios (R7)  
+- Riscos LGPD (R9)  
+- Commits sem revisão (R6)
+
+**Como o sistema atual falha:**  
+O SharePoint aceita links públicos, versionamento superficial e não detecta alterações suspeitas.
+
+---
+
+### **RNF 2 — Rastreabilidade**
+**Riscos associados:**
+- Logs indisponíveis (R8)  
+- Sincronização inconsistente SharePoint ↔ GitHub (R3)  
+- Ausência de histórico detalhado
+
+**Como o sistema atual falha:**  
+Miro → PDF estático  
+SharePoint → histórico limitado  
+PMO → auditoria manual e lenta
+
+---
+
+### **RNF 3 — Disponibilidade e Tolerância a Falhas**
+**Riscos associados:**
+- Indisponibilidade Microsoft 365 (R12)  
+- Falha de backup (R13)  
+- Pipeline lenta e instável (R14)
+
+---
+
+### **RNF 4 — Interoperabilidade**
+**Riscos associados:**
+- Limites do SharePoint (R5)  
+- Limites de API/Rate Limits (R4)  
+- Não leitura de cronogramas não padronizados
+
+---
+
+### **RNF 5 — Integridade dos Dados**
+**Riscos associados:**
+- Atrasos na replicação (R10)  
+- Relatórios desatualizados (R11)  
+- Ausência total de validação semântica, regressões e inconsistências
+
+---
+
+### **Oportunidade 1 — IA para Detecção de Anomalias (Segurança/Integridade)**
+IA identifica comportamentos suspeitos que eram invisíveis no AS-IS.
+
+**Impacto:**  
+- Sistema proativo  
+- Alertas automáticos  
+- Redução drástica de inconsistências
+
+---
+
+### **Oportunidade 2 — Melhoria de SLA/SLO**
+A nova arquitetura fornece evidências reais de disponibilidade, falhas e reprocessos.
+
+---
+
+
+### **Oportunidade 3 — Interoperabilidade via Logs + IA**
+A IA interpreta as mudanças e alerta sobre anomalias.
+
+---
+
+### **Evidências do TO-BE**
+
+| RNF | Evidência Esperada |
+|------|--------------------|
+| Segurança | >95% detecção de acessos indevidos; <5 min resposta a incidentes; >99% bloqueio de uploads maliciosos |
+| Rastreabilidade | Auditoria < 2 min; logs ausentes < 1%; versionamento válido > 98% |
+| Disponibilidade | SLO monitorado em pipeline; evidência via logs; estabilidade crescente |
+| Integridade | IA detectando regressões, inconsistências, alterações suspeitas |
+| Interoperabilidade | Captação por evento + análise semântica |
+
+---
+
+### **Pitch – Riscos e Oportunidades (Estratégias)**
+
+&emsp;O sistema atual do PMO foi projetado para armazenar documentos, não para garantir segurança, rastreabilidade e integridade em escala. A combinação de Miro, SharePoint e Power BI cria pontos de quebra operacionais e riscos críticos, com dados descentralizados e difícil auditoria. 
+
+&emsp;A nova arquitetura transforma esse cenário ao consolidar tudo em um **hub de auditoria imutável no GitHub**, enquanto uma IA analisa continuamente os logs em busca de anomalias e inconsistências. Riscos de segurança, falhas de rastreabilidade e erros humanos tornam-se oportunidades de automação, precisão, confiabilidade e visão estratégica. O PMO migra de um modo reativo e manual para uma operação proativa, monitorada, inteligente e resiliente.
+
+---
+
+## 14.3. Seleção e Foco dos RNFs
+
+### **RNF Selecionado 1 — Rastreabilidade (RNF Fundamental)**
+
+#### **Por que foi escolhido?**
+- É impossível auditar o sistema atual com segurança.  
+- O Miro gera PDFs estáticos e o SharePoint possui históricos incompletos.  
+- Não existe “quem alterou o quê e quando” de forma confiável.  
+- Sem rastreabilidade, a IA não pode operar.
+
+#### **Evidências do Problema no AS-IS**
+- Auditorias exigem horas/dias.  
+- Logs descentralizados ou inexistentes.  
+- PMO precisa verificar manualmente inconsistências.
+
+#### **Meta no TO-BE**
+- Auditorias em segundos  
+- 100% das alterações registradas
+
+---
+
+### **RNF Selecionado 2 — Segurança/Integridade (Detecção de Anomalias)**
+
+#### **Por que foi escolhido?**
+- O sistema atual aceita qualquer dado como verdadeiro.  
+- Não há análise de regressões, padrões suspeitos ou adulterações.  
+- Dados inconsistentes alimentam relatórios estratégicos sem validação.  
+
+#### **Evidências do Problema no AS-IS**
+- Variações bruscas de orçamento não detectadas  
+- Edição fora do horário comercial ignorada  
+- Regressão de progresso não percebida  
+- 0 mecanismos de detecção automatizada
+
+#### **Meta no TO-BE**
+- IA identificando padrões anômalos  
+- Alertas em tempo real  
+- Melhoria de integridade e confiança dos dados
+
+---
+
+### **Evidências da Seleção dos RNFs**
+
+#### **Evidências do Processo**
+- Matriz de risco 3×5 mostrou riscos críticos de segurança e rastreabilidade.  
+- Vulnerabilidades recorrentes nos fluxos do SharePoint e Miro.  
+- Gargalos operacionais por falta de versionamento real.  
+- Impacto direto na tomada de decisão do PMO.
+
+#### **Evidências do Valor de Negócio**
+- RNFs selecionados eliminam os principais pontos de quebra.  
+- Habilitam a IA, que depende de logs completos.  
+- Garantem integridade, confiabilidade e governança.
+
+---
+
+### **Pitch — Identificação e Seleção dos RNFs**
+&emsp;A seleção dos RNFs não foi feita pela necessidade operacional e pelo impacto direto no negócio. Entre todas as vulnerabilidades do AS-IS, duas se destacam: a incapacidade do sistema de rastrear mudanças e a incapacidade de analisar se essas mudanças são coerentes. 
+
+&emsp;A nova arquitetura transforma esses riscos em pilares: Toda decisão arquitetural deriva desses dois RNFs, que sustentam o resto da solução — interoperabilidade, disponibilidade, segurança e eficiência.
+
+&emsp;Esses RNFs foram selecionados porque são as peças fundamentais que elevam o sistema de um conjunto de ferramentas isoladas para uma plataforma segura, inteligente e resiliente.
+
+---
+
 
 # Referências
 
