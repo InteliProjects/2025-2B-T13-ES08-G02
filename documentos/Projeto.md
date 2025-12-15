@@ -2799,6 +2799,99 @@ A IA interpreta as mudanças e alerta sobre anomalias.
 
 ---
 
+## 14.4. Componentes e Tecnologias Utilizadas
+&emsp;Esta seção detalha a stack tecnológica selecionada para a nova arquitetura do PMO do metrô. A escolha das tecnologias foi guiada pelos Business Drivers de **Rastreabilidade** e **Segurança**, adotando uma abordagem **Serverless (Sem Servidor)** e **Event-Driven (Orientada a Eventos)** para maximizar a escalabilidade e minimizar custos operacionais (OPEX).
+
+### Visão Geral da Stack
+
+| Camada | Tecnologia Principal | Componentes Específicos |
+| :--- | :--- | :--- |
+| **Entrada (Ingestion)** | AWS Serverless | API Gateway, Lambda (Node.js) |
+| **Persistência** | NoSQL Database | Amazon DynamoDB, DynamoDB Streams |
+| **Processamento e IA** | AWS Lambda + Google AI | Lambda (Python), Google Gemini, S3 (Layers) |
+| **Notificação** | AWS Messaging | Amazon SES, Lambda (Node.js) |
+| **Infraestrutura** | IaC (Infrastructure as Code) | Terraform |
+| **Qualidade** | Testing Frameworks | Pytest, Jest, Moto, GitHub Actions |
+
+---
+
+### Detalhamento dos Componentes e Justificativas
+
+&emsp;Abaixo, descrevemos cada componente implementado na arquitetura "TO-BE" e a racionalidade por trás de sua escolha, considerando os trade-offs analisados.
+
+#### Camada de Ingestão e API
+&emsp;Responsável por receber os dados dos sistemas de origem (Miro, SharePoint/Simulador) de forma segura e performática.
+
+- **Amazon API Gateway (HTTP API)**
+  - **Função:** Ponto de entrada único para o sistema, expondo endpoints REST (`POST /logs`).
+  - **Justificativa:** Serviço gerenciado que oferece proteção nativa contra ataques (DDoS), controle de tráfego (Throttling) e baixo custo. A escolha pelo modelo HTTP API (vs REST API) priorizou a performance e menor latência para a ingestão rápida.
+
+- **AWS Lambda `receive_data` (Runtime: Node.js)**
+  - **Função:** Ingestão, validação de schema, normalização de dados e cálculo de features derivadas (ex: `is_night_operation`).
+  - **Justificativa:** A natureza *event-driven* permite escalar de zero a milhares de requisições simultâneas sem provisionamento de servidores. O Node.js foi escolhido para esta função devido ao seu excelente desempenho em operações de I/O assíncronas (Network/DB).
+
+#### Camada de Persistência (Log Imutável)
+&emsp;O coração da rastreabilidade do sistema, garantindo que nenhum dado seja perdido ou alterado indevidamente.
+
+- **Amazon DynamoDB**
+  - **Função:** Armazenamento dos logs de auditoria no formato NoSQL (Schemaless).
+  - **Justificativa:**
+    - **Performance de Escrita:** Capaz de lidar com picos de ingestão (Write-heavy workload).
+    - **Flexibilidade:** Permite armazenar estruturas de dados variáveis (logs do Miro vs. logs do Project) sem migrações de schema rígidas.
+    - **Custo:** O modelo *On-Demand* elimina custos de capacidade ociosa.
+    - **Streams:** Recurso nativo fundamental para a arquitetura orientada a eventos, acionando o processamento apenas quando novos dados chegam.
+
+#### Camada de Inteligência e Processamento (Segurança)
+&emsp;Responsável pela análise cognitiva e detecção de anomalias que regras estáticas não capturam.
+
+- **AWS Lambda `process_data` (Runtime: Python 3.12)**
+  - **Função:** Orquestrador da análise. Lê do DynamoDB Stream, prepara o prompt e invoca a IA.
+  - **Justificativa:** Python é a linguagem nativa para Data Science e IA. A separação em uma Lambda dedicada implementa o padrão CQRS (segregação entre escrita e leitura/processamento), evitando que a análise pesada bloqueie a ingestão de dados.
+
+- **Google Gemini (Modelos: 1.5 Flash / 2.0 Flash)**
+  - **Função:** Motor de IA Generativa para análise semântica e comportamental dos logs.
+  - **Justificativa:** Ao contrário de regras estáticas (ex: `if valor > x`), o Gemini consegue interpretar contexto (ex: "texto corrompido", "justificativa incoerente"). O modelo "Flash" foi escolhido pelo equilíbrio ideal entre baixa latência e custo reduzido para alto volume de requisições.
+
+- **AWS Lambda Layers + Amazon S3**
+  - **Função:** Gerenciamento de dependências pesadas (`google-genai`, `pydantic`).
+  - **Justificativa:** O limite de tamanho de deploy da AWS Lambda (50MB zipado) impede o upload direto dessas bibliotecas. A solução arquitetural foi utilizar o S3 para armazenar as Layers, permitindo que a função carregue o ambiente de IA dinamicamente.
+
+#### Camada de Notificação e Resposta
+&emsp;Fecha o ciclo de segurança alertando os gestores proativamente.
+
+- **AWS Lambda `send_email`**
+  - **Função:** Formatação segura (sanitização HTML) e envio de alertas.
+  - **Justificativa:** Desacoplamento da lógica de notificação. Se o serviço de e-mail falhar, isso não afeta a análise nem a ingestão.
+
+- **Amazon SES (Simple Email Service)**
+  - **Função:** Serviço de entrega de e-mails transacionais.
+  - **Justificativa:** Alta entregabilidade e integração nativa com o ecossistema AWS, eliminando a necessidade de gerenciar servidores SMTP.
+
+#### Infraestrutura e DevOps
+&emsp;Garante que o ambiente seja reprodutível, testável e auditável.
+
+- **Terraform (Infrastructure as Code - IaC)**
+  - **Função:** Provisionamento e gerenciamento de todo o ciclo de vida da infraestrutura.
+  - **Justificativa:** Permite versionar a infraestrutura (Git), garantindo que os ambientes de desenvolvimento, teste e produção sejam idênticos. Mitiga parcialmente o *Vendor Lock-in* ao usar uma linguagem declarativa padrão de mercado.
+
+- **GitHub Actions**
+  - **Função:** Pipeline de CI/CD e execução de testes automatizados.
+  - **Justificativa:** Automação do fluxo de desenvolvimento, rodando testes de rastreabilidade (batch stress tests) periodicamente para garantir a integridade do sistema.
+
+- **Frameworks de Teste (Jest, Pytest, Moto)**
+  - **Função:** Validação unitária, integração e mocks.
+  - **Justificativa:** A biblioteca **Moto** é crucial para simular serviços da AWS (como DynamoDB) localmente, permitindo testar a lógica de negócio sem incorrer em custos de nuvem.
+
+### Resumo dos Benefícios da Stack Escolhida
+
+&emsp;A combinação dessas tecnologias permitiu atingir os resultados mensurados na Sprint 5:
+
+1.  **Redução de Custos:** Migração de servidores dedicados para modelo *pay-per-use* (-92.5% OPEX estimado).
+2.  **Escalabilidade:** Capacidade comprovada de processar 50+ requisições simultâneas sem degradação.
+3.  **Segurança:** IA integrada detectando 94% das anomalias que passavam despercebidas.
+4.  **Manutenibilidade:** Separação clara de responsabilidades em microsserviços.
+
+
 
 # Referências
 
