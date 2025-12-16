@@ -1,0 +1,126 @@
+DOCUMENTO MESTRE DE PROJETO - HACKATHON GEMINI FOR EDUCATION
+Versão: 3.0 (Final Architecture - Hybrid AI)
+Data de Atualização: 13/12/2025
+Status: Pronto para Implementação
+
+==============================================================================
+PARTE 1: O CAMPO DE BATALHA (O HACKATHON)
+==============================================================================
+
+1.1. O OBJETIVO DO EVENTO
+   - Nome: 1° Hackathon Gemini for Education: Inovação Universitária.
+   - Tema Central: "Saúde Mental e Desempenho Acadêmico de Estudantes de Ensino Médio".
+   - Desafio: Preparar para o ENEM reduzindo a ansiedade através de tecnologia Google.
+
+1.2. CRITÉRIOS DE SUCESSO (DO OR DIE)
+   - Ferramentas Obrigatórias: Gemini Gems (Cérebro), Gemini Canvas (Interface).
+   - Viabilidade Técnica: Código funcional e robusto.
+   - Saúde Mental (ODS 3): Mecânicas ativas de redução de estresse (não apenas dicas de texto).
+   - Escalabilidade: Arquitetura que suporta uso contínuo sem perder o histórico do aluno.
+
+==============================================================================
+PARTE 2: A SOLUÇÃO (O PRODUTO)
+==============================================================================
+
+2.1. CONCEITO: "ATLAS RPG ENGINE"
+   - Um sistema de Game-Based Learning onde a IA (Atlas) atua como "Mestre de RPG", convertendo questões áridas do ENEM em missões narrativas imersivas.
+   - Diferencial: O jogo roda no navegador (Canvas) mas consome Inteligência Artificial em tempo real para gerar imagens e validar respostas.
+
+2.2. A PERSONAGEM: ATLAS
+   - Função: Mentora, Programadora e Psicóloga.
+   - Personalidade: Empática, encorajadora, adapta o tom conforme a ansiedade do usuário.
+
+==============================================================================
+PARTE 3: ARQUITETURA TÉCNICA (HYBRID AI ENGINE)
+==============================================================================
+
+3.1. O FLUXO DE GERAÇÃO (ATLAS COMO CONFIGURADORA)
+   - A Atlas NÃO escreve o código do jogo do zero a cada turno (risco de erro de sintaxe).
+   - A Atlas utiliza um "Template Engine" (baseado no código `gemini_code_test.txt`).
+   - O trabalho da Atlas é gerar apenas o JSON de Configuração (`STORY_ARCS`) e injetá-lo no template HTML/JS robusto.
+
+3.2. O FRONTEND (SMART CLIENT NO CANVAS)
+   - Tecnologia: Single-Page Application (HTML/CSS/JS).
+   - Visual: Pixel Art Obrigatório (via CSS Effects e geração de imagens por IA).
+   - Bootloader Inteligente:
+     1. Verifica o cache (`localStorage`) para ver se as imagens do cenário já existem.
+     2. Se não existirem, chama a API `imagen-4.0-generate-001` em tempo real durante a tela de carregamento.
+     3. Garante transições instantâneas durante o gameplay.
+
+3.3. O "CÉREBRO" EM TEMPO REAL
+   - NLU (Entendimento de Linguagem Natural): O jogo chama a API `gemini-2.5-flash` via `fetch()` direto do navegador para:
+     1. Interpretar a resposta do aluno (além de simples Regex).
+     2. Detectar frustração no texto.
+     3. Decidir se o aluno avança ou precisa de uma dica.
+
+==============================================================================
+PARTE 4: JORNADA DO USUÁRIO (USER JOURNEY)
+==============================================================================
+
+FASE 1: O "HANDSHAKE" (No Chat do Gems)
+   - Atlas: "Olá! Possui um Pergaminho de Memória (JSON) anterior?"
+   - Se SIM: Restaura estado (XP, Ansiedade, Histórico).
+   - Se NÃO: Coleta Nome, Curso Desejado e Nível de Stress Inicial.
+
+FASE 2: O SETUP DA MISSÃO
+   - Escolha do Universo (Todos Pixel Art): Cyberpunk, Medieval ou Sci-Fi.
+   - Escolha do Conteúdo: Ex: "Física" -> Atlas sugere "Eletrodinâmica".
+
+FASE 3: A COMPILAÇÃO
+   - Atlas busca questões na Base de Conhecimento (PDFs do ENEM).
+   - Atlas adapta os enunciados para o tema escolhido (Contextualização).
+   - Atlas gera o código final para o Canvas.
+
+FASE 4: O GAMEPLAY (No Canvas Fullscreen)
+   - Tela de Boot: Gera/Carrega assets visuais.
+   - Loop de 5 Fases:
+     1. Narrativa Imersiva.
+     2. Desafio (Questão ENEM adaptada).
+     3. Interação via Chat (Processada pelo Gemini Flash).
+     4. Mecânicas de Saúde Mental (Box Breathing se errar 2x).
+     5. Feedback Visual (Pixel Art).
+
+FASE 5: O DEBRIEFING
+   - Vitória no Boss Final.
+   - Resumo Pedagógico.
+   - Geração do Token (JSON): Usuário copia o código para salvar o progresso.
+
+==============================================================================
+PARTE 5: ESTRATÉGIA DE SAÚDE MENTAL ("ANTI-TILT")
+==============================================================================
+
+5.1. REENQUADRAMENTO COGNITIVO (REFRAMING)
+   - O sistema nunca diz "Resposta Errada".
+   - A Atlas diz: "A frequência não sincronizou. Tente ajustar a variável X..." (Trata o erro como parte da mecânica de jogo).
+
+5.2. INTERVENÇÃO TÁTICA (BOX BREATHING)
+   - Gatilho: 2 erros consecutivos ou linguagem agressiva/frustrada detectada pela IA.
+   - Ação: O jogo pausa. Uma animação de respiração (4s inspire, 4s segure, 4s expire) aparece para "Recarregar Energia Mental".
+
+==============================================================================
+PARTE 6: SCHEMA DE DADOS (O JSON)
+==============================================================================
+
+Estrutura que a Atlas gera para configurar o jogo:
+
+{
+  "theme_prompt": "pixel art style, cyberpunk city, neon rain",
+  "player_stats": { "hp": 100, "anxiety_level": "medium" },
+  "story_arcs": [
+    {
+      "id": "fase_1",
+      "loc": "Portão do Firewall",
+      "visual_prompt": "a large digital gate blocked by red lasers",
+      "objective": "Calcular a Resistência",
+      "enem_context": {
+        "question": "Questão 145 - ENEM 2023 (Adaptada)",
+        "concept_explanation": "Lei de Ohm: R = V/I"
+      }
+    }
+    // ... repete para 5 fases
+  ]
+}
+
+==============================================================================
+FIM DO DOCUMENTO
+Este arquivo é a base para o desenvolvimento do System Prompt e validação da entrega.
