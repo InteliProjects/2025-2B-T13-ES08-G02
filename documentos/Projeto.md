@@ -2890,8 +2890,6 @@ A IA interpreta as mudanças e alerta sobre anomalias.
 3.  **Segurança:** IA integrada detectando 94% das anomalias que passavam despercebidas.
 4.  **Manutenibilidade:** Separação clara de responsabilidades em microsserviços.
 
-Com base nas informações extraídas das Seções 3 e 9 do `Projeto.md`, aqui está o texto para a nova seção **14.5**, focado no diagnóstico e pitch da arquitetura atual (AS-IS) através das evidências de simulação.
-
 ---
 
 ## **14.5. Simulação do sistema atual**
