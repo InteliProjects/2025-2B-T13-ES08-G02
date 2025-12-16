@@ -2566,7 +2566,21 @@ Como consequência da escolha pelo modelo AP, o sistema adota o padrão de **Con
 ---
 
 # 14. Evolução Arquitetural
-## 14.1. Business Drivers e Desafios de Evolução: Diagnóstico do Sistema Atual (AS-IS)
+
+## 14.1. Timeline da Evolução: A Jornada de Maturação do Sistema
+
+A construção da nova arquitetura do MetroHub não foi um salto linear, mas um processo evolutivo guiado pela mitigação de riscos e validação de Requisitos Não Funcionais (RNFs). Abaixo, consolidamos a timeline das Sprints e como cada fase contribuiu para sair de um modelo manual para uma arquitetura inteligente.
+
+| Fase / Sprint | Foco da Evolução | Entregável Arquitetural | RNF Controlado |
+| :--- | :--- | :--- | :--- |
+| **Sprint 1 & 2: Diagnóstico** | Mapeamento do "AS-IS" e identificação de dores. | Descoberta dos "pontos de quebra" entre Miro e SharePoint. Identificação da falta de logs. | **Análise de Negócio** (Identificação da falta de Rastreabilidade). |
+| **Sprint 3: Estratégia** | Definição do "TO-BE" e Seleção de Tecnologias. | Decisão pelo modelo **Serverless** (AWS) para reduzir OPEX e **NoSQL** (DynamoDB) para flexibilidade. | **Escalabilidade** e **Manutenibilidade** (Decisão por IaC/Terraform). |
+| **Sprint 4: Fundação** | Implementação do Core de Ingestão. | Construção do Pipeline: API Gateway + Lambda + DynamoDB. O sistema passa a ouvir e gravar eventos. | **Rastreabilidade** (Garantia de ingestão e persistência de dados brutos). |
+| **Sprint 5: Inteligência** | Implementação de IA e Validação Matemática. | Integração com **Google Gemini** para análise semântica e Simulação de **Cadeias de Markov** para prova de conceito. | **Segurança** (Detecção de anomalias) e **Confiabilidade** (Validação estatística). |
+
+---
+
+## 14.2. Business Drivers e Desafios de Evolução: Diagnóstico do Sistema Atual (AS-IS)
 
 &emsp;O sistema atual do Metrô de São Paulo opera como um **Escritório de Gestão de Portfólio (PMO)**, responsável por centralizar, monitorar e auditar projetos estratégicos de infraestrutura e transporte.
 
@@ -2641,7 +2655,7 @@ A gestão pública exige rastreabilidade total.
 &emsp;O sistema atual cumpriu seu papel de digitalizar processos básicos, mas atingiu seu teto evolutivo. Ele é caracterizado por **alta fricção operacional, baixa confiabilidade de dados e segurança reativa**. A evolução para uma arquitetura baseada em eventos, logs imutáveis e análise ativa por IA não é apenas uma melhoria técnica, mas um imperativo de negócio para garantir a sustentabilidade e a governança do portfólio do Metrô.
 
 
-## 14.2 Riscos e Oportunidades como Requisitos Não Funcionais  
+## 14.3 Riscos e Oportunidades como Requisitos Não Funcionais  
 
 ### **RNF 1 — Segurança**
 **Riscos associados:**
@@ -2734,7 +2748,7 @@ A IA interpreta as mudanças e alerta sobre anomalias.
 
 ---
 
-## 14.3. Seleção e Foco dos RNFs
+## 14.4. Seleção e Foco dos RNFs
 
 ### **RNF Selecionado 1 — Rastreabilidade (RNF Fundamental)**
 
@@ -2799,7 +2813,7 @@ A IA interpreta as mudanças e alerta sobre anomalias.
 
 ---
 
-## 14.4. Componentes e Tecnologias Utilizadas
+## 14.5. Componentes e Tecnologias Utilizadas
 &emsp;Esta seção detalha a stack tecnológica selecionada para a nova arquitetura do PMO do metrô. A escolha das tecnologias foi guiada pelos Business Drivers de **Rastreabilidade** e **Segurança**, adotando uma abordagem **Serverless (Sem Servidor)** e **Event-Driven (Orientada a Eventos)** para maximizar a escalabilidade e minimizar custos operacionais (OPEX).
 
 ### Visão Geral da Stack
