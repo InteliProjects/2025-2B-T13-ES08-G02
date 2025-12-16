@@ -1,7 +1,7 @@
 <Table>
   <tr>
-    <td><a href= "https://www.metro.sp.gov.br/"><img src="img/logo-metrosp.png" alt="Centro Paula Souza" border="0"></td>
-    <td>
+    <td width="50%"><a href= "https://www.metro.sp.gov.br/"><img src="img/logo-metrosp.png" alt="Centro Paula Souza" border="0"></td>
+    <td width="50%">
       <a href= "https://www.inteli.edu.br/"><img src="img/logo-Inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0"></a>
     </td>
   </tr>
@@ -23,7 +23,90 @@
 
 # Sumário
 
-Incluir Sumário
+- [1. Introdução](#1-introdução)
+  - [1.1 Termos e Abreviações](#11-termos-e-abreviações)
+  - [1.2 Contexto e Motivação](#12-contexto-e-motivação)
+  - [1.3 Objetivo](#13-objetivo)
+- [2. Descrição do Sistema Atual](#2-descrição-do-sistema-atual)
+  - [2.1 Visão Geral e Contexto de Negócio](#21-visão-geral-e-contexto-de-negócio)
+  - [2.2 Riscos e Oportunidades](#22-riscos-e-oportunidades)
+- [3. Visão de Modelo Comportamental (Simulação do Sistema Atual)](#3-visão-de-modelo-comportamental-simulação-do-sistema-atual)
+  - [3.1 Estrutura Estática do Modelo](#31-estrutura-estática-do-modelo)
+    - [3.1.1 RNFs Selecionados para Simulação](#311-rnfs-selecionados-para-simulação)
+    - [3.1.2 Elementos do Sistema Envolvidos nos RNFs](#312-elementos-do-sistema-envolvidos-nos-rnfs)
+    - [3.1.3 Estrutura e Conexões entre os Elementos](#313-estrutura-e-conexões-entre-os-elementos)
+    - [3.1.4 Parâmetros da Simulação](#314-parâmetros-da-simulação)
+  - [3.2 Modelagem Comportamental e Simulação dos RNFs](#32-modelagem-comportamental-e-simulação-dos-rnfs)
+    - [3.2.1 Cenários de Simulação Definidos](#321-cenários-de-simulação-definidos)
+    - [3.2.2 Níveis de Simulação e Foco das Melhorias](#322-níveis-de-simulação-e-foco-das-melhorias)
+    - [3.2.3 Dados e Evidências da Simulação](#323-dados-e-evidências-da-simulação)
+  - [3.3 Consolidação dos Resultados da Simulação](#33-consolidação-dos-resultados-da-simulação)
+    - [3.3.1 Análise Integrada dos Resultados](#331-análise-integrada-dos-resultados)
+      - [3.3.1.1 Principais Achados Esperados](#3311-principais-achados-esperados)
+      - [3.3.1.2 Comparação AS-IS vs TO-BE](#3312-comparação-as-is-vs-to-be)
+      - [3.3.1.3 Implicações para a Arquitetura do Sistema](#3313-implicações-para-a-arquitetura-do-sistema)
+    - [3.3.2 Evidências e Métricas de Validação](#332-evidências-e-métricas-de-validação)
+    - [3.3.3 Recomendações Arquiteturais](#333-recomendações-arquiteturais)
+- [4. Arquitetura do Sistema Novo – Especificação de Requisitos](#4-arquitetura-do-sistema-novo--especificação-de-requisitos)
+  - [4.1 Requisitos Não Funcionais do Sistema Novo](#41-requisitos-não-funcionais-do-sistema-novo)
+  - [4.2 Justificativas e Melhorias Esperadas](#42-justificativas-e-melhorias-esperadas)
+  - [4.3 Consolidação dos Requisitos e Diretrizes para a Nova Arquitetatura](#43-consolidação-dos-requisitos-e-diretrizes-para-a-nova-arquitetatura)
+- [5. Avaliação dos Mecanismos Utilizados no Sistema Atual (Diagnóstico ATAM)](#5-avaliação-dos-mecanismos-utilizados-no-sistema-atual-diagnóstico-atam)
+  - [5.1 Revisão do Mapa de RNFs e Vulnerabilidades](#51-revisão-do-mapa-de-rnfs-e-vulnerabilidades)
+  - [5.2 Táticas Arquiteturais e Componentes Adotados](#52-táticas-arquiteturais-e-componentes-adotados)
+  - [5.3 Análise de Causas e Impactos](#53-análise-de-causas-e-impactos)
+- [6. Especificação da Solução Técnica do Sistema Novo](#6-especificação-da-solução-técnica-do-sistema-novo)
+  - [6.1 Revisão do Mapa de RNFs do Sistema Novo](#61-revisão-do-mapa-de-rnfs-do-sistema-novo)
+  - [6.2 Táticas Arquiteturais e Componentes Adotados](#62-táticas-arquiteturais-e-componentes-adotados)
+  - [6.3 Justificativas Arquiteturais e Racional das Decisões](#63-justificativas-arquiteturais-e-racional-das-decisões)
+  - [6.4 Consolidação Técnica da Solução](#64-consolidação-técnica-da-solução)
+- [8. Implementação dos Mecanismos Arquiteturais](#8-implementação-dos-mecanismos-arquiteturais)
+  - [8.1 Testes e Validação dos Mecanismos](#81-testes-e-validação-dos-mecanismos)
+- [9. Revisão do Modelo de Simulação do Sistema Novo](#9-revisão-do-modelo-de-simulação-do-sistema-novo)
+  - [9.1. RNF Segurança: Detecção de Anomalias por IA](#91-rnf-segurança-detecção-de-anomalias-por-ia)
+  - [9.2. RNF Rastreabilidade: Integridade Documental](#92-rnf-rastreabilidade-integridade-documental)
+  - [9.3. Síntese das Simulações](#93-síntese-das-simulações)
+- [10. Ajustes na Implementação](#10-ajustes-na-implementação)
+  - [10.1. Identificação de Ajustes a Serem Implementados](#101-identificação-de-ajustes-a-serem-implementados)
+    - [10.1.1. Mapa de Ajustes Baseados nos Testes Não Funcionais](#1011-mapa-de-ajustes-baseados-nos-testes-não-funcionais)
+    - [10.1.2. Critérios de Aceitação por Ajuste](#1012-critérios-de-aceitação-por-ajuste)
+  - [10.2. Códigos dos Ajustes](#102-códigos-dos-ajustes)
+    - [10.2.1. Organização e Atualização da Documentação de Código](#1021-organização-e-atualização-da-documentação-de-código)
+    - [10.2.2. Código no GitHub](#1022-código-no-github)
+  - [10.3. Melhorias Implementadas e Próximos Passos](#103-melhorias-implementadas-e-próximos-passos)
+    - [10.3.1. Melhorias Consolidadas](#1031-melhorias-consolidadas)
+    - [10.3.2. O Que Faltou e Pode Ser Melhorado (Backlog)](#1032-o-que-faltou-e-pode-ser-melhorado-backlog)
+    - [10.3.3. Recomendações para Deploy em Produção](#1033-recomendações-para-deploy-em-produção)
+  - [10.4. Síntese dos Ajustes](#104-síntese-dos-ajustes)
+- [11. Mapa e Resultados de Testes Automatizados](#11-mapa-e-resultados-de-testes-automatizados)
+  - [11.1 Mapa de Testes Automatizados](#111-mapa-de-testes-automatizados)
+    - [11.1.1 RNF 1: Rastreabilidade (Ingestão e Persistência)](#1111-rnf-1-rastreabilidade-ingestão-e-persistência)
+    - [11.1.2 RNF 2: Seguranca (Deteccao de Anomalias)](#1112-rnf-2-seguranca-deteccao-de-anomalias)
+  - [11.2 Registros de Testes Automatizados](#112-registros-de-testes-automatizados)
+    - [11.2.1 Resultados: Front-End / Gerador de Logs](#1121-resultados-front-end--gerador-de-logs)
+    - [11.2.2 Resultados: Componente ReceiveData (Ingestão)](#1122-resultados-componente-receivedata-ingestão)
+    - [11.2.3 Resultados: Componente ProcessData (Análise e IA)](#1123-resultados-componente-processdata-análise-e-ia)
+    - [11.2.4 Resultados: Teste Automatizado de Rastreabilidade (RNF 1)](#1124-resultados-teste-automatizado-de-rastreabilidade-rnf-1)
+    - [11.2.5 Resultados: Lambda de Alerta de Anomalias / Envio de E-mail (`send_email`)](#1125-resultados-lambda-de-alerta-de-anomalias--envio-de-e-mail-send_email)
+  - [11.3 Avaliação dos Resultados e Limites do Sistema](#113-avaliação-dos-resultados-e-limites-do-sistema)
+  - [11.4 Avaliação dos Riscos Resultantes](#114-avaliação-dos-riscos-resultantes)
+- [12. Medição e Avaliação do Sistema Novo](#12-medição-e-avaliação-do-sistema-novo-1)
+  - [12.1 Medições Comportamentais (Dinâmicas)](#121-medições-comportamentais-dinâmicas)
+  - [12.2 Medições Estruturais (Estáticas)](#122-medições-estruturais-estáticas)
+  - [12.3 Análise Integrada e Storytelling de Dados](#123-análise-integrada-e-storytelling-de-dados)
+  - [12.4 Justificativa da Estratégia de Testes e Relação com RNFs](#124-justificativa-da-estratégia-de-testes-e-relação-com-rnfs)
+  - [12.5 Trade-offs e Teorema CAP](#125-trade-offs-e-teorema-cap)
+- [13. Tradeoffs Arquiteturais](#13-tradeoffs-arquiteturais)
+  - [13.1 Mapeamento de Tradeoffs de Arquitetura de Acordo com Requisitos Conflitantes](#131-mapeamento-de-tradeoffs-de-arquitetura-de-acordo-com-requisitos-conflitantes)
+  - [13.2 Evidência dos Tradeoffs com Base em Medidas Realizadas](#132-evidência-dos-tradeoffs-com-base-em-medidas-realizadas)
+- [14. Evolução Arquitetural](#14-evolução-arquitetural)
+  - [14.1. Business Drivers e Desafios de Evolução: Diagnóstico do Sistema Atual (AS-IS)](#141-business-drivers-e-desafios-de-evolução-diagnóstico-do-sistema-atual-as-is)
+  - [14.2 Riscos e Oportunidades como Requisitos Não Funcionais](#142-riscos-e-oportunidades-como-requisitos-não-funcionais)
+  - [14.3. Seleção e Foco dos RNFs](#143-seleção-e-foco-dos-rnfs)
+  - [14.4. Componentes e Tecnologias Utilizadas](#144-componentes-e-tecnologias-utilizadas)
+- [Referências](#referências)
+
+
 
 # Projeto · Módulo 08 – Arquitetura Digital Segura e Tolerante a Falhas
 
@@ -2406,8 +2489,6 @@ Esses resultados fornecem **evidência objetiva** de que a Lambda de envio de e-
   - **Mitigação:** A implementação de _Human-in-the-loop_ através das notificações de e-mail permite que um operador humano valide o alerta antes de tomar ações drásticas. Além disso, a engenharia de prompt foi refinada para priorizar a explicação lógica (`reason`) antes do veredito, aumentando a confiabilidade da IA.
 
 ---
-
-# 12. Medição e Avaliação do Sistema Novo
 
 # 12. Medição e Avaliação do Sistema Novo
 
