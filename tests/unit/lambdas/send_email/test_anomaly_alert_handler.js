@@ -5,12 +5,12 @@ const { marshall } = require('@aws-sdk/util-dynamodb');
 const {
   createHandleDynamoStream,
   escapeHtml
-} = require('../src/handlers/anomalyAlertHandler');
+} = require('../../../../lambdas/send_email/src/handlers/anomalyAlertHandler');
 const {
   recordHasAnomaly,
   unmarshallNewImage,
   buildLogContext
-} = require('../src/utils/dynamo');
+} = require('../../../../lambdas/send_email/src/utils/dynamo');
 
 test('recordHasAnomaly considera apenas eventos DynamoDB com flag verdadeira', () => {
   const recordOk = {

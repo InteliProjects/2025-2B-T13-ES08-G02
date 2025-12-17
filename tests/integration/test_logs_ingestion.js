@@ -10,7 +10,7 @@
 const { DynamoDBClient } = require("@aws-sdk/client-dynamodb");
 const { DynamoDBDocumentClient, GetCommand } = require("@aws-sdk/lib-dynamodb");
 const https = require('https');
-const MetroLogGenerator = require('../../../lambdas/receive_data/MetroLogGenerator');
+const MetroLogGenerator = require('../../lambdas/receive_data/MetroLogGenerator');
 
 // ============================================
 // CONFIGURAÇÕES

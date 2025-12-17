@@ -4,7 +4,7 @@
 
 const request = require("supertest");
 const express = require("express");
-const logRoutes = require("../routes/logRoutes");
+const logRoutes = require("../../../../../src/miro-log-simulator/backend/src/routes/logRoutes");
 
 const app = express();
 app.use(express.json());
