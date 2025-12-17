@@ -2919,6 +2919,38 @@ As simulações comprovam que a arquitetura atual atua como um **"Funil de Falha
 
 
 
+---
+
+## **14.6. Decisões arquiteturais e simulações**
+**Evidências e Pitch: Do Caos Manual à Inteligência Automatizada**
+
+Para reverter o cenário de vulnerabilidade diagnosticado na seção anterior, a nova arquitetura foi desenhada com base em duas diretrizes inegociáveis: **Auditoria** e **Análise Proativa**. As decisões técnicas foram validadas por novas simulações de Cadeia de Markov, comprovando a eficácia das táticas adotadas.
+
+#### **1. Táticas Arquiteturais e Decisões Chave**
+Abandonamos o modelo monolítico e manual em favor de uma arquitetura **Serverless e Orientada a Eventos**, focada em escalabilidade e inteligência. As principais táticas implementadas foram:
+
+* **Ingestão Desacoplada (API Gateway + Lambda):** Para eliminar os gargalos manuais, implementamos uma porta de entrada capaz de receber eventos de múltiplas fontes (Miro, SharePoint) de forma assíncrona, garantindo que a captura do dado nunca bloqueie a operação do usuário.
+* **Persistência Schemaless (DynamoDB):** Para resolver o RNF de Rastreabilidade, adotamos um banco NoSQL para criar um log de auditoria imutável ("Append-Only"). Isso permite armazenar estruturas de dados variadas sem rigidez de schema, garantindo que "nenhum dado seja deixado para trás".
+* **Análise Cognitiva (Google Gemini + Lambda Python):** Para resolver o RNF de Segurança, substituímos a validação humana por IA Generativa. Diferente de regras estáticas (ex: `if x > 10`), o Gemini analisa a semântica e o contexto das alterações, identificando anomalias complexas como "textos corrompidos" ou "justificativas incoerentes".
+
+#### **2. Evidências da Simulação (Cenário TO-BE)**
+A modelagem matemática do novo sistema (detalhada na **Seção 9**) demonstra uma transformação radical nos indicadores de risco e qualidade. O sistema deixa de convergir para a falha e passa a convergir para o sucesso.
+
+**Resultados de Segurança (Impacto da IA):**
+
+* **Redução de Incidentes:** A taxa de incidentes confirmados despencou de **27.3% (AS-IS) para apenas 1.6% (TO-BE)**, uma redução de **94.1%** no risco operacional.
+* **Monitoramento Ativo:** O tempo de operação monitorada por inteligência saltou de **4.0% para 76.2%**, garantindo vigilância proativa na maior parte do ciclo de vida do projeto.
+* **Precisão:** A precisão na detecção de ameaças subiu de **12.6% para 39.4%**, com redução drástica de falsos positivos, aumentando a confiança dos gestores no sistema.
+
+**Resultados de Rastreabilidade (Impacto do Log Imutável):**
+
+* **Garantia de Integridade:** A taxa de sucesso na rastreabilidade (documentos em estado íntegro/auditável) subiu de **0% para 82.0%**.
+* **Resiliência:** Mesmo quando ocorrem falhas, os mecanismos de recuperação assistida garantem que **85%** dos casos sejam corrigidos, evitando a perda total de dados que era certa no sistema anterior.
+
+### **Pitch da Solução (TO-BE)**
+A arquitetura proposta transforma o PMO de um **"Funil de Falha"** para um **"Funil de Sucesso"**. Aceitamos o trade-off de introduzir dependências externas (API de IA) e latência de processamento assíncrono em troca de um ganho exponencial em segurança e governança.
+
+O novo sistema não apenas armazena dados; ele **entende** os dados. Saímos de uma operação onde 100% dos documentos tendiam à degradação para um ambiente onde **82% da integridade é garantida matematicamente**, permitindo que o Metrô escale sua operação com segurança auditável e inteligência preditiva.
 
 # Referências
 
