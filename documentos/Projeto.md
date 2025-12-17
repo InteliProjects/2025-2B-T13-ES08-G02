@@ -2409,7 +2409,6 @@ Esses resultados fornecem **evidência objetiva** de que a Lambda de envio de e-
 
 # 12. Medição e Avaliação do Sistema Novo
 
-# 12. Medição e Avaliação do Sistema Novo
 
 &emsp;O modelo de medição foi projetado para avaliar exatamente os mecanismos utilizados na arquitetura: ingestão assíncrona (medida por latência), persistência idempotente e confiável (medida por integridade do DynamoDB), e inteligência aplicada (medida por acurácia da IA).
 &emsp;Cada métrica está diretamente associada a um componente arquitetural crítico, garantindo que o modelo não mede “coisas aleatórias”, mas sim aquilo que a arquitetura realmente promete entregar.
@@ -2890,6 +2889,34 @@ A IA interpreta as mudanças e alerta sobre anomalias.
 2.  **Escalabilidade:** Capacidade comprovada de processar 50+ requisições simultâneas sem degradação.
 3.  **Segurança:** IA integrada detectando 94% das anomalias que passavam despercebidas.
 4.  **Manutenibilidade:** Separação clara de responsabilidades em microsserviços.
+
+---
+
+## **14.5. Simulação do sistema atual**
+**Diagnóstico e Pitch: A Vulnerabilidade da Arquitetura AS-IS**
+
+Para validar a necessidade de evolução, submetemos a arquitetura atual (baseada em SharePoint, Miro e processos manuais) a simulações de estresse utilizando **Cadeias de Markov** e modelagem comportamental. O objetivo foi quantificar matematicamente os riscos operacionais que, até então, eram apenas percepções qualitativas.
+
+Os resultados das simulações (detalhados na **Seção 3** e **Seção 9**) diagnosticam o sistema atual não apenas como ineficiente, mas como estruturalmente vulnerável.
+
+#### **1. O Cenário de Segurança: "Cegueira Operacional"** 
+A simulação do fluxo de detecção de anomalias revelou que a arquitetura atual é fundamentalmente reativa. Como não existe um motor de análise contínua, o sistema "confia cegamente" em qualquer input.
+
+* **Evidência de Cegueira:** O sistema passa **48.2% do tempo em "operação normal" sem nenhum monitoramento**, deixando uma janela massiva para que erros ou ataques ocorram sem detecção.
+* **Alta Taxa de Incidentes:** Devido à falta de prevenção, **27.3%** das operações simuladas resultaram em incidentes de segurança confirmados no longo prazo.
+* **Baixa Eficácia Humana:** A dependência da triagem manual resultou em uma precisão de apenas **12.6%**, gerando **8% de falsos positivos** — o que causa fadiga de alerta nos gestores e descredibiliza os controles existentes.
+
+#### **2. O Cenário de Rastreabilidade: O "Funil de Falha"** 
+A simulação do ciclo de vida documental (criação, edição, armazenamento) evidenciou que a falta de logs imutáveis torna impossível garantir a integridade dos dados ao longo do tempo.
+
+* **Convergência para o Erro:** O modelo matemático demonstrou que, no cenário AS-IS, a probabilidade de um documento manter sua integridade auditável tende a **0%**. Inevitavelmente, **100% dos documentos convergem para o estado de "Falha Total" (CI - Comprometimento de Integridade)** devido à volatilidade dos logs manuais e à desconexão entre Miro e SharePoint.
+* **Ausência de Recuperação:** Uma vez que a integridade é perdida (ex: um dado é sobrescrito sem log), o sistema atual não possui mecanismos de recuperação (rollback) confiáveis.
+
+#### **Conclusão do Pitch (AS-IS)**
+As simulações comprovam que a arquitetura atual atua como um **"Funil de Falha"**: ela aceita dados sem validação e degrada a integridade da informação ao longo do tempo. A mudança não é uma questão de "melhoria de performance", mas de **sobrevivência da governança**, pois o sistema atual é matematicamente incapaz de garantir a segurança e a rastreabilidade exigidas pelo negócio.
+
+
+
 
 
 
