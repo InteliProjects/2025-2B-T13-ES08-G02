@@ -53,20 +53,16 @@ Este documento registra a gestão evolutiva do projeto, servindo como um diário
   - [4.4 Outras Políticas Relevantes](#44-outras-políticas-relevantes)
 - [5. Análise Post Mortem](#5-análise-post-mortem)
   - [5.1 Sucessos do Projeto](#51-sucessos-do-projeto)
-  - [5.2 Oportunidades de Melhoria](#52-oportunidades-de-melhoria)
-  - [5.3 Lições Aprendidas](#53-lições-aprendidas)
-- [5. Análise Post Mortem](#5-análise-post-mortem-1)
-  - [5.1 Sucessos do Projeto](#51-sucessos-do-projeto-1)
     - [Maturidade Processual e Evolução Contínua](#maturidade-processual-e-evolução-contínua)
     - [Gestão Ativa de Riscos](#gestão-ativa-de-riscos)
     - [Mitigação Bem-Sucedida da Centralização de Conhecimento](#mitigação-bem-sucedida-da-centralização-de-conhecimento)
     - [Disciplina Técnica e Rastreabilidade](#disciplina-técnica-e-rastreabilidade)
     - [Resiliência Frente a Fatores Externos](#resiliência-frente-a-fatores-externos)
-  - [5.2 Oportunidades de Melhoria](#52-oportunidades-de-melhoria-1)
+  - [5.2 Oportunidades de Melhoria](#52-oportunidades-de-melhoria)
     - [Planejamento de Capacidade Mais Conservador](#planejamento-de-capacidade-mais-conservador)
     - [Uso Consistente das Ferramentas ao Longo do Tempo](#uso-consistente-das-ferramentas-ao-longo-do-tempo)
     - [Antecipação de Riscos Sazonais](#antecipação-de-riscos-sazonais)
-  - [5.3 Lições Aprendidas](#53-lições-aprendidas-1)
+  - [5.3 Lições Aprendidas](#53-lições-aprendidas)
 
 # 2. Avaliação das Sprints
 Nesta seção, é realizada uma análise crítica de cada Sprint concluída, detalhando as principais atividades, os resultados, os pontos fortes e as dificuldades encontradas.
@@ -220,18 +216,6 @@ Esta seção detalha os riscos identificados que podem impactar o cronograma, a 
 - **Pareamento Obrigatório:** Implementado para tarefas classificadas como G (garante compartilhamento de contexto e reduz o Risco R-05: Centralização).
 - **Checklist de qualidade**: antes do merge, conferir cobertura mínima, linters e atualizações de documentação.
 - **Comunicação externa**: decisões validadas com professores ou Escritório de Projetos são registradas na ata de workshop (task S4-05).
-
-# 5. Análise Post Mortem
-*(Esta seção será preenchida consolidando todos os aprendizados ao final do projeto)*
-
-## 5.1 Sucessos do Projeto
-*(A ser preenchido ao final do projeto)*
-
-## 5.2 Oportunidades de Melhoria
-*(A ser preenchido ao final do projeto)*
-
-## 5.3 Lições Aprendidas
-*(A ser preenchido ao final do projeto)*
 
 
 # 5. Análise Post Mortem
