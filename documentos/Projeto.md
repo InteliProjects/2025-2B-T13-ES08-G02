@@ -630,6 +630,28 @@ O fluxo operacional da nova arquitetura implementa os RNFs da seguinte maneira:
     - A Lambda atualiza o item no DynamoDB com a explicação da IA.
     - Se for uma anomalia, a função `process_data` invoca assincronamente a `send_email` para alertar o PMO imediatamente.
 
+## 6.5. Visão Arquitetural (Modelo C4)
+
+Para detalhar a estrutura lógica e física da solução proposta, utilizamos o modelo C4 para representar o Contexto e os Containers do sistema MetroHub.
+
+### Nível 1: Diagrama de Contexto
+Este diagrama situa o sistema MetroHub no ecossistema do Metrô-SP, evidenciando as integrações com sistemas legados (SharePoint, Miro) e os usuários (Gestores PMO).
+
+<div align="center">
+  <sub>Figura 6.5.1 - C4 Nível 1: Diagrama de Contexto</sub>
+  <img src="/home/zedakombi/2025-2B-T13-ES08-G02/documentos/img/Secao6/c4_level_context.png" width="80%" />
+  <sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
+
+### Nível 2: Diagrama de Containers
+Este diagrama explode o sistema MetroHub para detalhar seus principais containers implantáveis (API Gateway, Lambdas, DynamoDB) e as tecnologias escolhidas.
+
+<div align="center">
+  <sub>Figura 6.5.2 - C4 Nível 2: Diagrama de Containers</sub>
+  <img src="/home/zedakombi/2025-2B-T13-ES08-G02/documentos/img/Secao6/c4_level2_containers.png" width="80%" />
+  <sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
+
 ---
 
 # 8. Implementação dos Mecanismos Arquiteturais
@@ -637,7 +659,7 @@ O fluxo operacional da nova arquitetura implementa os RNFs da seguinte maneira:
 <br/>
 <div align="center">
   <sub>Figura 8 - Diagrama da Nova Arquitetura Serverless</sub>
-  <img src="img/new_arq_metro.png" width="100%" />
+  <img src="/home/zedakombi/2025-2B-T13-ES08-G02/documentos/img/Secao7/new_arq_metro.png.png" width="100%" />
   <sup>Fonte: Material produzido pelos autores (2025)</sup>
 </div>
 <br/>
