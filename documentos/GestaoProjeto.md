@@ -31,23 +31,37 @@
 Este documento registra a gestão evolutiva do projeto, servindo como um diário de bordo para o progresso do grupo. O objetivo é documentar e analisar o desempenho a cada Sprint, formalizar a gestão de riscos identificados e consolidar os aprendizados ao final do ciclo. Este é um documento vivo, atualizado ao final de cada Sprint.
 
 # Sumário
+- [Nome do Projeto: MetroHub](#nome-do-projeto-metrohub)
+  - [Nome do Grupo: Estação Brigadeiro](#nome-do-grupo-estação-brigadeiro)
+  - [Integrantes:](#integrantes)
 - [1. Introdução](#1-introdução)
+- [Sumário](#sumário)
 - [2. Avaliação das Sprints](#2-avaliação-das-sprints)
   - [2.1 Sprint 1](#21-sprint-1)
   - [2.2 Sprint 2](#22-sprint-2)
   - [2.3 Sprint 3](#23-sprint-3)
+    - [Rastreabilidade: Evolução dos Indicadores Processuais](#rastreabilidade-evolução-dos-indicadores-processuais)
   - [2.4 Sprint 4](#24-sprint-4)
+    - [Rastreabilidade: Evolução dos Indicadores Processuais](#rastreabilidade-evolução-dos-indicadores-processuais-1)
   - [2.5 Sprint 5](#25-sprint-5)
 - [3. Análise de Riscos](#3-análise-de-riscos)
   - [3.1 Matriz de Riscos](#31-matriz-de-riscos)
-- [4. Gestão do Processo de Desenvolvimento](#4-gestao-do-processo-de-desenvolvimento)
+- [4. Gestão do Processo de Desenvolvimento](#4-gestão-do-processo-de-desenvolvimento)
   - [4.1 Dailies](#41-dailies)
   - [4.2 Uso do GitHub](#42-uso-do-github)
   - [4.3 Commits](#43-commits)
   - [4.4 Outras Políticas Relevantes](#44-outras-políticas-relevantes)
 - [5. Análise Post Mortem](#5-análise-post-mortem)
   - [5.1 Sucessos do Projeto](#51-sucessos-do-projeto)
+    - [Maturidade Processual e Evolução Contínua](#maturidade-processual-e-evolução-contínua)
+    - [Gestão Ativa de Riscos](#gestão-ativa-de-riscos)
+    - [Mitigação Bem-Sucedida da Centralização de Conhecimento](#mitigação-bem-sucedida-da-centralização-de-conhecimento)
+    - [Disciplina Técnica e Rastreabilidade](#disciplina-técnica-e-rastreabilidade)
+    - [Resiliência Frente a Fatores Externos](#resiliência-frente-a-fatores-externos)
   - [5.2 Oportunidades de Melhoria](#52-oportunidades-de-melhoria)
+    - [Planejamento de Capacidade Mais Conservador](#planejamento-de-capacidade-mais-conservador)
+    - [Uso Consistente das Ferramentas ao Longo do Tempo](#uso-consistente-das-ferramentas-ao-longo-do-tempo)
+    - [Antecipação de Riscos Sazonais](#antecipação-de-riscos-sazonais)
   - [5.3 Lições Aprendidas](#53-lições-aprendidas)
 
 # 2. Avaliação das Sprints
@@ -203,14 +217,80 @@ Esta seção detalha os riscos identificados que podem impactar o cronograma, a 
 - **Checklist de qualidade**: antes do merge, conferir cobertura mínima, linters e atualizações de documentação.
 - **Comunicação externa**: decisões validadas com professores ou Escritório de Projetos são registradas na ata de workshop (task S4-05).
 
+
 # 5. Análise Post Mortem
-*(Esta seção será preenchida consolidando todos os aprendizados ao final do projeto)*
+
+Esta seção consolida os aprendizados obtidos ao longo de todo o ciclo do projeto, analisando de forma crítica os principais sucessos, as oportunidades de melhoria e as lições aprendidas. Diferente das análises por Sprint, este post mortem adota uma visão sistêmica, conectando decisões de processo, escolhas técnicas e fatores humanos aos resultados alcançados.
 
 ## 5.1 Sucessos do Projeto
-*(A ser preenchido ao final do projeto)*
+
+### Maturidade Processual e Evolução Contínua
+
+Um dos maiores sucessos do projeto foi a capacidade do grupo de evoluir o próprio processo de trabalho de forma consciente e rastreável. Ao longo das Sprints, problemas não foram apenas identificados, mas tratados com ações claras, verificáveis e acompanhadas por indicadores.
+
+Exemplos claros dessa maturidade incluem:
+- A institucionalização da validação contínua com professores, que eliminou riscos de desalinhamento de escopo.
+- O fechamento efetivo de riscos críticos como R-02 (Ferramenta de Gestão) e R-05 (Centralização de Conhecimento).
+
+Esse ciclo de identificação → ação → verificação → fechamento demonstra domínio real de práticas ágeis, indo além da aplicação superficial de ritos.
+
+### Gestão Ativa de Riscos
+
+Diferente de projetos onde riscos são apenas listados, o MetroHub utilizou a matriz de riscos como ferramenta viva de gestão. O Risco R-01 (indisponibilidade de membros) foi corretamente identificado desde a Sprint 1 como o principal fator externo de impacto e permaneceu sendo monitorado e tratado ao longo de todo o projeto.
+
+A criação de mecanismos como:
+- Alerta de Capacidade nas Dailies
+- Contato constante por meio de canais digitais
+- Pareamento obrigatório em tarefas críticas
+- Redistribuição preventiva de tarefas
+
+Mostra que a equipe trabalhou com riscos, mais do que para eliminar, para adminstrar.
+
+### Mitigação Bem-Sucedida da Centralização de Conhecimento
+
+A identificação da centralização técnica como risco (R-05) na Sprint 3 foi um ponto de virada importante. Em vez de aceitar a dependência de especialistas como algo inevitável, o grupo implementou ações concretas — principalmente o Pareamento Obrigatório — que resultaram na real distribuição de contexto arquitetural.
+
+O sucesso dessa ação é comprovado pelo fechamento formal do risco na Sprint 4, fortalecendo a resiliência técnica do time e reduzindo a vulnerabilidade do projeto.
+
+### Disciplina Técnica e Rastreabilidade
+
+A consolidação de políticas claras de uso do GitHub, padronização de commits, pull requests obrigatórios e ligação entre Trello, issues e código garantiu alta rastreabilidade entre planejamento, implementação e entrega.
+
+Essas práticas facilitaram revisões, validações e aproximaram o projeto de padrões profissionais de mercado.
+
+### Resiliência Frente a Fatores Externos
+
+O projeto foi desenvolvido sob forte pressão externa: processos seletivos, estágios, feriados prolongados, provas e fim de módulo. Ainda assim, o grupo demonstrou resiliência organizacional ao adaptar escopo, repriorizar tarefas e manter entregas críticas.
+
+Essa capacidade de adaptação foi fundamental para sustentar o progresso do projeto até o final.
+
 
 ## 5.2 Oportunidades de Melhoria
-*(A ser preenchido ao final do projeto)*
+
+### Planejamento de Capacidade Mais Conservador
+
+Apesar da boa gestão reativa, ficou evidente que o grupo poderia ter adotado desde o início um planejamento mais conservador de capacidade, assumindo explicitamente que a disponibilidade real seria menor do que a ideal.
+
+A recorrência do Risco R-01 mostra que, mesmo bem gerenciado, ele impactou decisões e ritmo ao longo de todo o projeto.
+
+### Uso Consistente das Ferramentas ao Longo do Tempo
+
+A regressão no uso do Trello identificada na Sprint 4 (R-06) indica que processos consolidados ainda dependem de disciplina contínua. A ferramenta funcionou muito bem quando usada corretamente, mas perdeu eficiência quando deixou de refletir o estado real do trabalho.
+
+Isso reforça que processos não se sustentam sozinhos — precisam de manutenção ativa.
+
+### Antecipação de Riscos Sazonais
+
+Riscos como provas, férias e encerramento de módulo (R-07) poderiam ter sido mapeados mais cedo, permitindo um planejamento de escopo ainda mais realista nas Sprints finais.
+
 
 ## 5.3 Lições Aprendidas
-*(A ser preenchido ao final do projeto)*
+
+- Gestão de riscos eficaz exige acompanhamento contínuo, não apenas identificação inicial.
+- Pareamento não é custo: é investimento em resiliência técnica e continuidade do projeto.
+- Ferramentas de gestão só geram valor quando refletem a realidade do trabalho.
+- Validação frequente com stakeholders reduz retrabalho e aumenta a qualidade percebida das entregas.
+- Planejamento precisa considerar capacidade real, não ideal.
+- Um time maduro não é o que evita problemas, mas o que responde rapidamente a eles com ações concretas.
+
+Por fim, o projeto deixou claro que processos bem definidos, comunicação aberta e responsabilidade coletiva são tão determinantes quanto decisões técnicas para o sucesso de um sistema real.
