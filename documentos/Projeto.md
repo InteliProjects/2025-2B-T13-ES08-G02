@@ -438,7 +438,7 @@ Controle de riscos e mitigação:
 
 | RNF Crítico         | Indicador de Melhoria                                                | Sistema Atual (AS-IS)                                                      | Sistema Novo (TO-BE)                                               |
 | :------------------ | :------------------------------------------------------------------- | :------------------------------------------------------------------------- | :----------------------------------------------------------------- |
-| **Rastreabilidade** | Tempo para auditar uma alteração específica (Quem/O quê/Quando).     | Horas / Dias. (Análise manual de logs descentralizados, se existirem).     | Segundos. (Consulta direta da IA no log centralizado do GitHub).   |
+| **Rastreabilidade** | Tempo para auditar uma alteração específica (Quem/O quê/Quando).     | Horas / Dias. (Análise manual de logs descentralizados, se existirem).     | Segundos. (Consulta direta da IA no log centralizado do DynamoDB).   |
 | **Segurança**       | Tempo para detectar uma "movimentação suspeita" (ex: input anômalo). | BInfinito / Manual. (O sistema não detecta, depende da descoberta humana). | Tempo Real / Horário. (Monitoramento contínuo ou em lote pela IA). |
 
 ---
@@ -1024,7 +1024,7 @@ A arquitetura proposta (TO BE) **transforma o sistema**:
 **2. Validação Automatizada (VAL)**
 
 - **Decisão:** Validação de integridade antes da disponibilização
-- **Tática:** Verificação de hash + versionamento automático no GitHub
+- **Tática:** Verificação de hash + persistência no DynamoDB
 - **Benefício:** 88% dos docs validados vão direto para estado OK
 
 **3. Mecanismos de Resiliência (AUDIT + REC)**
@@ -2557,7 +2557,7 @@ Como consequência da escolha pelo modelo AP, o sistema adota o padrão de **Con
 
 # 13. Tradeoffs Arquiteturais
 
-&emsp;A transição da arquitetura descentralizada (SharePoint + Miro + Processos Manuais) para a nova arquitetura centralizada e automatizada (GitHub + AWS Serverless + IA) introduziu mudanças significativas. Abaixo, detalham-se os tradeoffs (relações de compromisso) identificados, onde o ganho em requisitos críticos exigiu concessões em outros aspectos.
+&emsp;A transição da arquitetura descentralizada (SharePoint + Miro + Processos Manuais) para a nova arquitetura centralizada e automatizada (AWS Serverless + IA) introduziu mudanças significativas. Abaixo, detalham-se os tradeoffs (relações de compromisso) identificados, onde o ganho em requisitos críticos exigiu concessões em outros aspectos.
 
 ## 13.1 Mapeamento de Tradeoffs de Arquitetura de Acordo com Requisitos Conflitantes
 
@@ -2693,7 +2693,7 @@ O SharePoint aceita links públicos, versionamento superficial e não detecta al
 ### **RNF 2 — Rastreabilidade**
 **Riscos associados:**
 - Logs indisponíveis (R8)  
-- Sincronização inconsistente SharePoint ↔ GitHub (R3)  
+- Sincronização inconsistente SharePoint ↔ AWS (R3)  
 - Ausência de histórico detalhado
 
 **Como o sistema atual falha:**  
