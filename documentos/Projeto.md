@@ -1,8 +1,8 @@
 <Table>
   <tr>
-    <td><a href= "https://www.metro.sp.gov.br/"><img src="img/logo-metrosp.png" alt="Centro Paula Souza" border="0"></td>
-    <td>
-      <a href= "https://www.inteli.edu.br/"><img src="img/logo-Inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0"></a>
+    <td width="50%"><a href= "https://www.metro.sp.gov.br/"><img src="img/logo-metrosp.png" alt="Centro Paula Souza" border="0"></td> <br>
+    <td width="50%">
+      <a href= "https://www.inteli.edu.br/"><img src="img/logo-Inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0"></a> <br>
     </td>
   </tr>
 </table>
@@ -23,7 +23,94 @@
 
 # Sumário
 
-Incluir Sumário
+- [1. Introdução](#1-introdução)
+  - [1.1 Termos e Abreviações](#11-termos-e-abreviações)
+  - [1.2 Contexto e Motivação](#12-contexto-e-motivação)
+  - [1.3 Objetivo](#13-objetivo)
+- [2. Descrição do Sistema Atual](#2-descrição-do-sistema-atual)
+  - [2.1 Visão Geral e Contexto de Negócio](#21-visão-geral-e-contexto-de-negócio)
+  - [2.2 Riscos e Oportunidades](#22-riscos-e-oportunidades)
+- [3. Visão de Modelo Comportamental (Simulação do Sistema Atual)](#3-visão-de-modelo-comportamental-simulação-do-sistema-atual)
+  - [3.1 Estrutura Estática do Modelo](#31-estrutura-estática-do-modelo)
+    - [3.1.1 RNFs Selecionados para Simulação](#311-rnfs-selecionados-para-simulação)
+    - [3.1.2 Elementos do Sistema Envolvidos nos RNFs](#312-elementos-do-sistema-envolvidos-nos-rnfs)
+    - [3.1.3 Estrutura e Conexões entre os Elementos](#313-estrutura-e-conexões-entre-os-elementos)
+    - [3.1.4 Parâmetros da Simulação](#314-parâmetros-da-simulação)
+  - [3.2 Modelagem Comportamental e Simulação dos RNFs](#32-modelagem-comportamental-e-simulação-dos-rnfs)
+    - [3.2.1 Cenários de Simulação Definidos](#321-cenários-de-simulação-definidos)
+    - [3.2.2 Níveis de Simulação e Foco das Melhorias](#322-níveis-de-simulação-e-foco-das-melhorias)
+    - [3.2.3 Dados e Evidências da Simulação](#323-dados-e-evidências-da-simulação)
+  - [3.3 Consolidação dos Resultados da Simulação](#33-consolidação-dos-resultados-da-simulação)
+    - [3.3.1 Análise Integrada dos Resultados](#331-análise-integrada-dos-resultados)
+      - [3.3.1.1 Principais Achados Esperados](#3311-principais-achados-esperados)
+      - [3.3.1.2 Comparação AS-IS vs TO-BE](#3312-comparação-as-is-vs-to-be)
+      - [3.3.1.3 Implicações para a Arquitetura do Sistema](#3313-implicações-para-a-arquitetura-do-sistema)
+    - [3.3.2 Evidências e Métricas de Validação](#332-evidências-e-métricas-de-validação)
+    - [3.3.3 Recomendações Arquiteturais](#333-recomendações-arquiteturais)
+- [4. Arquitetura do Sistema Novo – Especificação de Requisitos](#4-arquitetura-do-sistema-novo--especificação-de-requisitos)
+  - [4.1 Requisitos Não Funcionais do Sistema Novo](#41-requisitos-não-funcionais-do-sistema-novo)
+  - [4.2 Justificativas e Melhorias Esperadas](#42-justificativas-e-melhorias-esperadas)
+  - [4.3 Consolidação dos Requisitos e Diretrizes para a Nova Arquitetatura](#43-consolidação-dos-requisitos-e-diretrizes-para-a-nova-arquitetatura)
+- [5. Avaliação dos Mecanismos Utilizados no Sistema Atual (Diagnóstico ATAM)](#5-avaliação-dos-mecanismos-utilizados-no-sistema-atual-diagnóstico-atam)
+  - [5.1 Revisão do Mapa de RNFs e Vulnerabilidades](#51-revisão-do-mapa-de-rnfs-e-vulnerabilidades)
+  - [5.2 Táticas Arquiteturais e Componentes Adotados](#52-táticas-arquiteturais-e-componentes-adotados)
+  - [5.3 Análise de Causas e Impactos](#53-análise-de-causas-e-impactos)
+- [6. Especificação da Solução Técnica do Sistema Novo](#6-especificação-da-solução-técnica-do-sistema-novo)
+  - [6.1 Revisão do Mapa de RNFs do Sistema Novo](#61-revisão-do-mapa-de-rnfs-do-sistema-novo)
+  - [6.2 Táticas Arquiteturais e Componentes Adotados](#62-táticas-arquiteturais-e-componentes-adotados)
+  - [6.3 Justificativas Arquiteturais e Racional das Decisões](#63-justificativas-arquiteturais-e-racional-das-decisões)
+  - [6.4 Consolidação Técnica da Solução](#64-consolidação-técnica-da-solução)
+  - [6.5 Visão Arquitetural (Modelo C4)](#65-visão-arquitetural-modelo-c4)
+- [8. Implementação dos Mecanismos Arquiteturais](#8-implementação-dos-mecanismos-arquiteturais)
+  - [8.1 Testes e Validação dos Mecanismos](#81-testes-e-validação-dos-mecanismos)
+- [9. Revisão do Modelo de Simulação do Sistema Novo](#9-revisão-do-modelo-de-simulação-do-sistema-novo)
+  - [9.1. RNF Segurança: Detecção de Anomalias por IA](#91-rnf-segurança-detecção-de-anomalias-por-ia)
+  - [9.2. RNF Rastreabilidade: Integridade Documental](#92-rnf-rastreabilidade-integridade-documental)
+  - [9.3. Síntese das Simulações](#93-síntese-das-simulações)
+- [10. Ajustes na Implementação](#10-ajustes-na-implementação)
+  - [10.1. Identificação de Ajustes a Serem Implementados](#101-identificação-de-ajustes-a-serem-implementados)
+    - [10.1.1. Mapa de Ajustes Baseados nos Testes Não Funcionais](#1011-mapa-de-ajustes-baseados-nos-testes-não-funcionais)
+    - [10.1.2. Critérios de Aceitação por Ajuste](#1012-critérios-de-aceitação-por-ajuste)
+  - [10.2. Códigos dos Ajustes](#102-códigos-dos-ajustes)
+    - [10.2.1. Organização e Atualização da Documentação de Código](#1021-organização-e-atualização-da-documentação-de-código)
+    - [10.2.2. Código no GitHub](#1022-código-no-github)
+  - [10.3. Melhorias Implementadas e Próximos Passos](#103-melhorias-implementadas-e-próximos-passos)
+    - [10.3.1. Melhorias Consolidadas](#1031-melhorias-consolidadas)
+    - [10.3.2. O Que Faltou e Pode Ser Melhorado (Backlog)](#1032-o-que-faltou-e-pode-ser-melhorado-backlog)
+    - [10.3.3. Recomendações para Deploy em Produção](#1033-recomendações-para-deploy-em-produção)
+  - [10.4. Síntese dos Ajustes](#104-síntese-dos-ajustes)
+- [11. Mapa e Resultados de Testes Automatizados](#11-mapa-e-resultados-de-testes-automatizados)
+  - [11.1 Mapa de Testes Automatizados](#111-mapa-de-testes-automatizados)
+    - [11.1.1 RNF 1: Rastreabilidade (Ingestão e Persistência)](#1111-rnf-1-rastreabilidade-ingestão-e-persistência)
+    - [11.1.2 RNF 2: Seguranca (Deteccao de Anomalias)](#1112-rnf-2-seguranca-deteccao-de-anomalias)
+  - [11.2 Registros de Testes Automatizados](#112-registros-de-testes-automatizados)
+    - [11.2.1 Resultados: Front-End / Gerador de Logs](#1121-resultados-front-end--gerador-de-logs)
+    - [11.2.2 Resultados: Componente ReceiveData (Ingestão)](#1122-resultados-componente-receivedata-ingestão)
+    - [11.2.3 Resultados: Componente ProcessData (Análise e IA)](#1123-resultados-componente-processdata-análise-e-ia)
+    - [11.2.4 Resultados: Teste Automatizado de Rastreabilidade (RNF 1)](#1124-resultados-teste-automatizado-de-rastreabilidade-rnf-1)
+    - [11.2.5 Resultados: Lambda de Alerta de Anomalias / Envio de E-mail (`send_email`)](#1125-resultados-lambda-de-alerta-de-anomalias--envio-de-e-mail-send_email)
+  - [11.3 Avaliação dos Resultados e Limites do Sistema](#113-avaliação-dos-resultados-e-limites-do-sistema)
+  - [11.4 Avaliação dos Riscos Resultantes](#114-avaliação-dos-riscos-resultantes)
+- [12. Medição e Avaliação do Sistema Novo](#12-medição-e-avaliação-do-sistema-novo)
+  - [12.1 Medições Comportamentais (Dinâmicas)](#121-medições-comportamentais-dinâmicas)
+  - [12.2 Medições Estruturais (Estáticas)](#122-medições-estruturais-estáticas)
+  - [12.3 Análise Integrada e Storytelling de Dados](#123-análise-integrada-e-storytelling-de-dados)
+  - [12.4 Justificativa da Estratégia de Testes e Relação com RNFs](#124-justificativa-da-estratégia-de-testes-e-relação-com-rnfs)
+  - [12.5 Trade-offs e Teorema CAP](#125-trade-offs-e-teorema-cap)
+- [13. Tradeoffs Arquiteturais](#13-tradeoffs-arquiteturais)
+  - [13.1 Mapeamento de Tradeoffs de Arquitetura de Acordo com Requisitos Conflitantes](#131-mapeamento-de-tradeoffs-de-arquitetura-de-acordo-com-requisitos-conflitantes)
+  - [13.2 Evidência dos Tradeoffs com Base em Medidas Realizadas](#132-evidência-dos-tradeoffs-com-base-em-medidas-realizadas)
+- [14. Evolução Arquitetural](#14-evolução-arquitetural)
+  - [14.1. Timeline da Evolução: A Jornada de Maturação do Sistema](#141-timeline-da-evolução-a-jornada-de-maturação-do-sistema)
+  - [14.2. Business Drivers e Desafios de Evolução: Diagnóstico do Sistema Atual (AS-IS)](#142-business-drivers-e-desafios-de-evolução-diagnóstico-do-sistema-atual-as-is)
+  - [14.3 Riscos e Oportunidades como Requisitos Não Funcionais](#143-riscos-e-oportunidades-como-requisitos-não-funcionais)
+  - [14.4. Seleção e Foco dos RNFs](#144-seleção-e-foco-dos-rnfs)
+  - [14.5. Componentes e Tecnologias Utilizadas](#145-componentes-e-tecnologias-utilizadas)
+  - [14.6. Simulação do sistema atual](#146-simulação-do-sistema-atual)
+  - [14.7. Decisões arquiteturais e simulações](#147-decisões-arquiteturais-e-simulações)
+- [Referências](#referências)
+
+
 
 # Projeto · Módulo 08 – Arquitetura Digital Segura e Tolerante a Falhas
 
@@ -43,13 +130,13 @@ O Metrô de São Paulo opera um Escritório de Gestão de Portfólio (PMO) respo
 A arquitetura atual apresenta vulnerabilidades críticas decorrentes de sua natureza descentralizada e dependência de processos manuais. Os principais "pontos de quebra" incluem: (1) transferência manual de dados do Miro para o SharePoint na criação de Termos de Abertura de Projeto (TAP), (2) incapacidade de leitura automática de cronogramas não padronizados (Excel, Project), forçando relatórios de avanço manuais, e (3) fragmentação do controle de acesso entre SharePoint e Power BI, criando gargalos operacionais e riscos de compliance.
 
 **Motivação para a Solução:**
-A evolução para uma arquitetura baseada em GitHub visa eliminar esses pontos de quebra através da automação da transferência de dados, implementação de controle de versão distribuído e centralização da auditoria. A solução proposta permitirá análises preditivas e estratégicas assistidas por IA, transformando o PMO de um sistema reativo para um sistema proativo capaz de simular portfólios e calcular probabilidades de benefícios em tempo real.
+A evolução para uma arquitetura Serverless na AWS visa eliminar esses pontos de quebra através da automação da transferência de dados, implementação de controle de versão distribuído e centralização da auditoria. A solução proposta permitirá análises preditivas e estratégicas assistidas por IA, transformando o PMO de um sistema reativo para um sistema proativo capaz de simular portfólios e calcular probabilidades de benefícios em tempo real.
 
 ## 1.3 Objetivo
 
 ### Objetivo Geral
 
-Desenvolver uma arquitetura digital segura e tolerante a falhas para o Escritório de Gestão de Portfólio (PMO) do Metrô de São Paulo, migrando do ecossistema atual (SharePoint + Miro) para uma solução baseada em GitHub, com integração de IA para automação de processos e análises preditivas.
+Desenvolver uma arquitetura digital segura e tolerante a falhas para o Escritório de Gestão de Portfólio (PMO) do Metrô de São Paulo, migrando do ecossistema atual (SharePoint + Miro) para uma solução Serverless (AWS), com integração de IA para automação de processos e análises preditivas.
 
 ### Objetivos Específicos
 
@@ -61,7 +148,7 @@ Desenvolver uma arquitetura digital segura e tolerante a falhas para o Escritór
 
 2. **Implementar Controle de Versão e Rastreabilidade**
 
-   - Migrar para sistema de controle de versão distribuído (GitHub)
+   - Implementar repositório de logs de auditoria imutável (DynamoDB)
    - Estabelecer auditoria centralizada com histórico completo de alterações
    - Garantir rastreabilidade de 100% das modificações em documentos estratégicos
 
@@ -100,9 +187,9 @@ Desenvolver uma arquitetura digital segura e tolerante a falhas para o Escritór
 
 <br/>
 <div align="center">
-  <sub>Figura 2.1.1 - Fluxo Atual do Sistema </sub>
-  <img src="img/Secao2/FluxoAtual.png" width="100%" />
-  <sup>Fonte: Material produzido pelos autores (2025)</sup>
+  <sub>Figura 2.1.1 - Fluxo Atual do Sistema </sub> <br>
+  <img src="img/FluxoAtual.png" width="100%" /> <br>
+  <sup>Fonte: Material produzido pelos autores (2025)</sup> <br>
 </div>
 <br/>
 
@@ -128,7 +215,7 @@ Desenvolver uma arquitetura digital segura e tolerante a falhas para o Escritór
 
 ## 2.2 Riscos e Oportunidades
 
-Nesta seção descrevemos os principais riscos e oportunidades do projeto para o Metrô-SP. O ponto de partida é o fluxo atual de ferramentas (Forms, Excel, SharePoint/Lists, Teams, Power Automate, Power BI, Miro e Copilot) e a visão futura com uma pipeline de integração entre SharePoint e GitHub para versionamento com branches, commits e GitFlow, usando a IA do GitHub e do ecossistema Microsoft apenas como serviço.
+Nesta seção descrevemos os principais riscos e oportunidades do projeto para o Metrô-SP. O ponto de partida é o fluxo atual de ferramentas (Forms, Excel, SharePoint/Lists, Teams, Power Automate, Power BI, Miro e Copilot) e a visão futura com uma pipeline de integração entre SharePoint e AWS para ingestão e auditoria, usando a IA generativa (Google Gemini) e do ecossistema Microsoft apenas como serviço.
 
 A gestão considera práticas reconhecidas de gestão de riscos e avaliação contínua: identificar, analisar, priorizar, tratar e monitorar. Para níveis de serviço, usamos a linguagem SLI, SLO e SLA com acompanhamento de orçamento de erro (ou seja, o limite máximo de erros ou indisponibilidade permitido em um período, conforme práticas de SRE).
 
@@ -138,14 +225,18 @@ A gestão considera práticas reconhecidas de gestão de riscos e avaliação co
 
 A matriz abaixo mostra a avaliação qualitativa dos riscos que identificamos durante o planejamento e discussões durante os DEVs. A Probabilidade varia de 1 (baixa) a 3 (alta) e o Impacto varia de 1 (baixo) a 5 (alto). O nível de risco é a combinação desses dois e a coloração indica severidade crescente.
 
-![Matriz de Risco](img/risk_matrix_reduced.png)
+<div align="center">
+  <sub>Figura 2.2.1 - Matriz de Risco</sub> <br> 
+  <img src="img/risk_matrix_reduced.png" width="80%" /> <br>
+  <sup>Fonte: Material produzido pelos autores (2025)</sup> <br>
+</div>
 
 Legenda dos itens da matriz:
 
 1. Segredos expostos (R7): risco de vazamento de tokens e senhas em repositórios ou pipelines.
-2. Exposição de dados (R1): acesso indevido a dados sensíveis no SharePoint ou no GitHub.
+2. Exposição de dados (R1): acesso indevido a dados sensíveis no SharePoint ou no DynamoDB.
 3. Commit sem revisão (R6): alterações diretas em branches principais sem revisão por pares.
-4. Sincronização inconsistente (R3): falhas ou atrasos na integração SharePoint ↔ GitHub.
+4. Sincronização inconsistente (R3): falhas ou atrasos na integração SharePoint ↔ AWS .
 5. Desempenho lento (R14): degradação de desempenho da pipeline.
 6. Vazamento via Copilots (R2): exposição de informações por uso inadequado de assistentes de IA.
 7. Limitação de taxa e cotas (R4): impacto das restrições e do controle de taxa nas APIs do Graph/SharePoint.
@@ -153,22 +244,22 @@ Legenda dos itens da matriz:
 9. Logs indisponíveis (R8): ausência de registros de execução ou auditoria quando necessários.
 10. Outros riscos (R15): espaço reservado para riscos residuais ou novos ainda não classificados.
 11. LGPD (R9): tratamento inadequado de dados pessoais e não conformidade legal.
-12. Atrasos na replicação (R10): tempo excessivo entre mudanças no SharePoint e registro no GitHub.
+12. Atrasos na replicação (R10): tempo excessivo entre mudanças no SharePoint e registro no Dynamo DB.
 13. Relatórios desatualizados (R11): dashboards e relatórios sem atualização no Power BI.
 14. Indisponibilidade Microsoft 365 (R12): incidentes externos que afetam os serviços.
 15. Falha de backup (R13): problemas que impedem restauração confiável dos dados.
 
 ### A. Riscos ligados ao sistema (técnico, de negócio e de compliance/lei)
 
-Segurança e privacidade: os itens R1, R2, R7 e R9 pedem controles como auditoria centralizada, rótulos de sensibilidade, menor privilégio no SharePoint e Teams, varredura de segredos no GitHub e configuração segura dos Copilots para manter dados dentro dos limites corporativos. A aderência à legislação de proteção de dados orienta políticas e registros de tratamento.
+Segurança e privacidade: os itens R1, R2, R7 e R9 pedem controles como auditoria centralizada, rótulos de sensibilidade, menor privilégio no SharePoint e Teams, varredura de segredos na AWS e configuração segura dos Copilots para manter dados dentro dos limites corporativos. A aderência à legislação de proteção de dados orienta políticas e registros de tratamento.
 
-Governança de código e rastreabilidade: os itens R6 e R8 exigem proteção de branches, revisões obrigatórias, verificações de status, commits assinados e aumento do período de retenção de artefatos e logs do GitHub. Registros de auditoria da organização devem ser coletados periodicamente.
+Governança de código e rastreabilidade: os itens R6 e R8 exigem proteção de branches, revisões obrigatórias, verificações de status, commits assinados e aumento do período de retenção de artefatos e logs do Dynamo DB. Registros de auditoria da organização devem ser coletados periodicamente.
 
 Limites e disponibilidade de plataformas: os itens R3, R4, R5 e R12 pedem uso de notificações de mudança do Graph com repetição e backoff, paginação e indexação para contornar limites de consulta, atenção ao limite de 5.000 itens em listas e acompanhamento da saúde dos serviços Microsoft 365 para gerir incidentes.
 
 ### B. Oportunidades de melhoria dos SLAs
 
-Evidenciar sucesso e falha: a própria execução no GitHub Actions registra status, duração e logs, permitindo medir taxa de sucesso, falha e novas tentativas. Os logs de auditoria do GitHub e do Microsoft Purview mostram quem alterou o quê e quando.
+Evidenciar sucesso e falha: a própria execução no GitHub Actions registra status, duração e logs, permitindo medir taxa de sucesso, falha e novas tentativas. Os logs do CloudWatch e DynamoDB mostram quem alterou o quê e quando.
 
 Evidenciar disponibilidade e incidentes: a definição de SLO de disponibilidade da pipeline, com orçamento de erro e ritmo de consumo, permite pausar mudanças quando a estabilidade está em risco. Incidentes devem ser registrados com referência ao histórico de saúde do Microsoft 365.
 
@@ -180,13 +271,12 @@ Aumentar tolerância a falhas: empregar idempotência por chave natural (item e 
 
 ## Conclusão
 
-Com a matriz 3×5, cada quadrado recebe um risco concreto e rastreável, facilitando a priorização e a comunicação. Os riscos mais críticos concentram-se em confidencialidade, governança de mudanças e limites de plataforma. As oportunidades de melhoria se apoiam em métricas claras de serviço, trilhas de auditoria integradas e automações de reprocesso. A proposta SharePoint ↔ GitHub, com uso responsável de IA, cria uma base objetiva para reduzir risco residual e melhorar continuamente a confiabilidade do portfólio do Metrô.
+Com a matriz 3×5, cada quadrado recebe um risco concreto e rastreável, facilitando a priorização e a comunicação. Os riscos mais críticos concentram-se em confidencialidade, governança de mudanças e limites de plataforma. As oportunidades de melhoria se apoiam em métricas claras de serviço, trilhas de auditoria integradas e automações de reprocesso. A proposta SharePoint ↔ AWS, com uso responsável de IA, cria uma base objetiva para reduzir risco residual e melhorar continuamente a confiabilidade do portfólio do Metrô.
 
 ---
 
 # 3. Visão de Modelo Comportamental (Simulação do Sistema Atual)
-
-Esta seção apresenta a modelagem comportamental do sistema atual do PMO do Metrô-SP, focando na simulação de cenários críticos relacionados aos Requisitos Não Funcionais de **Segurança** e **Rastreabilidade**. A análise visa quantificar as vulnerabilidades identificadas na arquitetura atual (SharePoint + Miro) através de experimentos controlados que reproduzem condições operacionais reais, fornecendo evidências empíricas para justificar a migração para a nova arquitetura baseada em GitHub. Os resultados obtidos estabelecerão métricas basais que demonstrarão objetivamente a necessidade de evolução arquitetural e os benefícios esperados da nova solução.
+Esta seção apresenta a modelagem comportamental do sistema atual do PMO do Metrô-SP, focando na simulação de cenários críticos relacionados aos Requisitos Não Funcionais de **Segurança** e **Rastreabilidade**. A análise visa quantificar as vulnerabilidades identificadas na arquitetura atual (SharePoint + Miro) através de experimentos controlados que reproduzem condições operacionais reais, fornecendo evidências empíricas para justificar a migração para a nova arquitetura baseada em Serverless na AWS. Os resultados obtidos estabelecerão métricas basais que demonstrarão objetivamente a necessidade de evolução arquitetural e os benefícios esperados da nova solução.
 
 ---
 
@@ -301,9 +391,9 @@ O funcionário cria documentos no Miro, exporta-os manualmente para o SharePoint
 | RNF                 | Nível         | Descrição                                                                        | Resultado Esperado                                               |
 | :------------------ | :------------ | :------------------------------------------------------------------------------- | :--------------------------------------------------------------- |
 | **Segurança**       | N1 (atual)    | SharePoint com permissões padrão e links públicos                                | Alta vulnerabilidade e falta de rastreamento                     |
-| **Segurança**       | N2 (proposto) | GitHub com controle de branches, histórico e autenticação Git                    | Detecção automática de alterações e maior controle de permissões |
+| **Segurança**       | N2 (proposto) | AWS com logs e análise de IA                   | Detecção automática de alterações e maior controle de permissões |
 | **Rastreabilidade** | N1 (atual)    | Histórico de versões parcial e descentralizado                                   | Dificuldade de auditar e validar dados                           |
-| **Rastreabilidade** | N2 (proposto) | Histórico consolidado no GitHub com commits versionados e Copilot para consultas | Rastreabilidade total e auditoria automatizada                   |
+| **Rastreabilidade** | N2 (proposto) | Histórico consolidado no DynamoDB com registros de logs | Rastreabilidade total e auditoria automatizada                   |
 
 ### 3.2.3 Dados e Evidências da Simulação
 
@@ -349,7 +439,7 @@ _Esta seção será preenchida após a execução e análise dos testes de simul
 
 #### 3.3.1.3 Implicações para a Arquitetura do Sistema
 
-- **Justificativas Técnicas**: Evidências que suportam a migração para GitHub
+- **Justificativas Técnicas**: Evidências que suportam a migração para AWS Serveless
 - **Benefícios Quantificados**: Redução de tempo e esforço operacional
 - **Riscos Mitigados**: Vulnerabilidades que serão eliminadas na nova arquitetura
 
@@ -411,9 +501,9 @@ Com base na análise dos relatórios e transcrições o sistema atual apresenta 
 
 Com base nas vulnerabilidades listadas e no objetivo de negócio (evoluir para uma gestão de portfólio assistida por IA), dois RNFs foram selecionados como o foco crítico do projeto:
 
-- **RNF 1: Rastreabilidade (O "Log")**: É o pilar da fundação. O business driver é garantir que toda alteração relevante no Miro e no Simulador de SharePoint seja capturada e armazenada como um log imutável e detalhado no GitHub. O foco é a coleta de dados robusta, pois sem isso, a IA não pode operar.
+- **RNF 1: Rastreabilidade (O "Log")**: É o pilar da fundação. O business driver é garantir que toda alteração relevante no Miro e no Simulador de SharePoint seja capturada e armazenada como um log imutável e detalhado no DynamoDB. O foco é a coleta de dados robusta, pois sem isso, a IA não pode operar.
 
-- **RNF 2: Segurança (Detecção de Anomalias / Integridade)**: É o pilar da inteligência. O driver é a capacidade do sistema de usar a IA para analisar ativamente esses logs do GitHub. O foco é a análise de segurança para garantir a integridade dos dados, buscando padrões que indiquem riscos ou "movimentações suspeitas".
+- **RNF 2: Segurança (Detecção de Anomalias / Integridade)**: É o pilar da inteligência. O driver é a capacidade do sistema de usar a IA para analisar ativamente esses logs do AWS. O foco é a análise de segurança para garantir a integridade dos dados, buscando padrões que indiquem riscos ou "movimentações suspeitas".
 
 ---
 
@@ -423,13 +513,13 @@ A nova arquitetura (TO-BE) é projetada para endereçar diretamente as vulnerabi
 
 Controle de riscos e mitigação:
 
-**RNF 1: Rastreabilidade (O "Log")**: A nova arquitetura implementará um mecanismo de preparação de dados. Este componente irá monitorar o Miro e o Simulador de SharePoint e traduzir toda alteração de negócio em um commit de log detalhado no GitHub.
+**RNF 1: Rastreabilidade (O "Log")**: A nova arquitetura implementará um mecanismo de preparação de dados. Este componente irá monitorar o Miro e o Simulador de SharePoint e traduzir toda alteração de negócio em um commit de log detalhado no DynamoDB.
 
-- Risco Mitigado: Elimina o risco de logs descentralizados, estáticos ou inexistentes. O GitHub torna-se o hub de auditoria e a fonte única da verdade para todo o histórico do projeto, implementando a tática de Auditoria Imutável.
+- Risco Mitigado: Elimina o risco de logs descentralizados, estáticos ou inexistentes. O DynamoDB torna-se o hub de auditoria e a fonte única da verdade para todo o histórico do projeto, implementando a tática de Auditoria Imutável.
 
 - Melhorias em usabilidade e experiência: O PMO não precisa mais "caçar" o histórico em múltiplas ferramentas. A IA pode agora consultar um único local para obter o histórico completo.
 
-**RNF 2: Segurança (Detecção de Anomalias / Integridade)**:A nova arquitetura implementa um motor de análise (IA). Este componente lê proativamente os logs do GitHub para executar análises de segurança e progresso.
+**RNF 2: Segurança (Detecção de Anomalias / Integridade)**:A nova arquitetura implementa um motor de análise (IA). Este componente lê proativamente os logs do DynamoDB para executar análises de segurança e progresso.
 
 - Risco Mitigado: Implementa a tática de Detecção de Anomalias (Intrusion Detection). A IA analisa os logs em busca de padrões anômalos que o sistema atual ignora (ex: alterações de status fora do horário comercial, regressão de progresso, múltiplas alterações de orçamento). Isso mitiga o risco de dados corrompidos serem usados para tomada de decisão.
 
@@ -439,7 +529,7 @@ Controle de riscos e mitigação:
 
 | RNF Crítico         | Indicador de Melhoria                                                | Sistema Atual (AS-IS)                                                      | Sistema Novo (TO-BE)                                               |
 | :------------------ | :------------------------------------------------------------------- | :------------------------------------------------------------------------- | :----------------------------------------------------------------- |
-| **Rastreabilidade** | Tempo para auditar uma alteração específica (Quem/O quê/Quando).     | Horas / Dias. (Análise manual de logs descentralizados, se existirem).     | Segundos. (Consulta direta da IA no log centralizado do GitHub).   |
+| **Rastreabilidade** | Tempo para auditar uma alteração específica (Quem/O quê/Quando).     | Horas / Dias. (Análise manual de logs descentralizados, se existirem).     | Segundos. (Consulta direta da IA no log centralizado do DynamoDB).   |
 | **Segurança**       | Tempo para detectar uma "movimentação suspeita" (ex: input anômalo). | BInfinito / Manual. (O sistema não detecta, depende da descoberta humana). | Tempo Real / Horário. (Monitoramento contínuo ou em lote pela IA). |
 
 ---
@@ -449,10 +539,10 @@ Controle de riscos e mitigação:
 A análise das seções 4.1 e 4.2 consolida que a nova arquitetura será norteada por duas diretrizes principais, que corrigem as vulnerabilidades centrais do sistema atual sem alterar o fluxo de trabalho do usuário.
 
 1.  **Diretriz 1: Auditoria Centralizada via Logs (Rastreabilidade)**
-    A arquitetura deve garantir que toda interação de negócio (seja do Miro ou do Simulador de SharePoint) seja capturada, processada por um mecanismo de software e armazenada como um commit de log estruturado e imutável no GitHub. O GitHub atuará como o hub de auditoria do sistema.
+    A arquitetura deve garantir que toda interação de negócio (seja do Miro ou do Simulador de SharePoint) seja capturada, processada por um mecanismo de software e armazenada como um commit de log estruturado e imutável no DynamoDB. O DynamoDB atuará como o hub de auditoria do sistema.
 
 2.  **Diretriz 2: Análise Proativa por IA (Segurança e Progresso)**
-    A arquitetura deve implementar um motor de análise (IA) que consome ativamente os logs do GitHub. A IA é responsável por duas análises: (A) verificação do progresso (comparando o executado com o Mapa de Benefícios) e (B) verificação de integridade (buscando "movimentações suspeitas").
+    A arquitetura deve implementar um motor de análise (IA) que consome ativamente os logs do DynamoDB. A IA é responsável por duas análises: (A) verificação do progresso (comparando o executado com o Mapa de Benefícios) e (B) verificação de integridade (buscando "movimentações suspeitas").
 
 Estas diretrizes mudam o sistema de um repositório passivo para uma plataforma de análise ativa.
 
@@ -630,15 +720,37 @@ O fluxo operacional da nova arquitetura implementa os RNFs da seguinte maneira:
     - A Lambda atualiza o item no DynamoDB com a explicação da IA.
     - Se for uma anomalia, a função `process_data` invoca assincronamente a `send_email` para alertar o PMO imediatamente.
 
+## 6.5. Visão Arquitetural (Modelo C4)
+
+Para detalhar a estrutura lógica e física da solução proposta, utilizamos o modelo C4 para representar o Contexto e os Containers do sistema MetroHub.
+
+### Nível 1: Diagrama de Contexto
+Este diagrama situa o sistema MetroHub no ecossistema do Metrô-SP, evidenciando as integrações com sistemas legados (SharePoint, Miro) e os usuários (Gestores PMO).
+
+<div align="center">
+  <sub>Figura 6.5.1 - C4 Nível 1: Diagrama de Contexto</sub> <br>
+  <img src="img/c4_level_context.png" width="80%" /> <br>
+  <sup>Fonte: Material produzido pelos autores (2025)</sup> <br>
+</div>
+
+### Nível 2: Diagrama de Containers
+Este diagrama explode o sistema MetroHub para detalhar seus principais containers implantáveis (API Gateway, Lambdas, DynamoDB) e as tecnologias escolhidas.
+
+<div align="center">
+  <sub>Figura 6.5.2 - C4 Nível 2: Diagrama de Containers</sub> <br>
+  <img src="img/c4_level2_containers.png" width="80%" /> <br>
+  <sup>Fonte: Material produzido pelos autores (2025)</sup> <br>
+</div>
+
 ---
 
 # 8. Implementação dos Mecanismos Arquiteturais
 
 <br/>
 <div align="center">
-  <sub>Figura 8 - Diagrama da Nova Arquitetura Serverless</sub>
-  <img src="img/new_arq_metro.png" width="100%" />
-  <sup>Fonte: Material produzido pelos autores (2025)</sup>
+  <sub>Figura 6.5.3 - Diagrama da Nova Arquitetura Serverless</sub> <br>
+  <img src="img/new_arq_metro.png" width="100%" /> <br>
+  <sup>Fonte: Material produzido pelos autores (2025)</sup> <br>
 </div>
 <br/>
 
@@ -1003,7 +1115,7 @@ A arquitetura proposta (TO BE) **transforma o sistema**:
 **2. Validação Automatizada (VAL)**
 
 - **Decisão:** Validação de integridade antes da disponibilização
-- **Tática:** Verificação de hash + versionamento automático no GitHub
+- **Tática:** Verificação de hash + persistência no DynamoDB
 - **Benefício:** 88% dos docs validados vão direto para estado OK
 
 **3. Mecanismos de Resiliência (AUDIT + REC)**
@@ -1888,9 +2000,9 @@ Confirmação de que a função Lambda `ingest-event` está corretamente configu
 
 <br/>
 <div align="center">
-  <sub>Figura X - Lambda de ingestão de dados </sub>
-  <img src="img/lambda_ingest.png" width="100%" />
-  <sup>Fonte: Material produzido pelos autores (2025)</sup>
+  <sub>Figura 11.2.2.1 - Lambda de ingestão de dados </sub> <br>
+  <img src="img/lambda_ingest.png" width="100%" /> <br>
+  <sup>Fonte: Material produzido pelos autores (2025)</sup> <br>
 </div>
 <br/>
 *Figura 1: Console da AWS Lambda mostrando o vínculo ativo com o API Gateway na região us-east-2.*
@@ -1901,9 +2013,9 @@ Confirmação de que os itens foram salvos na tabela `logs_pmo_metro`. A imagem 
 
 <br/>
 <div align="center">
-  <sub>Figura X - Logs no DynamoDB</sub>
-  <img src="img/logs_dynamodb.png" width="100%" />
-  <sup>Fonte: Material produzido pelos autores (2025)</sup>
+  <sub>Figura 11.2.2.2 - Logs no DynamoDB</sub> <br>
+  <img src="img/logs_dynamodb.png" width="100%" /> <br>
+  <sup>Fonte: Material produzido pelos autores (2025)</sup> <br>
 </div>
 <br/>
 *Figura 2: Console do DynamoDB listando os logs ingeridos. Nota-se a presença dos campos `log_id`, `has_anomalies`, `log_data` e `timestamp`.*
@@ -1948,9 +2060,9 @@ Confirmação de que os itens foram salvos na tabela `logs_pmo_metro`. A imagem 
 
 <br/>
 <div align="center">
-  <sub>Figura X - Execução dos testes do componente ProcessData</sub>
-  <img src="img/teste_02_execucao.png" width="100%" />
-  <sup>Fonte: Material produzido pelos autores (2025)</sup>
+  <sub>Figura 11.2.3.1 - Execução dos testes do componente ProcessData</sub> <br>
+  <img src="img/teste_02_execucao.png" width="100%" /> <br>
+  <sup>Fonte: Material produzido pelos autores (2025)</sup> <br>
 </div>
 <br/>
 *Figura X: Output do pytest mostrando os 5 testes passando (PASSED) com sucesso. Nota-se o tempo de execução e as mensagens de confirmação de cada cenário.*
@@ -2409,7 +2521,6 @@ Esses resultados fornecem **evidência objetiva** de que a Lambda de envio de e-
 
 # 12. Medição e Avaliação do Sistema Novo
 
-# 12. Medição e Avaliação do Sistema Novo
 
 &emsp;O modelo de medição foi projetado para avaliar exatamente os mecanismos utilizados na arquitetura: ingestão assíncrona (medida por latência), persistência idempotente e confiável (medida por integridade do DynamoDB), e inteligência aplicada (medida por acurácia da IA).
 &emsp;Cada métrica está diretamente associada a um componente arquitetural crítico, garantindo que o modelo não mede “coisas aleatórias”, mas sim aquilo que a arquitetura realmente promete entregar.
@@ -2537,7 +2648,7 @@ Como consequência da escolha pelo modelo AP, o sistema adota o padrão de **Con
 
 # 13. Tradeoffs Arquiteturais
 
-&emsp;A transição da arquitetura descentralizada (SharePoint + Miro + Processos Manuais) para a nova arquitetura centralizada e automatizada (GitHub + AWS Serverless + IA) introduziu mudanças significativas. Abaixo, detalham-se os tradeoffs (relações de compromisso) identificados, onde o ganho em requisitos críticos exigiu concessões em outros aspectos.
+&emsp;A transição da arquitetura descentralizada (SharePoint + Miro + Processos Manuais) para a nova arquitetura centralizada e automatizada (AWS Serverless + IA) introduziu mudanças significativas. Abaixo, detalham-se os tradeoffs (relações de compromisso) identificados, onde o ganho em requisitos críticos exigiu concessões em outros aspectos.
 
 ## 13.1 Mapeamento de Tradeoffs de Arquitetura de Acordo com Requisitos Conflitantes
 
@@ -2565,9 +2676,407 @@ Como consequência da escolha pelo modelo AP, o sistema adota o padrão de **Con
 
 ---
 
-# 14. [A construir]
+# 14. Evolução Arquitetural
 
-_(As próximas seções serão adicionadas conforme os artefatos da Sprint 5 forem definidos.)_
+## 14.1. Timeline da Evolução: A Jornada de Maturação do Sistema
+
+A construção da nova arquitetura do MetroHub não foi um salto linear, mas um processo evolutivo guiado pela mitigação de riscos e validação de Requisitos Não Funcionais (RNFs). Abaixo, consolidamos a timeline das Sprints e como cada fase contribuiu para sair de um modelo manual para uma arquitetura inteligente.
+
+| Fase / Sprint | Foco da Evolução | Entregável Arquitetural | RNF Controlado |
+| :--- | :--- | :--- | :--- |
+| **Sprint 1 & 2: Diagnóstico** | Mapeamento do "AS-IS" e identificação de dores. | Descoberta dos "pontos de quebra" entre Miro e SharePoint. Identificação da falta de logs. | **Análise de Negócio** (Identificação da falta de Rastreabilidade). |
+| **Sprint 3: Estratégia** | Definição do "TO-BE" e Seleção de Tecnologias. | Decisão pelo modelo **Serverless** (AWS) para reduzir OPEX e **NoSQL** (DynamoDB) para flexibilidade. | **Escalabilidade** e **Manutenibilidade** (Decisão por IaC/Terraform). |
+| **Sprint 4: Fundação** | Implementação do Core de Ingestão. | Construção do Pipeline: API Gateway + Lambda + DynamoDB. O sistema passa a ouvir e gravar eventos. | **Rastreabilidade** (Garantia de ingestão e persistência de dados brutos). |
+| **Sprint 5: Inteligência** | Implementação de IA e Validação Matemática. | Integração com **Google Gemini** para análise semântica e Simulação de **Cadeias de Markov** para prova de conceito. | **Segurança** (Detecção de anomalias) e **Confiabilidade** (Validação estatística). |
+
+---
+
+## 14.2. Business Drivers e Desafios de Evolução: Diagnóstico do Sistema Atual (AS-IS)
+
+&emsp;O sistema atual do Metrô de São Paulo opera como um **Escritório de Gestão de Portfólio (PMO)**, responsável por centralizar, monitorar e auditar projetos estratégicos de infraestrutura e transporte.
+
+### Business Drivers do sistema atual
+&emsp;A arquitetura vigente (AS-IS) foi concebida com focos específicos que, embora funcionais no passado, hoje representam limitadores severos:
+
+1.  **Centralização Documental (SharePoint):** O principal driver é o registro formal. O sistema atua como um repositório passivo para centralizar os Termos de Abertura de Projeto (TAP).
+2.  **Monitoramento Visual (Power BI):** A agregação de valor ocorre através de dashboards que exibem a evolução física e financeira.
+3.  **Colaboração Visual (Miro):** Foco na ideação e planejamento estratégico inicial através de Mapas de Benefício.
+
+**Status:** O sistema suporta o ciclo de vida básico, mas opera como um ecossistema híbrido e fragmentado, dependendo de processos manuais para integrar ferramentas Microsoft (SharePoint, Excel, Power BI) e ferramentas de colaboração (Miro).
+
+---
+
+&emsp;O diagnóstico da arquitetura atual revela que o PMO opera sob certa ineficiência operacional. A gestão é reativa, dependendo que um humano encontre um erro para que ele seja corrigido.
+
+### Os "Pontos de Quebra" (Vulnerabilidades Críticas)
+
+Identificamos três gargalos estruturais que impedem a evolução do negócio:
+
+1.  **A Quebra da Integridade (Miro → SharePoint):**
+    * **O Problema:** O planejamento estratégico (Mapa de Benefícios) é exportado como um PDF estático ("uma foto").
+    * **O Impacto:** Dados estratégicos precisam ser redigitados manualmente no SharePoint. Não há vínculo digital entre o planejado e o executado.
+    * **Consequência:** Risco altíssimo de inconsistência de dados na criação do TAP.
+
+2.  **A Quebra de Interoperabilidade (Cronogramas):**
+    * **O Problema:** O sistema é incapaz de ler cronogramas não padronizados (Excel, Project).
+    * **O Impacto:** O reporte de avanço (Previsto vs. Realizado) é feito manualmente pelos líderes de projeto.
+    * **Consequência:** Decisões estratégicas são tomadas com base em dados inseridos manualmente, frequentemente defasados ou errados.
+
+3.  **A Quebra de Segurança (Ausência de Detecção):**
+    * **O Problema:** O sistema confia cegamente no input. Se um dado anômalo é inserido (ex: regressão de progresso de 90% para 50%), ele é aceito.
+    * **O Impacto:** 48.2% do tempo o sistema opera em "normalidade cega", sem monitoramento ativo.
+    * **Consequência:** Vulnerabilidade a manipulação de dados e erros operacionais não detectados.
+
+---
+
+### Evidências Quantitativas (Baseado em Simulações e Dados Reais)
+
+A análise do cenário AS-IS, suportada por simulações de Cadeia de Markov e volumetria atual, apresenta os seguintes dados:
+
+| Indicador | Dado (AS-IS) | Interpretação |
+| :--- | :--- | :--- |
+| **Volume Documental** | **15.000+** docs/projeto | Carga massiva de dados não estruturados (PDFs, Excel) impossíveis de auditar manualmente. |
+| **Taxa de Falha de Integridade** | **100%** | Em simulações de longo prazo, a probabilidade de um documento manter sua integridade sem log imutável tende a zero. |
+| **Incidentes Confirmados** | **27.3%** | Quase um terço das operações resulta em incidentes de segurança ou dados devido à falta de prevenção. |
+| **Precisão de Detecção** | **12.6%** | A triagem manual gera alta taxa de falsos positivos e fadiga de alertas. |
+| **Custo de Processo** | **80% Manual** | A maior parte do tempo da equipe é gasta em tarefas repetitivas (redigitação), não em análise. |
+
+---
+
+### Desafios de Crescimento e Evolução de Negócio
+
+&emsp;Para que o Metrô de São Paulo possa escalar sua gestão de portfólio e adotar tecnologias emergentes (IA), o sistema atual apresenta os seguintes desafios:
+
+### 1. Incapacidade de Escala Linear
+O modelo atual escala custos linearmente com o volume de projetos.
+* **Desafio:** Para dobrar o número de projetos monitorados, seria necessário dobrar o número de analistas de PMO para realizar a conferência manual de dados entre Miro, Excel e SharePoint.
+
+### 2. Transformação do Papel do Gestor
+O negócio exige uma mudança no perfil dos colaboradores.
+* **Desafio:** Atualmente, líderes de projeto atuam como "digitadores de relatórios". O negócio precisa evoluir para que atuem como "validadores de estratégia", mas a arquitetura atual prende o capital humano em tarefas de baixo valor agregado.
+
+### 3. Risco de Compliance (LGPD e Auditoria)
+A gestão pública exige rastreabilidade total.
+* **Desafio:** Com logs descentralizados e parciais, o sistema atual não consegue responder de forma confiável à pergunta "Quem alterou este dado e quando?", expondo a organização a riscos legais e administrativos.
+
+---
+
+### Conclusão
+
+&emsp;O sistema atual cumpriu seu papel de digitalizar processos básicos, mas atingiu seu teto evolutivo. Ele é caracterizado por **alta fricção operacional, baixa confiabilidade de dados e segurança reativa**. A evolução para uma arquitetura baseada em eventos, logs imutáveis e análise ativa por IA não é apenas uma melhoria técnica, mas um imperativo de negócio para garantir a sustentabilidade e a governança do portfólio do Metrô.
+
+
+## 14.3 Riscos e Oportunidades como Requisitos Não Funcionais  
+
+### **RNF 1 — Segurança**
+**Riscos associados:**
+- Exposição de dados sensíveis (R1)  
+- Vazamento via Copilots (R2)  
+- Segredos expostos em repositórios (R7)  
+- Riscos LGPD (R9)  
+- Commits sem revisão (R6)
+
+**Como o sistema atual falha:**  
+O SharePoint aceita links públicos, versionamento superficial e não detecta alterações suspeitas.
+
+---
+
+### **RNF 2 — Rastreabilidade**
+**Riscos associados:**
+- Logs indisponíveis (R8)  
+- Sincronização inconsistente SharePoint ↔ AWS (R3)  
+- Ausência de histórico detalhado
+
+**Como o sistema atual falha:**  
+Miro → PDF estático  
+SharePoint → histórico limitado  
+PMO → auditoria manual e lenta
+
+---
+
+### **RNF 3 — Disponibilidade e Tolerância a Falhas**
+**Riscos associados:**
+- Indisponibilidade Microsoft 365 (R12)  
+- Falha de backup (R13)  
+- Pipeline lenta e instável (R14)
+
+---
+
+### **RNF 4 — Interoperabilidade**
+**Riscos associados:**
+- Limites do SharePoint (R5)  
+- Limites de API/Rate Limits (R4)  
+- Não leitura de cronogramas não padronizados
+
+---
+
+### **RNF 5 — Integridade dos Dados**
+**Riscos associados:**
+- Atrasos na replicação (R10)  
+- Relatórios desatualizados (R11)  
+- Ausência total de validação semântica, regressões e inconsistências
+
+---
+
+### **Oportunidade 1 — IA para Detecção de Anomalias (Segurança/Integridade)**
+IA identifica comportamentos suspeitos que eram invisíveis no AS-IS.
+
+**Impacto:**  
+- Sistema proativo  
+- Alertas automáticos  
+- Redução drástica de inconsistências
+
+---
+
+### **Oportunidade 2 — Melhoria de SLA/SLO**
+A nova arquitetura fornece evidências reais de disponibilidade, falhas e reprocessos.
+
+---
+
+
+### **Oportunidade 3 — Interoperabilidade via Logs + IA**
+A IA interpreta as mudanças e alerta sobre anomalias.
+
+---
+
+### **Evidências do TO-BE**
+
+| RNF | Evidência Esperada |
+|------|--------------------|
+| Segurança | >95% detecção de acessos indevidos; <5 min resposta a incidentes; >99% bloqueio de uploads maliciosos |
+| Rastreabilidade | Auditoria < 2 min; logs ausentes < 1%; versionamento válido > 98% |
+| Disponibilidade | SLO monitorado em pipeline; evidência via logs; estabilidade crescente |
+| Integridade | IA detectando regressões, inconsistências, alterações suspeitas |
+| Interoperabilidade | Captação por evento + análise semântica |
+
+---
+
+### **Pitch – Riscos e Oportunidades (Estratégias)**
+
+&emsp;O sistema atual do PMO foi projetado para armazenar documentos, não para garantir segurança, rastreabilidade e integridade em escala. A combinação de Miro, SharePoint e Power BI cria pontos de quebra operacionais e riscos críticos, com dados descentralizados e difícil auditoria. 
+
+&emsp;A nova arquitetura transforma esse cenário ao consolidar tudo em um **hub de auditoria imutável na AWS**, enquanto uma IA analisa continuamente os logs em busca de anomalias e inconsistências. Riscos de segurança, falhas de rastreabilidade e erros humanos tornam-se oportunidades de automação, precisão, confiabilidade e visão estratégica. O PMO migra de um modo reativo e manual para uma operação proativa, monitorada, inteligente e resiliente.
+
+---
+
+## 14.4. Seleção e Foco dos RNFs
+
+### **RNF Selecionado 1 — Rastreabilidade (RNF Fundamental)**
+
+#### **Por que foi escolhido?**
+- É impossível auditar o sistema atual com segurança.  
+- O Miro gera PDFs estáticos e o SharePoint possui históricos incompletos.  
+- Não existe “quem alterou o quê e quando” de forma confiável.  
+- Sem rastreabilidade, a IA não pode operar.
+
+#### **Evidências do Problema no AS-IS**
+- Auditorias exigem horas/dias.  
+- Logs descentralizados ou inexistentes.  
+- PMO precisa verificar manualmente inconsistências.
+
+#### **Meta no TO-BE**
+- Auditorias em segundos  
+- 100% das alterações registradas
+
+---
+
+### **RNF Selecionado 2 — Segurança/Integridade (Detecção de Anomalias)**
+
+#### **Por que foi escolhido?**
+- O sistema atual aceita qualquer dado como verdadeiro.  
+- Não há análise de regressões, padrões suspeitos ou adulterações.  
+- Dados inconsistentes alimentam relatórios estratégicos sem validação.  
+
+#### **Evidências do Problema no AS-IS**
+- Variações bruscas de orçamento não detectadas  
+- Edição fora do horário comercial ignorada  
+- Regressão de progresso não percebida  
+- 0 mecanismos de detecção automatizada
+
+#### **Meta no TO-BE**
+- IA identificando padrões anômalos  
+- Alertas em tempo real  
+- Melhoria de integridade e confiança dos dados
+
+---
+
+### **Evidências da Seleção dos RNFs**
+
+#### **Evidências do Processo**
+- Matriz de risco 3×5 mostrou riscos críticos de segurança e rastreabilidade.  
+- Vulnerabilidades recorrentes nos fluxos do SharePoint e Miro.  
+- Gargalos operacionais por falta de versionamento real.  
+- Impacto direto na tomada de decisão do PMO.
+
+#### **Evidências do Valor de Negócio**
+- RNFs selecionados eliminam os principais pontos de quebra.  
+- Habilitam a IA, que depende de logs completos.  
+- Garantem integridade, confiabilidade e governança.
+
+---
+
+### **Pitch — Identificação e Seleção dos RNFs**
+&emsp;A seleção dos RNFs não foi feita pela necessidade operacional e pelo impacto direto no negócio. Entre todas as vulnerabilidades do AS-IS, duas se destacam: a incapacidade do sistema de rastrear mudanças e a incapacidade de analisar se essas mudanças são coerentes. 
+
+&emsp;A nova arquitetura transforma esses riscos em pilares: Toda decisão arquitetural deriva desses dois RNFs, que sustentam o resto da solução — interoperabilidade, disponibilidade, segurança e eficiência.
+
+&emsp;Esses RNFs foram selecionados porque são as peças fundamentais que elevam o sistema de um conjunto de ferramentas isoladas para uma plataforma segura, inteligente e resiliente.
+
+---
+
+## 14.5. Componentes e Tecnologias Utilizadas
+&emsp;Esta seção detalha a stack tecnológica selecionada para a nova arquitetura do PMO do metrô. A escolha das tecnologias foi guiada pelos Business Drivers de **Rastreabilidade** e **Segurança**, adotando uma abordagem **Serverless (Sem Servidor)** e **Event-Driven (Orientada a Eventos)** para maximizar a escalabilidade e minimizar custos operacionais (OPEX).
+
+### Visão Geral da Stack
+
+| Camada | Tecnologia Principal | Componentes Específicos |
+| :--- | :--- | :--- |
+| **Entrada (Ingestion)** | AWS Serverless | API Gateway, Lambda (Node.js) |
+| **Persistência** | NoSQL Database | Amazon DynamoDB, DynamoDB Streams |
+| **Processamento e IA** | AWS Lambda + Google AI | Lambda (Python), Google Gemini, S3 (Layers) |
+| **Notificação** | AWS Messaging | Amazon SES, Lambda (Node.js) |
+| **Infraestrutura** | IaC (Infrastructure as Code) | Terraform |
+| **Qualidade** | Testing Frameworks | Pytest, Jest, Moto, GitHub Actions |
+
+---
+
+### Detalhamento dos Componentes e Justificativas
+
+&emsp;Abaixo, descrevemos cada componente implementado na arquitetura "TO-BE" e a racionalidade por trás de sua escolha, considerando os trade-offs analisados.
+
+#### Camada de Ingestão e API
+&emsp;Responsável por receber os dados dos sistemas de origem (Miro, SharePoint/Simulador) de forma segura e performática.
+
+- **Amazon API Gateway (HTTP API)**
+  - **Função:** Ponto de entrada único para o sistema, expondo endpoints REST (`POST /logs`).
+  - **Justificativa:** Serviço gerenciado que oferece proteção nativa contra ataques (DDoS), controle de tráfego (Throttling) e baixo custo. A escolha pelo modelo HTTP API (vs REST API) priorizou a performance e menor latência para a ingestão rápida.
+
+- **AWS Lambda `receive_data` (Runtime: Node.js)**
+  - **Função:** Ingestão, validação de schema, normalização de dados e cálculo de features derivadas (ex: `is_night_operation`).
+  - **Justificativa:** A natureza *event-driven* permite escalar de zero a milhares de requisições simultâneas sem provisionamento de servidores. O Node.js foi escolhido para esta função devido ao seu excelente desempenho em operações de I/O assíncronas (Network/DB).
+
+#### Camada de Persistência (Log Imutável)
+&emsp;O coração da rastreabilidade do sistema, garantindo que nenhum dado seja perdido ou alterado indevidamente.
+
+- **Amazon DynamoDB**
+  - **Função:** Armazenamento dos logs de auditoria no formato NoSQL (Schemaless).
+  - **Justificativa:**
+    - **Performance de Escrita:** Capaz de lidar com picos de ingestão (Write-heavy workload).
+    - **Flexibilidade:** Permite armazenar estruturas de dados variáveis (logs do Miro vs. logs do Project) sem migrações de schema rígidas.
+    - **Custo:** O modelo *On-Demand* elimina custos de capacidade ociosa.
+    - **Streams:** Recurso nativo fundamental para a arquitetura orientada a eventos, acionando o processamento apenas quando novos dados chegam.
+
+#### Camada de Inteligência e Processamento (Segurança)
+&emsp;Responsável pela análise cognitiva e detecção de anomalias que regras estáticas não capturam.
+
+- **AWS Lambda `process_data` (Runtime: Python 3.12)**
+  - **Função:** Orquestrador da análise. Lê do DynamoDB Stream, prepara o prompt e invoca a IA.
+  - **Justificativa:** Python é a linguagem nativa para Data Science e IA. A separação em uma Lambda dedicada implementa o padrão CQRS (segregação entre escrita e leitura/processamento), evitando que a análise pesada bloqueie a ingestão de dados.
+
+- **Google Gemini (Modelos: 1.5 Flash / 2.0 Flash)**
+  - **Função:** Motor de IA Generativa para análise semântica e comportamental dos logs.
+  - **Justificativa:** Ao contrário de regras estáticas (ex: `if valor > x`), o Gemini consegue interpretar contexto (ex: "texto corrompido", "justificativa incoerente"). O modelo "Flash" foi escolhido pelo equilíbrio ideal entre baixa latência e custo reduzido para alto volume de requisições.
+
+- **AWS Lambda Layers + Amazon S3**
+  - **Função:** Gerenciamento de dependências pesadas (`google-genai`, `pydantic`).
+  - **Justificativa:** O limite de tamanho de deploy da AWS Lambda (50MB zipado) impede o upload direto dessas bibliotecas. A solução arquitetural foi utilizar o S3 para armazenar as Layers, permitindo que a função carregue o ambiente de IA dinamicamente.
+
+#### Camada de Notificação e Resposta
+&emsp;Fecha o ciclo de segurança alertando os gestores proativamente.
+
+- **AWS Lambda `send_email`**
+  - **Função:** Formatação segura (sanitização HTML) e envio de alertas.
+  - **Justificativa:** Desacoplamento da lógica de notificação. Se o serviço de e-mail falhar, isso não afeta a análise nem a ingestão.
+
+- **Amazon SES (Simple Email Service)**
+  - **Função:** Serviço de entrega de e-mails transacionais.
+  - **Justificativa:** Alta entregabilidade e integração nativa com o ecossistema AWS, eliminando a necessidade de gerenciar servidores SMTP.
+
+#### Infraestrutura e DevOps
+&emsp;Garante que o ambiente seja reprodutível, testável e auditável.
+
+- **Terraform (Infrastructure as Code - IaC)**
+  - **Função:** Provisionamento e gerenciamento de todo o ciclo de vida da infraestrutura.
+  - **Justificativa:** Permite versionar a infraestrutura (Git), garantindo que os ambientes de desenvolvimento, teste e produção sejam idênticos. Mitiga parcialmente o *Vendor Lock-in* ao usar uma linguagem declarativa padrão de mercado.
+
+- **GitHub Actions**
+  - **Função:** Pipeline de CI/CD e execução de testes automatizados.
+  - **Justificativa:** Automação do fluxo de desenvolvimento, rodando testes de rastreabilidade (batch stress tests) periodicamente para garantir a integridade do sistema.
+
+- **Frameworks de Teste (Jest, Pytest, Moto)**
+  - **Função:** Validação unitária, integração e mocks.
+  - **Justificativa:** A biblioteca **Moto** é crucial para simular serviços da AWS (como DynamoDB) localmente, permitindo testar a lógica de negócio sem incorrer em custos de nuvem.
+
+### Resumo dos Benefícios da Stack Escolhida
+
+&emsp;A combinação dessas tecnologias permitiu atingir os resultados mensurados na Sprint 5:
+
+1.  **Redução de Custos:** Migração de servidores dedicados para modelo *pay-per-use* (-92.5% OPEX estimado).
+2.  **Escalabilidade:** Capacidade comprovada de processar 50+ requisições simultâneas sem degradação.
+3.  **Segurança:** IA integrada detectando 94% das anomalias que passavam despercebidas.
+4.  **Manutenibilidade:** Separação clara de responsabilidades em microsserviços.
+
+---
+
+## **14.5. Simulação do sistema atual**
+**Diagnóstico e Pitch: A Vulnerabilidade da Arquitetura AS-IS**
+
+Para validar a necessidade de evolução, submetemos a arquitetura atual (baseada em SharePoint, Miro e processos manuais) a simulações de estresse utilizando **Cadeias de Markov** e modelagem comportamental. O objetivo foi quantificar matematicamente os riscos operacionais que, até então, eram apenas percepções qualitativas.
+
+Os resultados das simulações (detalhados na **Seção 3** e **Seção 9**) diagnosticam o sistema atual não apenas como ineficiente, mas como estruturalmente vulnerável.
+
+#### **1. O Cenário de Segurança: "Cegueira Operacional"** 
+A simulação do fluxo de detecção de anomalias revelou que a arquitetura atual é fundamentalmente reativa. Como não existe um motor de análise contínua, o sistema "confia cegamente" em qualquer input.
+
+* **Evidência de Cegueira:** O sistema passa **48.2% do tempo em "operação normal" sem nenhum monitoramento**, deixando uma janela massiva para que erros ou ataques ocorram sem detecção.
+* **Alta Taxa de Incidentes:** Devido à falta de prevenção, **27.3%** das operações simuladas resultaram em incidentes de segurança confirmados no longo prazo.
+* **Baixa Eficácia Humana:** A dependência da triagem manual resultou em uma precisão de apenas **12.6%**, gerando **8% de falsos positivos** — o que causa fadiga de alerta nos gestores e descredibiliza os controles existentes.
+
+#### **2. O Cenário de Rastreabilidade: O "Funil de Falha"** 
+A simulação do ciclo de vida documental (criação, edição, armazenamento) evidenciou que a falta de logs imutáveis torna impossível garantir a integridade dos dados ao longo do tempo.
+
+* **Convergência para o Erro:** O modelo matemático demonstrou que, no cenário AS-IS, a probabilidade de um documento manter sua integridade auditável tende a **0%**. Inevitavelmente, **100% dos documentos convergem para o estado de "Falha Total" (CI - Comprometimento de Integridade)** devido à volatilidade dos logs manuais e à desconexão entre Miro e SharePoint.
+* **Ausência de Recuperação:** Uma vez que a integridade é perdida (ex: um dado é sobrescrito sem log), o sistema atual não possui mecanismos de recuperação (rollback) confiáveis.
+
+#### **Conclusão do Pitch (AS-IS)**
+As simulações comprovam que a arquitetura atual atua como um **"Funil de Falha"**: ela aceita dados sem validação e degrada a integridade da informação ao longo do tempo. A mudança não é uma questão de "melhoria de performance", mas de **sobrevivência da governança**, pois o sistema atual é matematicamente incapaz de garantir a segurança e a rastreabilidade exigidas pelo negócio.
+
+
+
+
+
+---
+
+## **14.6. Decisões arquiteturais e simulações**
+**Evidências e Pitch: Do Caos Manual à Inteligência Automatizada**
+
+Para reverter o cenário de vulnerabilidade diagnosticado na seção anterior, a nova arquitetura foi desenhada com base em duas diretrizes inegociáveis: **Auditoria** e **Análise Proativa**. As decisões técnicas foram validadas por novas simulações de Cadeia de Markov, comprovando a eficácia das táticas adotadas.
+
+#### **1. Táticas Arquiteturais e Decisões Chave**
+Abandonamos o modelo monolítico e manual em favor de uma arquitetura **Serverless e Orientada a Eventos**, focada em escalabilidade e inteligência. As principais táticas implementadas foram:
+
+* **Ingestão Desacoplada (API Gateway + Lambda):** Para eliminar os gargalos manuais, implementamos uma porta de entrada capaz de receber eventos de múltiplas fontes (Miro, SharePoint) de forma assíncrona, garantindo que a captura do dado nunca bloqueie a operação do usuário.
+* **Persistência Schemaless (DynamoDB):** Para resolver o RNF de Rastreabilidade, adotamos um banco NoSQL para criar um log de auditoria imutável ("Append-Only"). Isso permite armazenar estruturas de dados variadas sem rigidez de schema, garantindo que "nenhum dado seja deixado para trás".
+* **Análise Cognitiva (Google Gemini + Lambda Python):** Para resolver o RNF de Segurança, substituímos a validação humana por IA Generativa. Diferente de regras estáticas (ex: `if x > 10`), o Gemini analisa a semântica e o contexto das alterações, identificando anomalias complexas como "textos corrompidos" ou "justificativas incoerentes".
+
+#### **2. Evidências da Simulação (Cenário TO-BE)**
+A modelagem matemática do novo sistema (detalhada na **Seção 9**) demonstra uma transformação radical nos indicadores de risco e qualidade. O sistema deixa de convergir para a falha e passa a convergir para o sucesso.
+
+**Resultados de Segurança (Impacto da IA):**
+
+* **Redução de Incidentes:** A taxa de incidentes confirmados despencou de **27.3% (AS-IS) para apenas 1.6% (TO-BE)**, uma redução de **94.1%** no risco operacional.
+* **Monitoramento Ativo:** O tempo de operação monitorada por inteligência saltou de **4.0% para 76.2%**, garantindo vigilância proativa na maior parte do ciclo de vida do projeto.
+* **Precisão:** A precisão na detecção de ameaças subiu de **12.6% para 39.4%**, com redução drástica de falsos positivos, aumentando a confiança dos gestores no sistema.
+
+**Resultados de Rastreabilidade (Impacto do Log Imutável):**
+
+* **Garantia de Integridade:** A taxa de sucesso na rastreabilidade (documentos em estado íntegro/auditável) subiu de **0% para 82.0%**.
+* **Resiliência:** Mesmo quando ocorrem falhas, os mecanismos de recuperação assistida garantem que **85%** dos casos sejam corrigidos, evitando a perda total de dados que era certa no sistema anterior.
+
+### **Pitch da Solução (TO-BE)**
+A arquitetura proposta transforma o PMO de um **"Funil de Falha"** para um **"Funil de Sucesso"**. Aceitamos o trade-off de introduzir dependências externas (API de IA) e latência de processamento assíncrono em troca de um ganho exponencial em segurança e governança.
+
+O novo sistema não apenas armazena dados; ele **entende** os dados. Saímos de uma operação onde 100% dos documentos tendiam à degradação para um ambiente onde **82% da integridade é garantida matematicamente**, permitindo que o Metrô escale sua operação com segurança auditável e inteligência preditiva.
 
 # Referências
 
