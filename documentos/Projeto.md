@@ -43,13 +43,13 @@ O Metrô de São Paulo opera um Escritório de Gestão de Portfólio (PMO) respo
 A arquitetura atual apresenta vulnerabilidades críticas decorrentes de sua natureza descentralizada e dependência de processos manuais. Os principais "pontos de quebra" incluem: (1) transferência manual de dados do Miro para o SharePoint na criação de Termos de Abertura de Projeto (TAP), (2) incapacidade de leitura automática de cronogramas não padronizados (Excel, Project), forçando relatórios de avanço manuais, e (3) fragmentação do controle de acesso entre SharePoint e Power BI, criando gargalos operacionais e riscos de compliance.
 
 **Motivação para a Solução:**
-A evolução para uma arquitetura baseada em GitHub visa eliminar esses pontos de quebra através da automação da transferência de dados, implementação de controle de versão distribuído e centralização da auditoria. A solução proposta permitirá análises preditivas e estratégicas assistidas por IA, transformando o PMO de um sistema reativo para um sistema proativo capaz de simular portfólios e calcular probabilidades de benefícios em tempo real.
+A evolução para uma arquitetura Serverless na AWS visa eliminar esses pontos de quebra através da automação da transferência de dados, implementação de controle de versão distribuído e centralização da auditoria. A solução proposta permitirá análises preditivas e estratégicas assistidas por IA, transformando o PMO de um sistema reativo para um sistema proativo capaz de simular portfólios e calcular probabilidades de benefícios em tempo real.
 
 ## 1.3 Objetivo
 
 ### Objetivo Geral
 
-Desenvolver uma arquitetura digital segura e tolerante a falhas para o Escritório de Gestão de Portfólio (PMO) do Metrô de São Paulo, migrando do ecossistema atual (SharePoint + Miro) para uma solução baseada em GitHub, com integração de IA para automação de processos e análises preditivas.
+Desenvolver uma arquitetura digital segura e tolerante a falhas para o Escritório de Gestão de Portfólio (PMO) do Metrô de São Paulo, migrando do ecossistema atual (SharePoint + Miro) para uma solução Serverless (AWS), com integração de IA para automação de processos e análises preditivas.
 
 ### Objetivos Específicos
 
@@ -61,7 +61,7 @@ Desenvolver uma arquitetura digital segura e tolerante a falhas para o Escritór
 
 2. **Implementar Controle de Versão e Rastreabilidade**
 
-   - Migrar para sistema de controle de versão distribuído (GitHub)
+   - Implementar repositório de logs de auditoria imutável (DynamoDB)
    - Estabelecer auditoria centralizada com histórico completo de alterações
    - Garantir rastreabilidade de 100% das modificações em documentos estratégicos
 
@@ -128,7 +128,7 @@ Desenvolver uma arquitetura digital segura e tolerante a falhas para o Escritór
 
 ## 2.2 Riscos e Oportunidades
 
-Nesta seção descrevemos os principais riscos e oportunidades do projeto para o Metrô-SP. O ponto de partida é o fluxo atual de ferramentas (Forms, Excel, SharePoint/Lists, Teams, Power Automate, Power BI, Miro e Copilot) e a visão futura com uma pipeline de integração entre SharePoint e GitHub para versionamento com branches, commits e GitFlow, usando a IA do GitHub e do ecossistema Microsoft apenas como serviço.
+Nesta seção descrevemos os principais riscos e oportunidades do projeto para o Metrô-SP. O ponto de partida é o fluxo atual de ferramentas (Forms, Excel, SharePoint/Lists, Teams, Power Automate, Power BI, Miro e Copilot) e a visão futura com uma pipeline de integração entre SharePoint e AWS para ingestão e auditoria, usando a IA generativa (Google Gemini) e do ecossistema Microsoft apenas como serviço.
 
 A gestão considera práticas reconhecidas de gestão de riscos e avaliação contínua: identificar, analisar, priorizar, tratar e monitorar. Para níveis de serviço, usamos a linguagem SLI, SLO e SLA com acompanhamento de orçamento de erro (ou seja, o limite máximo de erros ou indisponibilidade permitido em um período, conforme práticas de SRE).
 
@@ -143,9 +143,9 @@ A matriz abaixo mostra a avaliação qualitativa dos riscos que identificamos du
 Legenda dos itens da matriz:
 
 1. Segredos expostos (R7): risco de vazamento de tokens e senhas em repositórios ou pipelines.
-2. Exposição de dados (R1): acesso indevido a dados sensíveis no SharePoint ou no GitHub.
+2. Exposição de dados (R1): acesso indevido a dados sensíveis no SharePoint ou no DynamoDB.
 3. Commit sem revisão (R6): alterações diretas em branches principais sem revisão por pares.
-4. Sincronização inconsistente (R3): falhas ou atrasos na integração SharePoint ↔ GitHub.
+4. Sincronização inconsistente (R3): falhas ou atrasos na integração SharePoint ↔ AWS .
 5. Desempenho lento (R14): degradação de desempenho da pipeline.
 6. Vazamento via Copilots (R2): exposição de informações por uso inadequado de assistentes de IA.
 7. Limitação de taxa e cotas (R4): impacto das restrições e do controle de taxa nas APIs do Graph/SharePoint.
@@ -153,22 +153,22 @@ Legenda dos itens da matriz:
 9. Logs indisponíveis (R8): ausência de registros de execução ou auditoria quando necessários.
 10. Outros riscos (R15): espaço reservado para riscos residuais ou novos ainda não classificados.
 11. LGPD (R9): tratamento inadequado de dados pessoais e não conformidade legal.
-12. Atrasos na replicação (R10): tempo excessivo entre mudanças no SharePoint e registro no GitHub.
+12. Atrasos na replicação (R10): tempo excessivo entre mudanças no SharePoint e registro no Dynamo DB.
 13. Relatórios desatualizados (R11): dashboards e relatórios sem atualização no Power BI.
 14. Indisponibilidade Microsoft 365 (R12): incidentes externos que afetam os serviços.
 15. Falha de backup (R13): problemas que impedem restauração confiável dos dados.
 
 ### A. Riscos ligados ao sistema (técnico, de negócio e de compliance/lei)
 
-Segurança e privacidade: os itens R1, R2, R7 e R9 pedem controles como auditoria centralizada, rótulos de sensibilidade, menor privilégio no SharePoint e Teams, varredura de segredos no GitHub e configuração segura dos Copilots para manter dados dentro dos limites corporativos. A aderência à legislação de proteção de dados orienta políticas e registros de tratamento.
+Segurança e privacidade: os itens R1, R2, R7 e R9 pedem controles como auditoria centralizada, rótulos de sensibilidade, menor privilégio no SharePoint e Teams, varredura de segredos na AWS e configuração segura dos Copilots para manter dados dentro dos limites corporativos. A aderência à legislação de proteção de dados orienta políticas e registros de tratamento.
 
-Governança de código e rastreabilidade: os itens R6 e R8 exigem proteção de branches, revisões obrigatórias, verificações de status, commits assinados e aumento do período de retenção de artefatos e logs do GitHub. Registros de auditoria da organização devem ser coletados periodicamente.
+Governança de código e rastreabilidade: os itens R6 e R8 exigem proteção de branches, revisões obrigatórias, verificações de status, commits assinados e aumento do período de retenção de artefatos e logs do Dynamo DB. Registros de auditoria da organização devem ser coletados periodicamente.
 
 Limites e disponibilidade de plataformas: os itens R3, R4, R5 e R12 pedem uso de notificações de mudança do Graph com repetição e backoff, paginação e indexação para contornar limites de consulta, atenção ao limite de 5.000 itens em listas e acompanhamento da saúde dos serviços Microsoft 365 para gerir incidentes.
 
 ### B. Oportunidades de melhoria dos SLAs
 
-Evidenciar sucesso e falha: a própria execução no GitHub Actions registra status, duração e logs, permitindo medir taxa de sucesso, falha e novas tentativas. Os logs de auditoria do GitHub e do Microsoft Purview mostram quem alterou o quê e quando.
+Evidenciar sucesso e falha: a própria execução no GitHub Actions registra status, duração e logs, permitindo medir taxa de sucesso, falha e novas tentativas. Os logs do CloudWatch e DynamoDB mostram quem alterou o quê e quando.
 
 Evidenciar disponibilidade e incidentes: a definição de SLO de disponibilidade da pipeline, com orçamento de erro e ritmo de consumo, permite pausar mudanças quando a estabilidade está em risco. Incidentes devem ser registrados com referência ao histórico de saúde do Microsoft 365.
 
@@ -180,13 +180,12 @@ Aumentar tolerância a falhas: empregar idempotência por chave natural (item e 
 
 ## Conclusão
 
-Com a matriz 3×5, cada quadrado recebe um risco concreto e rastreável, facilitando a priorização e a comunicação. Os riscos mais críticos concentram-se em confidencialidade, governança de mudanças e limites de plataforma. As oportunidades de melhoria se apoiam em métricas claras de serviço, trilhas de auditoria integradas e automações de reprocesso. A proposta SharePoint ↔ GitHub, com uso responsável de IA, cria uma base objetiva para reduzir risco residual e melhorar continuamente a confiabilidade do portfólio do Metrô.
+Com a matriz 3×5, cada quadrado recebe um risco concreto e rastreável, facilitando a priorização e a comunicação. Os riscos mais críticos concentram-se em confidencialidade, governança de mudanças e limites de plataforma. As oportunidades de melhoria se apoiam em métricas claras de serviço, trilhas de auditoria integradas e automações de reprocesso. A proposta SharePoint ↔ AWS, com uso responsável de IA, cria uma base objetiva para reduzir risco residual e melhorar continuamente a confiabilidade do portfólio do Metrô.
 
 ---
 
 # 3. Visão de Modelo Comportamental (Simulação do Sistema Atual)
-
-Esta seção apresenta a modelagem comportamental do sistema atual do PMO do Metrô-SP, focando na simulação de cenários críticos relacionados aos Requisitos Não Funcionais de **Segurança** e **Rastreabilidade**. A análise visa quantificar as vulnerabilidades identificadas na arquitetura atual (SharePoint + Miro) através de experimentos controlados que reproduzem condições operacionais reais, fornecendo evidências empíricas para justificar a migração para a nova arquitetura baseada em GitHub. Os resultados obtidos estabelecerão métricas basais que demonstrarão objetivamente a necessidade de evolução arquitetural e os benefícios esperados da nova solução.
+Esta seção apresenta a modelagem comportamental do sistema atual do PMO do Metrô-SP, focando na simulação de cenários críticos relacionados aos Requisitos Não Funcionais de **Segurança** e **Rastreabilidade**. A análise visa quantificar as vulnerabilidades identificadas na arquitetura atual (SharePoint + Miro) através de experimentos controlados que reproduzem condições operacionais reais, fornecendo evidências empíricas para justificar a migração para a nova arquitetura baseada em Serverless na AWS. Os resultados obtidos estabelecerão métricas basais que demonstrarão objetivamente a necessidade de evolução arquitetural e os benefícios esperados da nova solução.
 
 ---
 
@@ -301,9 +300,9 @@ O funcionário cria documentos no Miro, exporta-os manualmente para o SharePoint
 | RNF                 | Nível         | Descrição                                                                        | Resultado Esperado                                               |
 | :------------------ | :------------ | :------------------------------------------------------------------------------- | :--------------------------------------------------------------- |
 | **Segurança**       | N1 (atual)    | SharePoint com permissões padrão e links públicos                                | Alta vulnerabilidade e falta de rastreamento                     |
-| **Segurança**       | N2 (proposto) | GitHub com controle de branches, histórico e autenticação Git                    | Detecção automática de alterações e maior controle de permissões |
+| **Segurança**       | N2 (proposto) | AWS com logs e análise de IA                   | Detecção automática de alterações e maior controle de permissões |
 | **Rastreabilidade** | N1 (atual)    | Histórico de versões parcial e descentralizado                                   | Dificuldade de auditar e validar dados                           |
-| **Rastreabilidade** | N2 (proposto) | Histórico consolidado no GitHub com commits versionados e Copilot para consultas | Rastreabilidade total e auditoria automatizada                   |
+| **Rastreabilidade** | N2 (proposto) | Histórico consolidado no DynamoDB com registros de logs | Rastreabilidade total e auditoria automatizada                   |
 
 ### 3.2.3 Dados e Evidências da Simulação
 
@@ -349,7 +348,7 @@ _Esta seção será preenchida após a execução e análise dos testes de simul
 
 #### 3.3.1.3 Implicações para a Arquitetura do Sistema
 
-- **Justificativas Técnicas**: Evidências que suportam a migração para GitHub
+- **Justificativas Técnicas**: Evidências que suportam a migração para AWS Serveless
 - **Benefícios Quantificados**: Redução de tempo e esforço operacional
 - **Riscos Mitigados**: Vulnerabilidades que serão eliminadas na nova arquitetura
 
@@ -411,9 +410,9 @@ Com base na análise dos relatórios e transcrições o sistema atual apresenta 
 
 Com base nas vulnerabilidades listadas e no objetivo de negócio (evoluir para uma gestão de portfólio assistida por IA), dois RNFs foram selecionados como o foco crítico do projeto:
 
-- **RNF 1: Rastreabilidade (O "Log")**: É o pilar da fundação. O business driver é garantir que toda alteração relevante no Miro e no Simulador de SharePoint seja capturada e armazenada como um log imutável e detalhado no GitHub. O foco é a coleta de dados robusta, pois sem isso, a IA não pode operar.
+- **RNF 1: Rastreabilidade (O "Log")**: É o pilar da fundação. O business driver é garantir que toda alteração relevante no Miro e no Simulador de SharePoint seja capturada e armazenada como um log imutável e detalhado no DynamoDB. O foco é a coleta de dados robusta, pois sem isso, a IA não pode operar.
 
-- **RNF 2: Segurança (Detecção de Anomalias / Integridade)**: É o pilar da inteligência. O driver é a capacidade do sistema de usar a IA para analisar ativamente esses logs do GitHub. O foco é a análise de segurança para garantir a integridade dos dados, buscando padrões que indiquem riscos ou "movimentações suspeitas".
+- **RNF 2: Segurança (Detecção de Anomalias / Integridade)**: É o pilar da inteligência. O driver é a capacidade do sistema de usar a IA para analisar ativamente esses logs do AWS. O foco é a análise de segurança para garantir a integridade dos dados, buscando padrões que indiquem riscos ou "movimentações suspeitas".
 
 ---
 
@@ -423,13 +422,13 @@ A nova arquitetura (TO-BE) é projetada para endereçar diretamente as vulnerabi
 
 Controle de riscos e mitigação:
 
-**RNF 1: Rastreabilidade (O "Log")**: A nova arquitetura implementará um mecanismo de preparação de dados. Este componente irá monitorar o Miro e o Simulador de SharePoint e traduzir toda alteração de negócio em um commit de log detalhado no GitHub.
+**RNF 1: Rastreabilidade (O "Log")**: A nova arquitetura implementará um mecanismo de preparação de dados. Este componente irá monitorar o Miro e o Simulador de SharePoint e traduzir toda alteração de negócio em um commit de log detalhado no DynamoDB.
 
-- Risco Mitigado: Elimina o risco de logs descentralizados, estáticos ou inexistentes. O GitHub torna-se o hub de auditoria e a fonte única da verdade para todo o histórico do projeto, implementando a tática de Auditoria Imutável.
+- Risco Mitigado: Elimina o risco de logs descentralizados, estáticos ou inexistentes. O DynamoDB torna-se o hub de auditoria e a fonte única da verdade para todo o histórico do projeto, implementando a tática de Auditoria Imutável.
 
 - Melhorias em usabilidade e experiência: O PMO não precisa mais "caçar" o histórico em múltiplas ferramentas. A IA pode agora consultar um único local para obter o histórico completo.
 
-**RNF 2: Segurança (Detecção de Anomalias / Integridade)**:A nova arquitetura implementa um motor de análise (IA). Este componente lê proativamente os logs do GitHub para executar análises de segurança e progresso.
+**RNF 2: Segurança (Detecção de Anomalias / Integridade)**:A nova arquitetura implementa um motor de análise (IA). Este componente lê proativamente os logs do DynamoDB para executar análises de segurança e progresso.
 
 - Risco Mitigado: Implementa a tática de Detecção de Anomalias (Intrusion Detection). A IA analisa os logs em busca de padrões anômalos que o sistema atual ignora (ex: alterações de status fora do horário comercial, regressão de progresso, múltiplas alterações de orçamento). Isso mitiga o risco de dados corrompidos serem usados para tomada de decisão.
 
@@ -449,10 +448,10 @@ Controle de riscos e mitigação:
 A análise das seções 4.1 e 4.2 consolida que a nova arquitetura será norteada por duas diretrizes principais, que corrigem as vulnerabilidades centrais do sistema atual sem alterar o fluxo de trabalho do usuário.
 
 1.  **Diretriz 1: Auditoria Centralizada via Logs (Rastreabilidade)**
-    A arquitetura deve garantir que toda interação de negócio (seja do Miro ou do Simulador de SharePoint) seja capturada, processada por um mecanismo de software e armazenada como um commit de log estruturado e imutável no GitHub. O GitHub atuará como o hub de auditoria do sistema.
+    A arquitetura deve garantir que toda interação de negócio (seja do Miro ou do Simulador de SharePoint) seja capturada, processada por um mecanismo de software e armazenada como um commit de log estruturado e imutável no DynamoDB. O DynamoDB atuará como o hub de auditoria do sistema.
 
 2.  **Diretriz 2: Análise Proativa por IA (Segurança e Progresso)**
-    A arquitetura deve implementar um motor de análise (IA) que consome ativamente os logs do GitHub. A IA é responsável por duas análises: (A) verificação do progresso (comparando o executado com o Mapa de Benefícios) e (B) verificação de integridade (buscando "movimentações suspeitas").
+    A arquitetura deve implementar um motor de análise (IA) que consome ativamente os logs do DynamoDB. A IA é responsável por duas análises: (A) verificação do progresso (comparando o executado com o Mapa de Benefícios) e (B) verificação de integridade (buscando "movimentações suspeitas").
 
 Estas diretrizes mudam o sistema de um repositório passivo para uma plataforma de análise ativa.
 
@@ -2765,7 +2764,7 @@ A IA interpreta as mudanças e alerta sobre anomalias.
 
 &emsp;O sistema atual do PMO foi projetado para armazenar documentos, não para garantir segurança, rastreabilidade e integridade em escala. A combinação de Miro, SharePoint e Power BI cria pontos de quebra operacionais e riscos críticos, com dados descentralizados e difícil auditoria. 
 
-&emsp;A nova arquitetura transforma esse cenário ao consolidar tudo em um **hub de auditoria imutável no GitHub**, enquanto uma IA analisa continuamente os logs em busca de anomalias e inconsistências. Riscos de segurança, falhas de rastreabilidade e erros humanos tornam-se oportunidades de automação, precisão, confiabilidade e visão estratégica. O PMO migra de um modo reativo e manual para uma operação proativa, monitorada, inteligente e resiliente.
+&emsp;A nova arquitetura transforma esse cenário ao consolidar tudo em um **hub de auditoria imutável na AWS**, enquanto uma IA analisa continuamente os logs em busca de anomalias e inconsistências. Riscos de segurança, falhas de rastreabilidade e erros humanos tornam-se oportunidades de automação, precisão, confiabilidade e visão estratégica. O PMO migra de um modo reativo e manual para uma operação proativa, monitorada, inteligente e resiliente.
 
 ---
 
