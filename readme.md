@@ -577,21 +577,30 @@ O sistema está **aprovado para deploy em produção**, com todos os RNFs críti
 
 ## Histórico de lançamentos
 
-- 0.1.0 - DD/MM/2024
-  - Artefato
-  - Artefato
-- 0.2.0 - DD/MM/2024
-  - Artefato
-  - Artefato
-- 0.3.0 - DD/MM/2024
-  - Artefato
-  - Artefato
-- 0.4.0 - DD/MM/2024
-  - Artefato
-  - Artefato
-- 0.5.0 - DD/MM/2024
-  - Artefato
-  - Artefato
+* 0.1.0 - 24/10/2025
+* Diagnóstico do Sistema Atual (AS-IS): Mapeamento de Business Drivers e Pontos de Quebra (Miro/SharePoint).
+* Análise de Riscos: Matriz 3x5 e identificação dos RNFs críticos (Rastreabilidade e Segurança).
+
+
+* 0.2.0 - 07/11/2025
+* Arquitetura TO-BE: Definição da stack Serverless (AWS), NoSQL e Event-Driven.
+* Infraestrutura: Setup inicial do Terraform (IaC) e Modelagem C4 (Níveis 1 e 2).
+
+
+* 0.3.0 - 21/11/2025
+* Core de Ingestão: Implementação do API Gateway e Lambda `receive_data`.
+* Persistência: Configuração do DynamoDB (`logs_pmo_metro`) para logs imutáveis e cálculo de features derivadas.
+
+
+* 0.4.0 - 05/12/2025
+* Inteligência Artificial: Integração com Google Gemini (Lambda `process_data` + Layers Python) para detecção de anomalias.
+* Notificação: Implementação do sistema de alertas via Amazon SES (Lambda `send_email`).
+* Validação Final: Execução de Testes Automatizados (Batch Stress Test e Unitários) com 100% de sucesso.
+* Simulações Matemáticas: Validação via Cadeias de Markov (AS-IS vs TO-BE) e Storytelling de Dados.
+
+
+* 0.5.0 - 19/12/2025
+* Revisão e aperfeiçoamento da documentação e entrega para o parceiro
 
 ## Licença
 
