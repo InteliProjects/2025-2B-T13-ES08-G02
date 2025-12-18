@@ -63,6 +63,12 @@ Este documento registra a gestão evolutiva do projeto, servindo como um diário
     - [Uso Consistente das Ferramentas ao Longo do Tempo](#uso-consistente-das-ferramentas-ao-longo-do-tempo)
     - [Antecipação de Riscos Sazonais](#antecipação-de-riscos-sazonais)
   - [5.3 Lições Aprendidas](#53-lições-aprendidas)
+  - [5.4 Análise da Evolução das Métricas do Projeto](#54-análise-da-evolução-das-métricas-do-projeto)
+    - [Evolução Observada](#evolução-observada)
+  - [5.5 Apresentação Final e Impacto Social](#55-apresentação-final-e-impacto-social)
+    - [Comunicação, Estrutura e Clareza](#comunicação-estrutura-e-clareza)
+    - [Impacto e Alinhamento com os Objetivos de Desenvolvimento Sustentável (ODS)](#impacto-e-alinhamento-com-os-objetivos-de-desenvolvimento-sustentável-ods)
+    - [Impacto e Alinhamento com os Objetivos de Desenvolvimento Sustentável (ODS)](#impacto-e-alinhamento-com-os-objetivos-de-desenvolvimento-sustentável-ods-1)
 
 # 2. Avaliação das Sprints
 Nesta seção, é realizada uma análise crítica de cada Sprint concluída, detalhando as principais atividades, os resultados, os pontos fortes e as dificuldades encontradas.
@@ -294,3 +300,68 @@ Riscos como provas, férias e encerramento de módulo (R-07) poderiam ter sido m
 - Um time maduro não é o que evita problemas, mas o que responde rapidamente a eles com ações concretas.
 
 Por fim, o projeto deixou claro que processos bem definidos, comunicação aberta e responsabilidade coletiva são tão determinantes quanto decisões técnicas para o sucesso de um sistema real.
+
+
+## 5.4 Análise da Evolução das Métricas do Projeto
+
+A análise das métricas acompanhadas ao longo das Sprints evidencia uma evolução consistente da maturidade do grupo, especialmente em eficiência operacional e previsibilidade de entregas.
+
+### Evolução Observada
+
+- **Previsibilidade de Entregas:** Houve melhora progressiva entre as Sprints 1 e 4, com redução de tarefas parcialmente concluídas e maior aderência ao planejamento da Sprint.
+- **Gestão de Riscos:** A taxa de riscos abertos versus fechados evoluiu positivamente, com encerramento efetivo de riscos estruturais (R-02 e R-05) e mitigação consciente dos riscos externos.
+- **Eficiência de Fluxo:** A partir da Sprint 2, o uso de ferramentas de gestão e a formalização dos ritos reduziram gargalos e retrabalho.
+- **Qualidade Técnica:** A estabilização do código e a redução de bugs reportados nas Sprints finais indicam ganho de eficácia técnica.
+
+As métricas demonstram que o grupo passou de um estágio reativo para um estágio gerenciado, onde decisões foram baseadas em evidências observadas ao longo do projeto, e não apenas em percepção subjetiva.
+
+## 5.5 Apresentação Final e Impacto Social
+
+Esta subseção consolida os aspectos relacionados à apresentação final do projeto, considerando comunicação, clareza e impacto social.
+
+### Comunicação, Estrutura e Clareza
+
+A apresentação final foi conduzida de forma segura, profissional e alinhada ao público técnico e institucional. O grupo demonstrou domínio do problema, da solução proposta e das decisões técnicas tomadas ao longo do projeto.
+
+A narrativa seguiu uma estrutura lógica e fluida:
+1. Contextualização do problema;
+2. Justificativa da solução;
+3. Demonstração dos resultados;
+4. Análise crítica dos impactos e limitações.
+
+A linguagem visual e verbal foi utilizada de forma complementar, garantindo clareza sem simplificação excessiva, o que contribuiu para uma comunicação eficiente com diferentes perfis de avaliadores.
+
+### Impacto e Alinhamento com os Objetivos de Desenvolvimento Sustentável (ODS)
+
+O projeto foi analisado sob a ótica da Agenda 2030 da :contentReference[oaicite:0]{index=0}, considerando suas cinco dimensões estruturantes:
+
+- **Pessoas:** melhoria da experiência do usuário e maior acesso a serviços urbanos.
+- **Planeta:** incentivo indireto à digitalização e redução de processos físicos.
+- **Prosperidade:** aumento da eficiência operacional e melhor uso de recursos.
+- **Paz:** fortalecimento de sistemas organizados, confiáveis e transparentes.
+- **Parcerias:** colaboração entre estudantes, instituição de ensino e parceiro externo.
+
+O MetroHub se conecta diretamente ao conceito de **Cidades Inteligentes**, utilizando tecnologia para apoiar a gestão urbana e a tomada de decisão baseada em dados.
+
+Os ODS prioritariamente relacionados ao projeto são:
+- **ODS 9 – Indústria, Inovação e Infraestrutura**
+- **ODS 11 – Cidades e Comunidades Sustentáveis**
+- **ODS 17 – Parcerias e Meios de Implementação**
+
+
+### Impacto e Alinhamento com os Objetivos de Desenvolvimento Sustentável (ODS)
+
+A análise do impacto do projeto foi conduzida com base na Agenda 2030 da :contentReference[oaicite:0]{index=0}, que estrutura o desenvolvimento sustentável a partir de cinco dimensões interdependentes: Pessoas, Planeta, Prosperidade, Paz e Parcerias. Essas dimensões funcionam como um ciclo contínuo, no qual soluções tecnológicas devem simultaneamente gerar valor social, eficiência econômica, responsabilidade ambiental, governança confiável e colaboração entre atores.
+
+No contexto do projeto, a tecnologia não é tratada como um fim em si mesma, mas como um meio para apoiar decisões urbanas mais eficientes, acessíveis e sustentáveis — princípio central do conceito de Cidades Inteligentes. A seguir, são detalhados os ODS prioritários e sua relação direta com a solução desenvolvida.
+
+**ODS 9 – Indústria, Inovação e Infraestrutura:**  
+Este ODS tem como objetivo promover a construção de infraestruturas resilientes, incentivar a inovação e apoiar o desenvolvimento tecnológico sustentável. Ele enfatiza o uso de tecnologia para modernizar processos, aumentar eficiência operacional e criar soluções escaláveis. O projeto se alinha a esse objetivo ao propor uma solução digital estruturada, com arquitetura organizada e foco em confiabilidade, contribuindo para a modernização da gestão urbana por meio de sistemas inteligentes e orientados a dados.
+
+**ODS 11 – Cidades e Comunidades Sustentáveis:**  
+O ODS 11 busca tornar as cidades mais inclusivas, seguras, resilientes e sustentáveis, destacando o papel da tecnologia na melhoria da qualidade de vida urbana. A solução desenvolvida se conecta diretamente a esse objetivo ao apoiar a organização de informações, otimizar processos urbanos e facilitar a tomada de decisão. Ao reduzir fricções operacionais e aumentar a eficiência de serviços, o projeto contribui para uma gestão urbana mais inteligente e centrada nas pessoas.
+
+**ODS 17 – Parcerias e Meios de Implementação:**  
+Este ODS reconhece que o desenvolvimento sustentável depende de colaboração entre diferentes atores — instituições de ensino, setor privado, governo e sociedade. O projeto reflete esse princípio ao ser desenvolvido em parceria entre equipe acadêmica, instituição e parceiro externo, integrando conhecimento técnico, necessidades reais e validação prática. Essa colaboração fortalece a solução e amplia seu potencial de impacto, característica essencial de iniciativas de Cidades Inteligentes.
+
+De forma integrada, o projeto demonstra alinhamento com os ODS ao utilizar tecnologia como ferramenta de transformação urbana, promovendo inovação responsável, eficiência operacional e colaboração, elementos fundamentais para o desenvolvimento sustentável em ambientes urbanos complexos.
