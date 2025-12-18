@@ -3,7 +3,7 @@
 // ============================================
 
 const axios = require("axios");
-const WebhookService = require("../service/WebhookService");
+const WebhookService = require("../../../../../src/miro-log-simulator/backend/src/service/WebhookService");
 
 // Mock do axios
 jest.mock("axios");

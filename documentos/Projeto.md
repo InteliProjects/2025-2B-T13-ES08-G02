@@ -713,6 +713,28 @@ O fluxo operacional da nova arquitetura implementa os RNFs da seguinte maneira:
     - A Lambda atualiza o item no DynamoDB com a explicação da IA.
     - Se for uma anomalia, a função `process_data` invoca assincronamente a `send_email` para alertar o PMO imediatamente.
 
+## 6.5. Visão Arquitetural (Modelo C4)
+
+Para detalhar a estrutura lógica e física da solução proposta, utilizamos o modelo C4 para representar o Contexto e os Containers do sistema MetroHub.
+
+### Nível 1: Diagrama de Contexto
+Este diagrama situa o sistema MetroHub no ecossistema do Metrô-SP, evidenciando as integrações com sistemas legados (SharePoint, Miro) e os usuários (Gestores PMO).
+
+<div align="center">
+  <sub>Figura 6.5.1 - C4 Nível 1: Diagrama de Contexto</sub>
+  <img src="/home/zedakombi/2025-2B-T13-ES08-G02/documentos/img/Secao6/c4_level_context.png" width="80%" />
+  <sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
+
+### Nível 2: Diagrama de Containers
+Este diagrama explode o sistema MetroHub para detalhar seus principais containers implantáveis (API Gateway, Lambdas, DynamoDB) e as tecnologias escolhidas.
+
+<div align="center">
+  <sub>Figura 6.5.2 - C4 Nível 2: Diagrama de Containers</sub>
+  <img src="/home/zedakombi/2025-2B-T13-ES08-G02/documentos/img/Secao6/c4_level2_containers.png" width="80%" />
+  <sup>Fonte: Material produzido pelos autores (2025)</sup>
+</div>
+
 ---
 
 # 8. Implementação dos Mecanismos Arquiteturais
@@ -720,7 +742,7 @@ O fluxo operacional da nova arquitetura implementa os RNFs da seguinte maneira:
 <br/>
 <div align="center">
   <sub>Figura 8 - Diagrama da Nova Arquitetura Serverless</sub>
-  <img src="img/new_arq_metro.png" width="100%" />
+  <img src="/home/zedakombi/2025-2B-T13-ES08-G02/documentos/img/Secao7/new_arq_metro.png.png" width="100%" />
   <sup>Fonte: Material produzido pelos autores (2025)</sup>
 </div>
 <br/>
@@ -2492,6 +2514,7 @@ Esses resultados fornecem **evidência objetiva** de que a Lambda de envio de e-
 
 # 12. Medição e Avaliação do Sistema Novo
 
+
 &emsp;O modelo de medição foi projetado para avaliar exatamente os mecanismos utilizados na arquitetura: ingestão assíncrona (medida por latência), persistência idempotente e confiável (medida por integridade do DynamoDB), e inteligência aplicada (medida por acurácia da IA).
 &emsp;Cada métrica está diretamente associada a um componente arquitetural crítico, garantindo que o modelo não mede “coisas aleatórias”, mas sim aquilo que a arquitetura realmente promete entregar.
 
@@ -2647,7 +2670,21 @@ Como consequência da escolha pelo modelo AP, o sistema adota o padrão de **Con
 ---
 
 # 14. Evolução Arquitetural
-## 14.1. Business Drivers e Desafios de Evolução: Diagnóstico do Sistema Atual (AS-IS)
+
+## 14.1. Timeline da Evolução: A Jornada de Maturação do Sistema
+
+A construção da nova arquitetura do MetroHub não foi um salto linear, mas um processo evolutivo guiado pela mitigação de riscos e validação de Requisitos Não Funcionais (RNFs). Abaixo, consolidamos a timeline das Sprints e como cada fase contribuiu para sair de um modelo manual para uma arquitetura inteligente.
+
+| Fase / Sprint | Foco da Evolução | Entregável Arquitetural | RNF Controlado |
+| :--- | :--- | :--- | :--- |
+| **Sprint 1 & 2: Diagnóstico** | Mapeamento do "AS-IS" e identificação de dores. | Descoberta dos "pontos de quebra" entre Miro e SharePoint. Identificação da falta de logs. | **Análise de Negócio** (Identificação da falta de Rastreabilidade). |
+| **Sprint 3: Estratégia** | Definição do "TO-BE" e Seleção de Tecnologias. | Decisão pelo modelo **Serverless** (AWS) para reduzir OPEX e **NoSQL** (DynamoDB) para flexibilidade. | **Escalabilidade** e **Manutenibilidade** (Decisão por IaC/Terraform). |
+| **Sprint 4: Fundação** | Implementação do Core de Ingestão. | Construção do Pipeline: API Gateway + Lambda + DynamoDB. O sistema passa a ouvir e gravar eventos. | **Rastreabilidade** (Garantia de ingestão e persistência de dados brutos). |
+| **Sprint 5: Inteligência** | Implementação de IA e Validação Matemática. | Integração com **Google Gemini** para análise semântica e Simulação de **Cadeias de Markov** para prova de conceito. | **Segurança** (Detecção de anomalias) e **Confiabilidade** (Validação estatística). |
+
+---
+
+## 14.2. Business Drivers e Desafios de Evolução: Diagnóstico do Sistema Atual (AS-IS)
 
 &emsp;O sistema atual do Metrô de São Paulo opera como um **Escritório de Gestão de Portfólio (PMO)**, responsável por centralizar, monitorar e auditar projetos estratégicos de infraestrutura e transporte.
 
@@ -2722,7 +2759,7 @@ A gestão pública exige rastreabilidade total.
 &emsp;O sistema atual cumpriu seu papel de digitalizar processos básicos, mas atingiu seu teto evolutivo. Ele é caracterizado por **alta fricção operacional, baixa confiabilidade de dados e segurança reativa**. A evolução para uma arquitetura baseada em eventos, logs imutáveis e análise ativa por IA não é apenas uma melhoria técnica, mas um imperativo de negócio para garantir a sustentabilidade e a governança do portfólio do Metrô.
 
 
-## 14.2 Riscos e Oportunidades como Requisitos Não Funcionais  
+## 14.3 Riscos e Oportunidades como Requisitos Não Funcionais  
 
 ### **RNF 1 — Segurança**
 **Riscos associados:**
@@ -2815,7 +2852,7 @@ A IA interpreta as mudanças e alerta sobre anomalias.
 
 ---
 
-## 14.3. Seleção e Foco dos RNFs
+## 14.4. Seleção e Foco dos RNFs
 
 ### **RNF Selecionado 1 — Rastreabilidade (RNF Fundamental)**
 
@@ -2880,7 +2917,7 @@ A IA interpreta as mudanças e alerta sobre anomalias.
 
 ---
 
-## 14.4. Componentes e Tecnologias Utilizadas
+## 14.5. Componentes e Tecnologias Utilizadas
 &emsp;Esta seção detalha a stack tecnológica selecionada para a nova arquitetura do PMO do metrô. A escolha das tecnologias foi guiada pelos Business Drivers de **Rastreabilidade** e **Segurança**, adotando uma abordagem **Serverless (Sem Servidor)** e **Event-Driven (Orientada a Eventos)** para maximizar a escalabilidade e minimizar custos operacionais (OPEX).
 
 ### Visão Geral da Stack
@@ -2972,7 +3009,67 @@ A IA interpreta as mudanças e alerta sobre anomalias.
 3.  **Segurança:** IA integrada detectando 94% das anomalias que passavam despercebidas.
 4.  **Manutenibilidade:** Separação clara de responsabilidades em microsserviços.
 
+---
 
+## **14.5. Simulação do sistema atual**
+**Diagnóstico e Pitch: A Vulnerabilidade da Arquitetura AS-IS**
+
+Para validar a necessidade de evolução, submetemos a arquitetura atual (baseada em SharePoint, Miro e processos manuais) a simulações de estresse utilizando **Cadeias de Markov** e modelagem comportamental. O objetivo foi quantificar matematicamente os riscos operacionais que, até então, eram apenas percepções qualitativas.
+
+Os resultados das simulações (detalhados na **Seção 3** e **Seção 9**) diagnosticam o sistema atual não apenas como ineficiente, mas como estruturalmente vulnerável.
+
+#### **1. O Cenário de Segurança: "Cegueira Operacional"** 
+A simulação do fluxo de detecção de anomalias revelou que a arquitetura atual é fundamentalmente reativa. Como não existe um motor de análise contínua, o sistema "confia cegamente" em qualquer input.
+
+* **Evidência de Cegueira:** O sistema passa **48.2% do tempo em "operação normal" sem nenhum monitoramento**, deixando uma janela massiva para que erros ou ataques ocorram sem detecção.
+* **Alta Taxa de Incidentes:** Devido à falta de prevenção, **27.3%** das operações simuladas resultaram em incidentes de segurança confirmados no longo prazo.
+* **Baixa Eficácia Humana:** A dependência da triagem manual resultou em uma precisão de apenas **12.6%**, gerando **8% de falsos positivos** — o que causa fadiga de alerta nos gestores e descredibiliza os controles existentes.
+
+#### **2. O Cenário de Rastreabilidade: O "Funil de Falha"** 
+A simulação do ciclo de vida documental (criação, edição, armazenamento) evidenciou que a falta de logs imutáveis torna impossível garantir a integridade dos dados ao longo do tempo.
+
+* **Convergência para o Erro:** O modelo matemático demonstrou que, no cenário AS-IS, a probabilidade de um documento manter sua integridade auditável tende a **0%**. Inevitavelmente, **100% dos documentos convergem para o estado de "Falha Total" (CI - Comprometimento de Integridade)** devido à volatilidade dos logs manuais e à desconexão entre Miro e SharePoint.
+* **Ausência de Recuperação:** Uma vez que a integridade é perdida (ex: um dado é sobrescrito sem log), o sistema atual não possui mecanismos de recuperação (rollback) confiáveis.
+
+#### **Conclusão do Pitch (AS-IS)**
+As simulações comprovam que a arquitetura atual atua como um **"Funil de Falha"**: ela aceita dados sem validação e degrada a integridade da informação ao longo do tempo. A mudança não é uma questão de "melhoria de performance", mas de **sobrevivência da governança**, pois o sistema atual é matematicamente incapaz de garantir a segurança e a rastreabilidade exigidas pelo negócio.
+
+
+
+
+
+---
+
+## **14.6. Decisões arquiteturais e simulações**
+**Evidências e Pitch: Do Caos Manual à Inteligência Automatizada**
+
+Para reverter o cenário de vulnerabilidade diagnosticado na seção anterior, a nova arquitetura foi desenhada com base em duas diretrizes inegociáveis: **Auditoria** e **Análise Proativa**. As decisões técnicas foram validadas por novas simulações de Cadeia de Markov, comprovando a eficácia das táticas adotadas.
+
+#### **1. Táticas Arquiteturais e Decisões Chave**
+Abandonamos o modelo monolítico e manual em favor de uma arquitetura **Serverless e Orientada a Eventos**, focada em escalabilidade e inteligência. As principais táticas implementadas foram:
+
+* **Ingestão Desacoplada (API Gateway + Lambda):** Para eliminar os gargalos manuais, implementamos uma porta de entrada capaz de receber eventos de múltiplas fontes (Miro, SharePoint) de forma assíncrona, garantindo que a captura do dado nunca bloqueie a operação do usuário.
+* **Persistência Schemaless (DynamoDB):** Para resolver o RNF de Rastreabilidade, adotamos um banco NoSQL para criar um log de auditoria imutável ("Append-Only"). Isso permite armazenar estruturas de dados variadas sem rigidez de schema, garantindo que "nenhum dado seja deixado para trás".
+* **Análise Cognitiva (Google Gemini + Lambda Python):** Para resolver o RNF de Segurança, substituímos a validação humana por IA Generativa. Diferente de regras estáticas (ex: `if x > 10`), o Gemini analisa a semântica e o contexto das alterações, identificando anomalias complexas como "textos corrompidos" ou "justificativas incoerentes".
+
+#### **2. Evidências da Simulação (Cenário TO-BE)**
+A modelagem matemática do novo sistema (detalhada na **Seção 9**) demonstra uma transformação radical nos indicadores de risco e qualidade. O sistema deixa de convergir para a falha e passa a convergir para o sucesso.
+
+**Resultados de Segurança (Impacto da IA):**
+
+* **Redução de Incidentes:** A taxa de incidentes confirmados despencou de **27.3% (AS-IS) para apenas 1.6% (TO-BE)**, uma redução de **94.1%** no risco operacional.
+* **Monitoramento Ativo:** O tempo de operação monitorada por inteligência saltou de **4.0% para 76.2%**, garantindo vigilância proativa na maior parte do ciclo de vida do projeto.
+* **Precisão:** A precisão na detecção de ameaças subiu de **12.6% para 39.4%**, com redução drástica de falsos positivos, aumentando a confiança dos gestores no sistema.
+
+**Resultados de Rastreabilidade (Impacto do Log Imutável):**
+
+* **Garantia de Integridade:** A taxa de sucesso na rastreabilidade (documentos em estado íntegro/auditável) subiu de **0% para 82.0%**.
+* **Resiliência:** Mesmo quando ocorrem falhas, os mecanismos de recuperação assistida garantem que **85%** dos casos sejam corrigidos, evitando a perda total de dados que era certa no sistema anterior.
+
+### **Pitch da Solução (TO-BE)**
+A arquitetura proposta transforma o PMO de um **"Funil de Falha"** para um **"Funil de Sucesso"**. Aceitamos o trade-off de introduzir dependências externas (API de IA) e latência de processamento assíncrono em troca de um ganho exponencial em segurança e governança.
+
+O novo sistema não apenas armazena dados; ele **entende** os dados. Saímos de uma operação onde 100% dos documentos tendiam à degradação para um ambiente onde **82% da integridade é garantida matematicamente**, permitindo que o Metrô escale sua operação com segurança auditável e inteligência preditiva.
 
 # Referências
 
