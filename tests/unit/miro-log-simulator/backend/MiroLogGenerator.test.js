@@ -2,7 +2,7 @@
 // TESTES: GERADOR DE LOGS DO MIRO
 // ============================================
 
-const MiroLogGenerator = require("../generators/MiroLogGenerator");
+const MiroLogGenerator = require("../../../../../src/miro-log-simulator/backend/src/generators/MiroLogGenerator");
 
 describe("MiroLogGenerator", () => {
   describe("generateId()", () => {

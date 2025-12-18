@@ -16,7 +16,7 @@ os.environ['GEMINI_KEY'] = 'fake-key'
 
 # Import da função Lambda
 import sys
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '../../../lambdas/process_data'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '../../../../lambdas/process_data'))
 from app import lambda_handler, _scan_pending_logs
 
 @pytest.fixture
