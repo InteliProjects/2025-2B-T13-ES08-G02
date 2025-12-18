@@ -1,8 +1,8 @@
 <Table>
   <tr>
-    <td width="50%"><a href= "https://www.metro.sp.gov.br/"><img src="img/logo-metrosp.png" alt="Centro Paula Souza" border="0"></td>
+    <td width="50%"><a href= "https://www.metro.sp.gov.br/"><img src="img/logo-metrosp.png" alt="Centro Paula Souza" border="0"></td> <br>
     <td width="50%">
-      <a href= "https://www.inteli.edu.br/"><img src="img/logo-Inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0"></a>
+      <a href= "https://www.inteli.edu.br/"><img src="img/logo-Inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0"></a> <br>
     </td>
   </tr>
 </table>
@@ -187,9 +187,9 @@ Desenvolver uma arquitetura digital segura e tolerante a falhas para o Escritór
 
 <br/>
 <div align="center">
-  <sub>Figura 2.1.1 - Fluxo Atual do Sistema </sub>
-  <img src="img/Secao2/FluxoAtual.png" width="100%" />
-  <sup>Fonte: Material produzido pelos autores (2025)</sup>
+  <sub>Figura 2.1.1 - Fluxo Atual do Sistema </sub> <br>
+  <img src="img/FluxoAtual.png" width="100%" /> <br>
+  <sup>Fonte: Material produzido pelos autores (2025)</sup> <br>
 </div>
 <br/>
 
@@ -225,7 +225,11 @@ A gestão considera práticas reconhecidas de gestão de riscos e avaliação co
 
 A matriz abaixo mostra a avaliação qualitativa dos riscos que identificamos durante o planejamento e discussões durante os DEVs. A Probabilidade varia de 1 (baixa) a 3 (alta) e o Impacto varia de 1 (baixo) a 5 (alto). O nível de risco é a combinação desses dois e a coloração indica severidade crescente.
 
-![Matriz de Risco](img/risk_matrix_reduced.png)
+<div align="center">
+  <sub>Figura 2.2.1 - Matriz de Risco</sub> <br> 
+  <img src="img/risk_matrix_reduced.png" width="80%" /> <br>
+  <sup>Fonte: Material produzido pelos autores (2025)</sup> <br>
+</div>
 
 Legenda dos itens da matriz:
 
@@ -725,18 +729,18 @@ Para detalhar a estrutura lógica e física da solução proposta, utilizamos o 
 Este diagrama situa o sistema MetroHub no ecossistema do Metrô-SP, evidenciando as integrações com sistemas legados (SharePoint, Miro) e os usuários (Gestores PMO).
 
 <div align="center">
-  <sub>Figura 6.5.1 - C4 Nível 1: Diagrama de Contexto</sub>
-  <img src="/home/zedakombi/2025-2B-T13-ES08-G02/documentos/img/Secao6/c4_level_context.png" width="80%" />
-  <sup>Fonte: Material produzido pelos autores (2025)</sup>
+  <sub>Figura 6.5.1 - C4 Nível 1: Diagrama de Contexto</sub> <br>
+  <img src="img/c4_level_context.png" width="80%" /> <br>
+  <sup>Fonte: Material produzido pelos autores (2025)</sup> <br>
 </div>
 
 ### Nível 2: Diagrama de Containers
 Este diagrama explode o sistema MetroHub para detalhar seus principais containers implantáveis (API Gateway, Lambdas, DynamoDB) e as tecnologias escolhidas.
 
 <div align="center">
-  <sub>Figura 6.5.2 - C4 Nível 2: Diagrama de Containers</sub>
-  <img src="/home/zedakombi/2025-2B-T13-ES08-G02/documentos/img/Secao6/c4_level2_containers.png" width="80%" />
-  <sup>Fonte: Material produzido pelos autores (2025)</sup>
+  <sub>Figura 6.5.2 - C4 Nível 2: Diagrama de Containers</sub> <br>
+  <img src="img/c4_level2_containers.png" width="80%" /> <br>
+  <sup>Fonte: Material produzido pelos autores (2025)</sup> <br>
 </div>
 
 ---
@@ -745,9 +749,9 @@ Este diagrama explode o sistema MetroHub para detalhar seus principais container
 
 <br/>
 <div align="center">
-  <sub>Figura 8 - Diagrama da Nova Arquitetura Serverless</sub>
-  <img src="/home/zedakombi/2025-2B-T13-ES08-G02/documentos/img/Secao7/new_arq_metro.png.png" width="100%" />
-  <sup>Fonte: Material produzido pelos autores (2025)</sup>
+  <sub>Figura 6.5.3 - Diagrama da Nova Arquitetura Serverless</sub> <br>
+  <img src="img/new_arq_metro.png" width="100%" /> <br>
+  <sup>Fonte: Material produzido pelos autores (2025)</sup> <br>
 </div>
 <br/>
 
@@ -1997,9 +2001,9 @@ Confirmação de que a função Lambda `ingest-event` está corretamente configu
 
 <br/>
 <div align="center">
-  <sub>Figura X - Lambda de ingestão de dados </sub>
-  <img src="img/lambda_ingest.png" width="100%" />
-  <sup>Fonte: Material produzido pelos autores (2025)</sup>
+  <sub>Figura 11.2.2.1 - Lambda de ingestão de dados </sub> <br>
+  <img src="img/lambda_ingest.png" width="100%" /> <br>
+  <sup>Fonte: Material produzido pelos autores (2025)</sup> <br>
 </div>
 <br/>
 *Figura 1: Console da AWS Lambda mostrando o vínculo ativo com o API Gateway na região us-east-2.*
@@ -2010,9 +2014,9 @@ Confirmação de que os itens foram salvos na tabela `logs_pmo_metro`. A imagem 
 
 <br/>
 <div align="center">
-  <sub>Figura X - Logs no DynamoDB</sub>
-  <img src="img/logs_dynamodb.png" width="100%" />
-  <sup>Fonte: Material produzido pelos autores (2025)</sup>
+  <sub>Figura 11.2.2.2 - Logs no DynamoDB</sub> <br>
+  <img src="img/logs_dynamodb.png" width="100%" /> <br>
+  <sup>Fonte: Material produzido pelos autores (2025)</sup> <br>
 </div>
 <br/>
 *Figura 2: Console do DynamoDB listando os logs ingeridos. Nota-se a presença dos campos `log_id`, `has_anomalies`, `log_data` e `timestamp`.*
@@ -2057,9 +2061,9 @@ Confirmação de que os itens foram salvos na tabela `logs_pmo_metro`. A imagem 
 
 <br/>
 <div align="center">
-  <sub>Figura X - Execução dos testes do componente ProcessData</sub>
-  <img src="img/teste_02_execucao.png" width="100%" />
-  <sup>Fonte: Material produzido pelos autores (2025)</sup>
+  <sub>Figura 11.2.3.1 - Execução dos testes do componente ProcessData</sub> <br>
+  <img src="img/teste_02_execucao.png" width="100%" /> <br>
+  <sup>Fonte: Material produzido pelos autores (2025)</sup> <br>
 </div>
 <br/>
 *Figura X: Output do pytest mostrando os 5 testes passando (PASSED) com sucesso. Nota-se o tempo de execução e as mensagens de confirmação de cada cenário.*
