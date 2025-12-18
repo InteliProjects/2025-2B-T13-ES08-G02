@@ -1,16 +1,16 @@
 <table>
-  <tr>
-    <td style="text-align: center;">
-        <a href= "https://www.metro.sp.gov.br/">
-            <img src="img/logo-metrosp.png" alt="Metrô São Paulo" width="150" border="0">
-        </a>
-    </td>
-    <td style="text-align: center;">
-                <a href= "https://www.inteli.edu.br/">
-            <img src="img/logo-Inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" width="150" border="0">
-        </a>
-    </td>
-  </tr>
+  <tr>
+    <td style="text-align: center;">
+        <a href= "https://www.metro.sp.gov.br/">
+            <img src="img/logo-metrosp.png" alt="Metrô São Paulo" width="150" border="0">
+        </a>
+    </td>
+    <td style="text-align: center;">
+                <a href= "https://www.inteli.edu.br/">
+            <img src="img/logo-Inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" width="150" border="0">
+        </a>
+    </td>
+  </tr>
 </table>
 
 # Nome do Projeto: MetroHub
@@ -31,37 +31,23 @@
 Este documento registra a gestão evolutiva do projeto, servindo como um diário de bordo para o progresso do grupo. O objetivo é documentar e analisar o desempenho a cada Sprint, formalizar a gestão de riscos identificados e consolidar os aprendizados ao final do ciclo. Este é um documento vivo, atualizado ao final de cada Sprint.
 
 # Sumário
-- [Nome do Projeto: MetroHub](#nome-do-projeto-metrohub)
-  - [Nome do Grupo: Estação Brigadeiro](#nome-do-grupo-estação-brigadeiro)
-  - [Integrantes:](#integrantes)
 - [1. Introdução](#1-introdução)
-- [Sumário](#sumário)
 - [2. Avaliação das Sprints](#2-avaliação-das-sprints)
   - [2.1 Sprint 1](#21-sprint-1)
   - [2.2 Sprint 2](#22-sprint-2)
   - [2.3 Sprint 3](#23-sprint-3)
-    - [Rastreabilidade: Evolução dos Indicadores Processuais](#rastreabilidade-evolução-dos-indicadores-processuais)
   - [2.4 Sprint 4](#24-sprint-4)
-    - [Rastreabilidade: Evolução dos Indicadores Processuais](#rastreabilidade-evolução-dos-indicadores-processuais-1)
   - [2.5 Sprint 5](#25-sprint-5)
 - [3. Análise de Riscos](#3-análise-de-riscos)
   - [3.1 Matriz de Riscos](#31-matriz-de-riscos)
-- [4. Gestão do Processo de Desenvolvimento](#4-gestão-do-processo-de-desenvolvimento)
+- [4. Gestão do Processo de Desenvolvimento](#4-gestao-do-processo-de-desenvolvimento)
   - [4.1 Dailies](#41-dailies)
   - [4.2 Uso do GitHub](#42-uso-do-github)
   - [4.3 Commits](#43-commits)
   - [4.4 Outras Políticas Relevantes](#44-outras-políticas-relevantes)
 - [5. Análise Post Mortem](#5-análise-post-mortem)
   - [5.1 Sucessos do Projeto](#51-sucessos-do-projeto)
-    - [Maturidade Processual e Evolução Contínua](#maturidade-processual-e-evolução-contínua)
-    - [Gestão Ativa de Riscos](#gestão-ativa-de-riscos)
-    - [Mitigação Bem-Sucedida da Centralização de Conhecimento](#mitigação-bem-sucedida-da-centralização-de-conhecimento)
-    - [Disciplina Técnica e Rastreabilidade](#disciplina-técnica-e-rastreabilidade)
-    - [Resiliência Frente a Fatores Externos](#resiliência-frente-a-fatores-externos)
   - [5.2 Oportunidades de Melhoria](#52-oportunidades-de-melhoria)
-    - [Planejamento de Capacidade Mais Conservador](#planejamento-de-capacidade-mais-conservador)
-    - [Uso Consistente das Ferramentas ao Longo do Tempo](#uso-consistente-das-ferramentas-ao-longo-do-tempo)
-    - [Antecipação de Riscos Sazonais](#antecipação-de-riscos-sazonais)
   - [5.3 Lições Aprendidas](#53-lições-aprendidas)
 
 # 2. Avaliação das Sprints
@@ -141,7 +127,7 @@ Para garantir o acompanhamento da evolução do processo, rastreamos a mudança 
 
 ## 2.4 Sprint 4
 
-A Sprint 4 foi marcada pelo sucesso na implementação da principal ação de melhoria da Sprint anterior, visando maior estabilidade e qualidade do código. O grupo conseguiu avançar  nas entregas, mas a proximidade do final do módulo trouxe novos desafios de gestão.
+A Sprint 4 foi marcada pelo sucesso na implementação da principal ação de melhoria da Sprint anterior, visando maior estabilidade e qualidade do código. O grupo conseguiu avançar nas entregas, mas a proximidade do final do módulo trouxe novos desafios de gestão.
 
 **Pontos Fortes:**
 - **Mitigação da Centralização (R-05):** O Pareamento Obrigatório foi implementado em todas as tarefas de codificação **G** e **M**, resultando na distribuição bem-sucedida do conhecimento técnico. Mais membros estão agora aptos a dar suporte e opinar sobre a arquitetura central, eliminando a dependência e o risco de "caixa-preta".
@@ -164,7 +150,7 @@ Para garantir o acompanhamento da evolução do processo, rastreamos a mudança 
 
 | Indicador Processual | Status S1 | Status S2 | Status S3 | **Status S4 (Atual)** | Ação Contínua |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Ferramenta de Gestão** (R-02) | Não adotada | Adotada e Funcional | Uso Consolidado e Otimizado | Resolvido | Nenhuma (Risco Fechado) |
+| **Ferramenta de Gestão** (R-02) | Não adotada | Adotada e Funcional | Uso Consolidado e Otimizado | Resolvido | Nenhuma (Risco Resolvido) |
 | **Disponibilidade/Estágio** (R-01) | Alto Impacto/Ativo | Alto Impacto/Persistente | Crítico | Crítico/Persistente | Implementar Alerta de Capacidade S5. |
 | **Alinhamento Escopo** (R-04) | Desalinhamento Crítico | Mitigado (Validação S2) | Resolvido (Validação Formalizada) | Resolvido | Rito formalizado. |
 | **Centralização de Contexto** (R-05) | N/A | Identificado | Em Mitigação | **RESOLVIDO** | Nenhuma (Pareamento eficaz). |
@@ -172,125 +158,65 @@ Para garantir o acompanhamento da evolução do processo, rastreamos a mudança 
 | **Impacto Prova/Férias** (R-07) | N/A | N/A | N/A | **ATIVO** | Alinhamento de Expectativas S5 (Redução de Escopo). |
 
 ## 2.5 Sprint 5
-*(A ser preenchido ao final da Sprint 5)*
+
+A Sprint 5, etapa final do projeto, foi marcada pela consolidação dos resultados e pelo enfrentamento de imprevistos críticos. O grupo precisou gerenciar a materialização simultânea de riscos externos e imprevistos severos de recursos humanos, mantendo o foco na entrega do núcleo técnico e documental exigido pelo módulo.
+
+**Pontos Fortes:**
+- **União e Resiliência do Grupo (R-01/R-08):** Diante do afastamento inesperado de um membro de grande habilidade técnica por motivos de saúde e da sobrecarga de outros integrantes com demandas de estágios, o grupo demonstrou uma coesão excepcional. As tarefas críticas foram redistribuídas organicamente, garantindo que o impacto no caminho crítico fosse mitigado pelo esforço coletivo.
+- **Gestão Adaptativa de Escopo (Trade-off Estratégico):** Em resposta ao Risco R-07 e ao afastamento de recursos, o grupo executou um trade-off consciente: sacrificou-se a atualização rigorosa da gestão visual (Trello) e refinamentos estéticos para priorizar a comunicação direta em Dailies, planilhas eletrônicas e a entrega final dos artefatos técnicos de alta complexidade.
+- **Distribuição de Conhecimento (R-05):** O Pareamento Obrigatório foi mantido até o encerramento em tarefas complexas, garantindo que a qualidade técnica não caísse apesar da redução da força de trabalho.
+
+**Pontos Fracos:**
+- **Materialização do Baixo Uso do Trello (R-06):** A Auditoria Semanal não reverteu a baixa adesão à ferramenta. O grupo priorizou a agilidade verbal em detrimento da burocracia manual de atualização, o que comprometeu a rastreabilidade assíncrona do projeto na reta final.
+- **Informalidade de Registro Técnico:** Devido à urgência da Sprint final, a ação de registrar o "Briefing Técnico" escrito nos cards migrou totalmente para discussões em Dailies. O conhecimento circulou, mas o registro formal para manutenção futura foi preterido pela velocidade de execução.
+
+### Rastreabilidade: Evolução dos Indicadores Processuais
+
+| Indicador Processual | Status S1 | Status S2 | Status S3 | Status S4 | **Status S5 (Final)** |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Ferramenta de Gestão** (R-02) | Não adotada | Sanado | Sanado | Sanado | **SANADO** |
+| **Disponibilidade/Estágio** (R-01) | Alto | Alto | Crítico | Crítico | **MATERIALIZADO** |
+| **Alinhamento Escopo** (R-04) | Crítico | Mitigado | Sanado | Sanado | **SANADO** |
+| **Centralização/Caixa-Preta** (R-05) | N/A | Identificado | Mitigado | **SANADO** | **SANADO** |
+| **Uso Efetivo do Trello** (R-06) | N/A | Alto | Crítico | Regrediu | **MATERIALIZADO** |
+| **Impacto Saúde/Provas** (R-07/R-08) | N/A | N/A | N/A | Ativo | **MATERIALIZADO** |
 
 # 3. Análise de Riscos
 
-Esta seção detalha os riscos identificados que podem impactar o cronograma, a qualidade ou o escopo do projeto. A matriz abaixo é um documento vivo, atualizado continuamente a cada Sprint.
+## 3.1 Matriz de Riscos Final
 
-## 3.1 Matriz de Riscos
-
-| ID | Risco | Categoria | Sprint Identificada | Status | Probabilidade (1-5) | Impacto (1-5) | Ação de Mitigação (Atualizada S4) |
+| ID | Risco | Categoria | Sprint Identificada | Status | Probabilidade | Impacto | Desfecho Final |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| R-01 | Indisponibilidade de membros (processos seletivos, estágio). | Externo/Recursos | Sprint 1 | Ativo | 4 (Alta) | 4 (Alta) | Monitoramento contínuo. Alerta de Capacidade nas Dailies para redistribuição imediata de tarefas P/PP. |
-| R-02 | **Ferramenta de Gestão (Trello)** | **Processo/Externo** | **Sprint 1** | **RESOLVIDO** | - | - | **Risco Fechado.** Trello consolidado com sucesso. |
-| R-03 | Subestimação da complexidade do domínio. | Técnico/Escopo | Sprint 1 | Em Monitoramento | 3 (Média) | 4 (Alta) | Mitigado pela **Validação Contínua com Professores** (Rito formalizado). |
-| R-04 | Desalinhamento sobre as expectativas do módulo/entregas. | Processo/Escopo | Sprint 2 | Resolvido | 1 (Baixa) | 5 (Alta) | Risco Mitigado: Validações e *checkpoints* formais. |
-| R-05 | Centralização de Conhecimento (Caixa-Preta). | Processo/Técnico | Sprint 3 | **RESOLVIDO** | - | - | **Risco Fechado.** Mitigação por Pareamento Obrigatório S3 foi eficaz na distribuição de contexto. |
-| R-06 | Baixo uso efetivo/atualização do Trello. | Processo | Sprint 4 | Ativo | 3 (Média) | 3 (Média) | Implementar **Auditoria Semanal de Trello** pelo SM para verificar atualização e *DoD* dos cards. |
-| R-07 | Redução de Capacidade/Desengajamento (Prova, Férias/Fim de Módulo). | Externo/Recursos | Sprint 4 | Ativo | 5 (Certeza) | 5 (Crítico) | **Alinhamento de Expectativas S5:** Grupo definirá a redução de escopo e o foco em tarefas críticas na Planning S5. |
+| R-01 | Indisponibilidade por estágios. | Externo | Sprint 1 | Fechado | 5 | 4 | **Materializado.** Mitigado via redistribuição e alerta nas Dailies. |
+| R-02 | Ferramenta de Gestão (Trello). | Processo | Sprint 1 | **SANADO** | - | - | **Sanado.** Trello consolidado com sucesso no início. |
+| R-03 | Subestimação da complexidade. | Técnico | Sprint 1 | Sanado | 2 | 4 | **Sanado.** Mitigado por validações constantes. |
+| R-04 | Desalinhamento de expectativas. | Processo | Sprint 2 | Sanado | 1 | 5 | **Sanado.** Rito de validação com professores eficaz. |
+| R-05 | Centralização de Conhecimento. | Técnico | Sprint 3 | **SANADO** | - | - | **Sanado.** Pareamento obrigatório eliminou dependências. |
+| R-06 | Baixo uso/atualização do Trello. | Processo | Sprint 4 | Fechado | 5 | 3 | **Materializado.** Trade-off em prol da agilidade verbal. |
+| R-07 | Redução de Capacidade (Provas). | Externo | Sprint 4 | Fechado | 5 | 5 | **Materializado.** Resultou em corte planejado de escopo. |
+| R-08 | Afastamento por motivos de Saúde. | Recursos | Sprint 5 | Fechado | 3 | 5 | **Materializado.** Impactou severamente a capacidade da S5. |
 
 # 4. Gestão do Processo de Desenvolvimento
 
 ## 4.1 Dailies
-- Realizadas em dias letivos às 9h, com limite de 15 minutos.
-- Agenda fixa: (1) avanços desde a última Daily, (2) plano para o dia, (3) impedimentos e necessidade de ajuda.
-- **[NOVA POLÍTICA: ALERTA DE CAPACIDADE]** Se um membro reportar sobrecarga devido a demandas externas (estágio/entrevistas), o *Scrum Master* aciona a redistribuição imediata de tarefas **P** ou **PP** para outro integrante, monitorando o Risco R-01.
-- *Scrum master* rotativo (responsável do dia) garante ata no Trello e checklist de riscos (R-01 a R-07) atualizado.
-- Ausência deve ser registrada até 8h30 no grupo do WhatsApp; quem faltar grava *async update* no Trello.
+- Realizadas às 9h com foco em impedimentos e sincronização.
+- **POLÍTICA ALERTA DE CAPACIDADE:** Essencial na S5 para gerenciar a redistribuição de tarefas após o afastamento de um integrante por saúde (R-08).
+- As Dailies tornaram-se o pilar oficial de alinhamento quando as ferramentas assíncronas (Trello) perderam adesão.
 
 ## 4.2 Uso do GitHub
-- Todo card do Trello deve estar ligado a uma issue GitHub com prefixo `S4-XX`.
-- Branches seguem política descrita em [`documentos/GestaoConfiguracao.md`](./GestaoConfiguracao.md); criação de PR é obrigatória mesmo para tarefas pequenas.
-- Revisões cruzadas: ninguém aprova o próprio PR; responsáveis registram validação no card antes de mover para *Done*.
-- Releases parciais da Sprint são tagueadas (`sprint4-preview-<data>`), facilitando demonstrações intermediárias.
-
-## 4.3 Commits
-- Mensagens no formato `<tipo>(<escopo>): <resumo>` alinhado ao Conventional Commits (`feat`, `fix`, `chore`, etc.).
-- Descrições devem citar o ID do card (ex.: `feat: adiciona coleta s4-02`), tornando rastreável no Trello.
-- Commits pequenos e frequentes (máx. 4h de trabalho); caso ultrapasse, dividir em commits lógicos.
-- Antes de cada commit: rodar testes locais e atualizar documentação se houver mudança de contrato.
-
-## 4.4 Outras Políticas Relevantes
-- **Rito de Validação:** A validação com professores foi formalizada, com *checkpoints* agendados na Planning.
-- **Pareamento Obrigatório:** Implementado para tarefas classificadas como G (garante compartilhamento de contexto e reduz o Risco R-05: Centralização).
-- **Checklist de qualidade**: antes do merge, conferir cobertura mínima, linters e atualizações de documentação.
-- **Comunicação externa**: decisões validadas com professores ou Escritório de Projetos são registradas na ata de workshop (task S4-05).
-
+- Uso rigoroso de Gitflow e Conventional Commits. PRs com revisões cruzadas garantiram a integridade técnica da arquitetura, servindo como prova real de progresso técnico enquanto a gestão visual regredia.
 
 # 5. Análise Post Mortem
 
-Esta seção consolida os aprendizados obtidos ao longo de todo o ciclo do projeto, analisando de forma crítica os principais sucessos, as oportunidades de melhoria e as lições aprendidas. Diferente das análises por Sprint, este post mortem adota uma visão sistêmica, conectando decisões de processo, escolhas técnicas e fatores humanos aos resultados alcançados.
+O encerramento deste projeto marca um amadurecimento coletivo do grupo Estação Brigadeiro, consolidando aprendizados que vão além da implementação técnica e atingem a governança de processos em engenharia de software.
 
 ## 5.1 Sucessos do Projeto
+O sucesso primordial foi a coesão e resiliência da equipe. O grupo excedeu as expectativas ao manter a integridade total das entregas técnicas e documentais mesmo após o afastamento imprevisto de um integrante de grande habilidade técnica na fase final (Sprint 5). Conseguimos superar as metas de registro, entregando um repositório organizado e manuais funcionais que refletem uma responsabilidade profissional com a turma sucessora. O entendimento de que não estávamos apenas fazendo um app, mas projetando uma arquitetura para ser herdada por outros engenheiros, foi nossa maior conquista.
 
-### Maturidade Processual e Evolução Contínua
+## 5.2 Oportunidades de Melhoria (Causa-Raiz)
+A causa-raiz da baixa adesão ao Trello (R-06) foi o atrito entre a velocidade de desenvolvimento e a burocracia de atualização manual. Observamos que, embora o Trello seja obrigatório institucionalmente, ele frequentemente torna-se um processo fantasma em diversos grupos; cards são movidos de forma retroativa apenas para contabilizar horas, sem refletir o trabalho em tempo real. No nosso caso, o desuso foi um sacrifício consciente (trade-off): priorizamos o tempo limitado do time em Dailies, planilhas financeiras e artefatos técnicos para salvar a entrega final.
 
-Um dos maiores sucessos do projeto foi a capacidade do grupo de evoluir o próprio processo de trabalho de forma consciente e rastreável. Ao longo das Sprints, problemas não foram apenas identificados, mas tratados com ações claras, verificáveis e acompanhadas por indicadores.
+Para os próximos projetos e ciclos, a ação corretiva não deve ser apenas tentar usar o Trello melhor, mas sim promover um debate crítico com os demais grupos e o corpo discente. O objetivo é apresentar os motivos técnicos desse desuso e propor alternativas modernas, como o GitHub Projects integrado a Actions, que automatiza o status dos cards via Commits e Pull Requests. Isso eliminaria o trabalho manual fantasma e manteria a rastreabilidade real exigida pela faculdade.
 
-Exemplos claros dessa maturidade incluem:
-- A institucionalização da validação contínua com professores, que eliminou riscos de desalinhamento de escopo.
-- O fechamento efetivo de riscos críticos como R-02 (Ferramenta de Gestão) e R-05 (Centralização de Conhecimento).
-
-Esse ciclo de identificação → ação → verificação → fechamento demonstra domínio real de práticas ágeis, indo além da aplicação superficial de ritos.
-
-### Gestão Ativa de Riscos
-
-Diferente de projetos onde riscos são apenas listados, o MetroHub utilizou a matriz de riscos como ferramenta viva de gestão. O Risco R-01 (indisponibilidade de membros) foi corretamente identificado desde a Sprint 1 como o principal fator externo de impacto e permaneceu sendo monitorado e tratado ao longo de todo o projeto.
-
-A criação de mecanismos como:
-- Alerta de Capacidade nas Dailies
-- Contato constante por meio de canais digitais
-- Pareamento obrigatório em tarefas críticas
-- Redistribuição preventiva de tarefas
-
-Mostra que a equipe trabalhou com riscos, mais do que para eliminar, para adminstrar.
-
-### Mitigação Bem-Sucedida da Centralização de Conhecimento
-
-A identificação da centralização técnica como risco (R-05) na Sprint 3 foi um ponto de virada importante. Em vez de aceitar a dependência de especialistas como algo inevitável, o grupo implementou ações concretas — principalmente o Pareamento Obrigatório — que resultaram na real distribuição de contexto arquitetural.
-
-O sucesso dessa ação é comprovado pelo fechamento formal do risco na Sprint 4, fortalecendo a resiliência técnica do time e reduzindo a vulnerabilidade do projeto.
-
-### Disciplina Técnica e Rastreabilidade
-
-A consolidação de políticas claras de uso do GitHub, padronização de commits, pull requests obrigatórios e ligação entre Trello, issues e código garantiu alta rastreabilidade entre planejamento, implementação e entrega.
-
-Essas práticas facilitaram revisões, validações e aproximaram o projeto de padrões profissionais de mercado.
-
-### Resiliência Frente a Fatores Externos
-
-O projeto foi desenvolvido sob forte pressão externa: processos seletivos, estágios, feriados prolongados, provas e fim de módulo. Ainda assim, o grupo demonstrou resiliência organizacional ao adaptar escopo, repriorizar tarefas e manter entregas críticas.
-
-Essa capacidade de adaptação foi fundamental para sustentar o progresso do projeto até o final.
-
-
-## 5.2 Oportunidades de Melhoria
-
-### Planejamento de Capacidade Mais Conservador
-
-Apesar da boa gestão reativa, ficou evidente que o grupo poderia ter adotado desde o início um planejamento mais conservador de capacidade, assumindo explicitamente que a disponibilidade real seria menor do que a ideal.
-
-A recorrência do Risco R-01 mostra que, mesmo bem gerenciado, ele impactou decisões e ritmo ao longo de todo o projeto.
-
-### Uso Consistente das Ferramentas ao Longo do Tempo
-
-A regressão no uso do Trello identificada na Sprint 4 (R-06) indica que processos consolidados ainda dependem de disciplina contínua. A ferramenta funcionou muito bem quando usada corretamente, mas perdeu eficiência quando deixou de refletir o estado real do trabalho.
-
-Isso reforça que processos não se sustentam sozinhos — precisam de manutenção ativa.
-
-### Antecipação de Riscos Sazonais
-
-Riscos como provas, férias e encerramento de módulo (R-07) poderiam ter sido mapeados mais cedo, permitindo um planejamento de escopo ainda mais realista nas Sprints finais.
-
-
-## 5.3 Lições Aprendidas
-
-- Gestão de riscos eficaz exige acompanhamento contínuo, não apenas identificação inicial.
-- Pareamento não é custo: é investimento em resiliência técnica e continuidade do projeto.
-- Ferramentas de gestão só geram valor quando refletem a realidade do trabalho.
-- Validação frequente com stakeholders reduz retrabalho e aumenta a qualidade percebida das entregas.
-- Planejamento precisa considerar capacidade real, não ideal.
-- Um time maduro não é o que evita problemas, mas o que responde rapidamente a eles com ações concretas.
-
-Por fim, o projeto deixou claro que processos bem definidos, comunicação aberta e responsabilidade coletiva são tão determinantes quanto decisões técnicas para o sucesso de um sistema real.
+## 5.3 Lições Aprendidas e Ações Preventivas
+A Sprint 5 provou que a comunicação síncrona (Dailies) é a rede de segurança final. Como melhoria para o futuro, sugerimos que as Dailies passem a ser o registro oficial de alinhamento técnico, com notas rápidas que supram falhas de ferramentas assíncronas. Aprendemos também a importância vital da gestão adaptativa de escopo: saber o que e quando cortar é o que diferencia uma entrega funcional de um colapso em momentos de crise. Por fim, como ação preventiva, sugerimos a criação de um Plano de Sucessão desde a Sprint 1, garantindo que o pareamento técnico seja registrado para que nenhuma ausência súbita por motivos de saúde cause um impacto traumático na capacidade produtiva do time.
